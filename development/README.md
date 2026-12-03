@@ -1,6 +1,6 @@
 # Development record
 
-SkillFolio was built phase by phase, keeping the full scope rather than replacing modules with mockups. This file records what each phase delivered and the decisions that shaped it.
+PROFUMES was built phase by phase, keeping the full scope rather than replacing modules with mockups. This file records what each phase delivered and the decisions that shaped it.
 
 ## Phase 1 — Architecture and identity
 
@@ -74,3 +74,13 @@ SkillFolio was built phase by phase, keeping the full scope rather than replacin
 - **Public portfolios** only exist in server mode. Static mode hides sharing rather than pretending a link can retrieve another browser's local data.
 - **Alignment percentages** are explainable indicators. The system never claims scientific validation and never blocks a career choice.
 - Demo data is labelled in the interface and never mixed into a real account.
+
+## Phase PROFUMES — rebrand, theming and new modules
+
+- Rebranded the entire application from SkillFolio to PROFUMES (titles, navigation, authentication screens, dashboards, metadata, workflow name, docs) while keeping internal type names stable to avoid breaking the shared data contract.
+- Added a real theme engine (`src/lib/themes.ts`, `ThemeContext`): five complete palettes with light/dark appearances, generated 50–900 scales, semantic tokens, pre-paint application and persistence. Every neutral utility across ~60 files was remapped to semantic tokens so themes apply globally instead of only to the shell.
+- Redesigned the shell and landing page with layered surfaces, soft-depth cards and a panel-based navigation; added per-route lazy loading.
+- Added the student **Experience & achievements** module (internships, volunteer and freelance work, seminars, workshops, training, awards) with evidence attachments.
+- Split presentation into a real **Résumé builder** (three layouts, section control, PDF via print, honest labels) and a **Portfolio & sharing** page with a live reader preview.
+- Extended the profile with professional objective, technical interests and personal strengths, using an additive SQLite migration (`ALTER TABLE ADD COLUMN`) that preserves existing rows.
+- Added theme contrast/palette tests and admin monitoring for student achievement records.

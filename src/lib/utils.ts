@@ -73,7 +73,7 @@ export function percent(part: number, total: number): number {
 }
 
 export function initials(name?: string): string {
-  if (!name) return 'SF';
+  if (!name) return 'PR';
   return name
     .split(/\s+/)
     .filter(Boolean)

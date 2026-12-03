@@ -256,8 +256,8 @@ export default function StudentCertifications() {
               <item.icon className="h-4 w-4" />
             </span>
             <div>
-              <p className="font-display text-xl font-semibold text-navy-900">{item.value}</p>
-              <p className="text-xs text-navy-400">{item.label}</p>
+              <p className="font-display text-xl font-semibold text-ink">{item.value}</p>
+              <p className="text-xs text-ink-subtle">{item.label}</p>
             </div>
           </Card>
         ))}
@@ -285,9 +285,9 @@ export default function StudentCertifications() {
                         </a>
                       ) : null}
                     </div>
-                    <h2 className="mt-2 font-display text-base font-semibold text-navy-900">{certification.name}</h2>
-                    <p className="text-sm text-navy-500">{certification.issuer}</p>
-                    <p className="mt-1 text-xs text-navy-400">
+                    <h2 className="mt-2 font-display text-base font-semibold text-ink">{certification.name}</h2>
+                    <p className="text-sm text-ink-muted">{certification.issuer}</p>
+                    <p className="mt-1 text-xs text-ink-subtle">
                       Issued {formatDate(certification.issueDate)}
                       {certification.expirationDate ? ` · Expires ${formatDate(certification.expirationDate)}` : ' · No expiration'}
                       {certification.reference ? ` · Ref ${certification.reference}` : ''}
@@ -301,18 +301,18 @@ export default function StudentCertifications() {
                 <div className="mt-3 flex flex-wrap gap-1.5">
                   {(certification.domainIds ?? []).map((domainId) => {
                     const domain = data.domains.find((entry) => entry.id === domainId);
-                    return domain ? <span key={domainId} className="rounded-full bg-navy-50 px-2 py-0.5 text-[11px] font-medium text-navy-600">{domain.name}</span> : null;
+                    return domain ? <span key={domainId} className="rounded-full bg-canvas-soft px-2 py-0.5 text-[11px] font-medium text-ink-muted">{domain.name}</span> : null;
                   })}
                 </div>
                 {certification.reviewNotes ? (
-                  <p className={`mt-3 rounded-lg px-3 py-2 text-xs leading-relaxed ${certification.status === 'rejected' ? 'bg-rose-50 text-rose-700' : 'bg-navy-50 text-navy-600'}`}>
+                  <p className={`mt-3 rounded-lg px-3 py-2 text-xs leading-relaxed ${certification.status === 'rejected' ? 'bg-rose-50 text-rose-700' : 'bg-canvas-soft text-ink-muted'}`}>
                     <span className="font-semibold">Reviewer note:</span> {certification.reviewNotes}
                   </p>
                 ) : null}
                 {certification.status === 'pending' ? (
                   <div className="mt-3">
                     <ProgressBar value={35} tone="amber" className="h-1" />
-                    <p className="mt-1 text-[11px] text-navy-400">Awaiting administrator verification. It will not count as verified evidence until reviewed.</p>
+                    <p className="mt-1 text-[11px] text-ink-subtle">Awaiting administrator verification. It will not count as verified evidence until reviewed.</p>
                   </div>
                 ) : null}
               </Card>
@@ -334,9 +334,9 @@ export default function StudentCertifications() {
                   <Button size="sm" variant="ghost" icon={Trash2} className="text-rose-600 hover:bg-rose-50" onClick={() => setRemovingAch(achievement)} aria-label="Delete achievement" />
                 </div>
               </div>
-              <h2 className="mt-2 font-display text-sm font-semibold text-navy-900">{achievement.title}</h2>
-              <p className="text-xs text-navy-500">{achievement.organization} · {formatDate(achievement.date)}</p>
-              <p className="mt-2 text-xs leading-relaxed text-navy-500">{achievement.description}</p>
+              <h2 className="mt-2 font-display text-sm font-semibold text-ink">{achievement.title}</h2>
+              <p className="text-xs text-ink-muted">{achievement.organization} · {formatDate(achievement.date)}</p>
+              <p className="mt-2 text-xs leading-relaxed text-ink-muted">{achievement.description}</p>
             </Card>
           ))}
         </div>
@@ -388,12 +388,12 @@ export default function StudentCertifications() {
             <Input value={certForm.reference} onChange={(event) => setCertForm((current) => ({ ...current, reference: event.target.value }))} placeholder="Optional verification reference" />
           </Field>
           <Field label="Competency domains supported">
-            <div className="grid gap-2 rounded-lg border border-navy-100 p-3 sm:grid-cols-2">
+            <div className="grid gap-2 rounded-lg border border-line p-3 sm:grid-cols-2">
               {data.domains.map((domain) => (
-                <label key={domain.id} className="flex items-center gap-2 text-xs text-navy-600">
+                <label key={domain.id} className="flex items-center gap-2 text-xs text-ink-muted">
                   <input
                     type="checkbox"
-                    className="h-4 w-4 rounded border-navy-300 text-brand-600 focus:ring-brand-500"
+                    className="h-4 w-4 rounded border-line-strong text-brand-600 focus:ring-brand-500"
                     checked={certForm.domainIds.includes(domain.id)}
                     onChange={(event) =>
                       setCertForm((current) => ({
@@ -409,16 +409,16 @@ export default function StudentCertifications() {
               ))}
             </div>
           </Field>
-          <div className="rounded-lg border border-dashed border-navy-200 p-3">
-            <p className="text-xs font-semibold text-navy-700">Certificate attachment</p>
-            <p className="mt-0.5 text-[11px] text-navy-400">PDF, PNG, JPEG or WebP. {dataAdapter.mode === 'static' ? 'Static demo limit: 1.5 MB, stored in this browser.' : 'Server limit: 3 MB, stored outside the database.'}</p>
+          <div className="rounded-lg border border-dashed border-line-strong p-3">
+            <p className="text-xs font-semibold text-ink-soft">Certificate attachment</p>
+            <p className="mt-0.5 text-[11px] text-ink-subtle">PDF, PNG, JPEG or WebP. {dataAdapter.mode === 'static' ? 'Static demo limit: 1.5 MB, stored in this browser.' : 'Server limit: 3 MB, stored outside the database.'}</p>
             <input ref={fileRef} type="file" accept="application/pdf,image/png,image/jpeg,image/webp" className="hidden" onChange={(event) => void upload(event.target.files?.[0])} />
             <div className="mt-2 flex flex-wrap items-center gap-2">
               <Button size="sm" variant="secondary" icon={FileUp} loading={uploading} onClick={() => fileRef.current?.click()}>Choose file</Button>
               {certForm.fileUrl ? (
                 <span className="inline-flex items-center gap-1 text-xs text-teal-700"><BadgeCheck className="h-3.5 w-3.5" /> File attached</span>
               ) : (
-                <span className="text-xs text-navy-400">No file attached</span>
+                <span className="text-xs text-ink-subtle">No file attached</span>
               )}
             </div>
           </div>

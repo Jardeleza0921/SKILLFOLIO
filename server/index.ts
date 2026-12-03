@@ -61,7 +61,7 @@ function userIdFromEmail(email: string): Record<string, unknown> | undefined {
 }
 
 app.get('/api/health', (_req, res) => {
-  res.json({ status: 'ok', service: 'skillfolio-api', demoMode: DEMO_MODE, publicPortfolio: PUBLIC_PORTFOLIO });
+  res.json({ status: 'ok', service: 'profumes-api', demoMode: DEMO_MODE, publicPortfolio: PUBLIC_PORTFOLIO });
 });
 
 app.get('/api/config', (_req, res) => {
@@ -174,7 +174,7 @@ app.post('/api/demo/signin', (req, res, next) => {
   try {
     if (!DEMO_MODE) throw new HttpError('Demo sign-in is disabled on this deployment.', 403);
     const role = req.body?.role === 'admin' ? 'admin' : 'student';
-    const email = role === 'admin' ? 'admin@skillfolio.demo' : 'alex.reyes@student.skillfolio.demo';
+    const email = role === 'admin' ? 'admin@profumes.demo' : 'alex.reyes@student.profumes.demo';
     const user = userIdFromEmail(email);
     if (!user) throw new HttpError('Demo accounts are not seeded on this deployment.', 404);
     const session = createSession(String(user.id));
@@ -502,15 +502,15 @@ app.use((error: unknown, _req: Request, res: Response, _next: NextFunction) => {
     res.status(error.status).json({ error: error.message });
     return;
   }
-  console.error('[skillfolio-api]', error);
+  console.error('[profumes-api]', error);
   res.status(500).json({ error: 'An unexpected server error occurred.' });
 });
 
 initialiseSchema();
 const seeded = seedIfEmpty();
-if (seeded.seeded) console.log('[skillfolio-api] Seeded demonstration data.');
+if (seeded.seeded) console.log('[profumes-api] Seeded demonstration data.');
 
 app.listen(PORT, '0.0.0.0', () => {
-  console.log(`[skillfolio-api] Listening on http://0.0.0.0:${PORT}`);
-  console.log(`[skillfolio-api] Demo mode: ${DEMO_MODE ? 'enabled' : 'disabled'}`);
+  console.log(`[profumes-api] Listening on http://0.0.0.0:${PORT}`);
+  console.log(`[profumes-api] Demo mode: ${DEMO_MODE ? 'enabled' : 'disabled'}`);
 });

@@ -118,21 +118,21 @@ export default function StudentCareerValidation() {
 
       <div className="grid gap-4 lg:grid-cols-[1fr_1.6fr]">
         <Card className="p-6">
-          <p className="text-[11px] font-semibold uppercase tracking-wide text-navy-400">Career suitability indicator</p>
+          <p className="text-[11px] font-semibold uppercase tracking-wide text-ink-subtle">Career suitability indicator</p>
           <div className="mt-2 flex items-end gap-3">
-            <span className="font-display text-5xl font-semibold text-navy-900">{latestValidation ? latestValidation.score : match.score}%</span>
+            <span className="font-display text-5xl font-semibold text-ink">{latestValidation ? latestValidation.score : match.score}%</span>
             <Badge tone={tone} className="mb-1.5">{latestValidation?.classification ?? match.classification}</Badge>
           </div>
           <ProgressBar value={latestValidation?.score ?? match.score} className="mt-4" />
-          <div className="mt-5 space-y-2 text-xs text-navy-500">
-            <p className="flex items-center justify-between"><span>Requirements met</span><span className="font-semibold text-navy-800">{match.contributions.filter((entry) => entry.status === 'met').length}/{match.contributions.length}</span></p>
+          <div className="mt-5 space-y-2 text-xs text-ink-muted">
+            <p className="flex items-center justify-between"><span>Requirements met</span><span className="font-semibold text-ink">{match.contributions.filter((entry) => entry.status === 'met').length}/{match.contributions.length}</span></p>
             <p className="flex items-center justify-between"><span>Domains without evidence</span><span className="font-semibold text-amber-700">{match.missingEvidence.length}</span></p>
             <p className="flex items-center justify-between"><span>Open skill gaps</span><span className="font-semibold text-rose-700">{gaps.filter((gap) => gap.gap > 0).length}</span></p>
-            <p className="flex items-center justify-between"><span>Academic average</span><span className="font-semibold text-navy-800">{academic.cumulativeAverage ?? '—'}</span></p>
-            <p className="flex items-center justify-between"><span>Last validated</span><span className="font-semibold text-navy-800">{latestValidation ? formatDate(latestValidation.createdAt) : 'Not yet'}</span></p>
+            <p className="flex items-center justify-between"><span>Academic average</span><span className="font-semibold text-ink">{academic.cumulativeAverage ?? '—'}</span></p>
+            <p className="flex items-center justify-between"><span>Last validated</span><span className="font-semibold text-ink">{latestValidation ? formatDate(latestValidation.createdAt) : 'Not yet'}</span></p>
           </div>
-          <div className="mt-5 rounded-lg bg-navy-50 p-3 text-[11px] leading-relaxed text-navy-500">
-            <p className="font-semibold text-navy-700">You keep the final choice</p>
+          <div className="mt-5 rounded-lg bg-canvas-soft p-3 text-[11px] leading-relaxed text-ink-muted">
+            <p className="font-semibold text-ink-soft">You keep the final choice</p>
             <p className="mt-1">{DISCLAIMER}</p>
           </div>
           <div className="mt-4 flex flex-wrap gap-2">
@@ -160,7 +160,7 @@ export default function StudentCareerValidation() {
               {tab === 'alignment' ? (
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs">
-                    <thead className="text-[10px] uppercase tracking-wide text-navy-400">
+                    <thead className="text-[10px] uppercase tracking-wide text-ink-subtle">
                       <tr>
                         <th className="py-2 pr-2 font-semibold">Domain</th>
                         <th className="py-2 pr-2 font-semibold">Weight</th>
@@ -170,14 +170,14 @@ export default function StudentCareerValidation() {
                         <th className="py-2 font-semibold">Status</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-navy-50">
+                    <tbody className="divide-y divide-line">
                       {match.contributions.map((contribution) => (
                         <tr key={contribution.domainId}>
-                          <td className="py-2 pr-2 font-medium text-navy-800">{contribution.domainName}</td>
-                          <td className="py-2 pr-2 text-navy-500">{Math.round(contribution.weight * 100)}%</td>
-                          <td className="py-2 pr-2 text-navy-600">{contribution.studentLevel > 0 ? PROFICIENCY_LEVELS[contribution.studentLevel].short : 'None'}</td>
-                          <td className="py-2 pr-2 text-navy-500">{PROFICIENCY_LEVELS[contribution.requiredLevel].short}</td>
-                          <td className="py-2 pr-2 text-navy-600">{(contribution.attainedRatio * 100).toFixed(0)}%</td>
+                          <td className="py-2 pr-2 font-medium text-ink">{contribution.domainName}</td>
+                          <td className="py-2 pr-2 text-ink-muted">{Math.round(contribution.weight * 100)}%</td>
+                          <td className="py-2 pr-2 text-ink-muted">{contribution.studentLevel > 0 ? PROFICIENCY_LEVELS[contribution.studentLevel].short : 'None'}</td>
+                          <td className="py-2 pr-2 text-ink-muted">{PROFICIENCY_LEVELS[contribution.requiredLevel].short}</td>
+                          <td className="py-2 pr-2 text-ink-muted">{(contribution.attainedRatio * 100).toFixed(0)}%</td>
                           <td className="py-2">
                             <Badge tone={contribution.status === 'met' ? 'success' : contribution.status === 'partial' ? 'warning' : 'danger'}>
                               {contribution.status === 'met' ? 'Met' : contribution.status === 'partial' ? 'Partial' : 'No evidence'}
@@ -191,20 +191,20 @@ export default function StudentCareerValidation() {
               ) : tab === 'factors' ? (
                 <div className="space-y-3">
                   {(latestValidation?.factors ?? []).length === 0 ? (
-                    <p className="text-xs text-navy-400">Run the validation to store factor contributions.</p>
+                    <p className="text-xs text-ink-subtle">Run the validation to store factor contributions.</p>
                   ) : (
                     latestValidation!.factors.map((factor) => (
-                      <div key={factor.key} className="rounded-lg border border-navy-100 p-3">
+                      <div key={factor.key} className="rounded-lg border border-line p-3">
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <span className="text-xs font-semibold text-navy-900">{factor.label}</span>
-                          <div className="flex items-center gap-2 text-[11px] text-navy-500">
+                          <span className="text-xs font-semibold text-ink">{factor.label}</span>
+                          <div className="flex items-center gap-2 text-[11px] text-ink-muted">
                             <span>weight {Math.round(factor.weight * 100)}%</span>
                             <span>score {factor.score}%</span>
                             <Badge tone={factor.status === 'strength' ? 'success' : factor.status === 'gap' ? 'danger' : 'neutral'}>{factor.status}</Badge>
                           </div>
                         </div>
                         <ProgressBar value={factor.score} tone={factor.status === 'strength' ? 'teal' : factor.status === 'gap' ? 'rose' : 'brand'} className="mt-2 h-1.5" />
-                        <p className="mt-1.5 text-[11px] leading-relaxed text-navy-500">{factor.detail}</p>
+                        <p className="mt-1.5 text-[11px] leading-relaxed text-ink-muted">{factor.detail}</p>
                       </div>
                     ))
                   )}
@@ -212,16 +212,16 @@ export default function StudentCareerValidation() {
               ) : null}
               {tab === 'gaps' ? (
                 gaps.filter((gap) => gap.gap > 0).length === 0 ? (
-                  <p className="text-xs text-navy-400">
+                  <p className="text-xs text-ink-subtle">
                     {latestValidation ? 'No open gaps recorded for this career.' : 'Run the validation to calculate gaps.'}
                   </p>
                 ) : (
                   <ul className="space-y-2">
                     {gaps.filter((gap) => gap.gap > 0).sort((a, b) => b.gap - a.gap).map((gap) => (
-                      <li key={gap.id} className="flex items-center justify-between gap-2 rounded-lg border border-navy-100 px-3 py-2 text-xs">
+                      <li key={gap.id} className="flex items-center justify-between gap-2 rounded-lg border border-line px-3 py-2 text-xs">
                         <div>
-                          <p className="font-semibold text-navy-800">{domainById.get(gap.domainId)?.name}</p>
-                          <p className="text-[11px] text-navy-400">Level {gap.currentLevel} → requires {gap.requiredLevel}</p>
+                          <p className="font-semibold text-ink">{domainById.get(gap.domainId)?.name}</p>
+                          <p className="text-[11px] text-ink-subtle">Level {gap.currentLevel} → requires {gap.requiredLevel}</p>
                         </div>
                         <Badge tone={gap.priority === 'high' ? 'danger' : gap.priority === 'medium' ? 'warning' : 'neutral'}>{gap.priority}</Badge>
                       </li>
@@ -244,17 +244,17 @@ export default function StudentCareerValidation() {
                 <p>No open gaps recorded. You still benefit from stretch activities and repeated evidence.</p>
               </div>
             ) : gaps.length === 0 ? (
-              <p className="text-xs text-navy-400">Run the validation to calculate gaps for this career.</p>
+              <p className="text-xs text-ink-subtle">Run the validation to calculate gaps for this career.</p>
             ) : (
               <ul className="space-y-2">
                 {[...gaps]
                   .filter((gap) => gap.gap > 0)
                   .sort((a, b) => (a.priority === b.priority ? b.gap - a.gap : a.priority === 'high' ? -1 : 1))
                   .map((gap) => (
-                    <li key={gap.id} className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-navy-100 px-3 py-2">
+                    <li key={gap.id} className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-line px-3 py-2">
                       <div>
-                        <p className="text-xs font-semibold text-navy-800">{domainById.get(gap.domainId)?.name}</p>
-                        <p className="text-[11px] text-navy-400">Level {gap.currentLevel} → requires {gap.requiredLevel}</p>
+                        <p className="text-xs font-semibold text-ink">{domainById.get(gap.domainId)?.name}</p>
+                        <p className="text-[11px] text-ink-subtle">Level {gap.currentLevel} → requires {gap.requiredLevel}</p>
                       </div>
                       <Badge tone={gap.priority === 'high' ? 'danger' : gap.priority === 'medium' ? 'warning' : 'neutral'}>{gap.priority} priority</Badge>
                     </li>
@@ -276,7 +276,7 @@ export default function StudentCareerValidation() {
         <CardHeader title="Recommended next steps" description="Ordered from the strongest gap to the smallest." />
         <div className="grid gap-3 p-5 sm:grid-cols-2 lg:grid-cols-3">
           {gaps.filter((gap) => gap.gap > 0).length === 0 ? (
-            <p className="text-sm text-navy-500 sm:col-span-2 lg:col-span-3">
+            <p className="text-sm text-ink-muted sm:col-span-2 lg:col-span-3">
               No targeted gaps yet. Generate the development plan to receive stretch activities based on your weakest evidenced
               domains, or add project evidence to strengthen what you already have.
             </p>
@@ -285,9 +285,9 @@ export default function StudentCareerValidation() {
               .filter((gap) => gap.gap > 0)
               .slice(0, 6)
               .map((gap) => (
-                <div key={gap.id} className="rounded-lg border border-navy-100 p-3">
-                  <p className="text-xs font-semibold text-navy-900">{domainById.get(gap.domainId)?.name}</p>
-                  <p className="mt-1 text-[11px] leading-relaxed text-navy-500">
+                <div key={gap.id} className="rounded-lg border border-line p-3">
+                  <p className="text-xs font-semibold text-ink">{domainById.get(gap.domainId)?.name}</p>
+                  <p className="mt-1 text-[11px] leading-relaxed text-ink-muted">
                     Build evidence from level {gap.currentLevel} to {gap.requiredLevel} with a {gap.priority}-priority activity,
                     then reassess this domain.
                   </p>

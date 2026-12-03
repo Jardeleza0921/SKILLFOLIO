@@ -20,13 +20,13 @@ import {
 import { EmptyState } from './ui';
 import { BarChart3 } from 'lucide-react';
 
-const axisStyle = { fontSize: 11, fill: '#6a97cd' };
-const gridColor = '#e2ecf7';
+const axisStyle = { fontSize: 11, fill: 'rgb(var(--c-ink-subtle))' };
+const gridColor = 'rgb(var(--c-line))';
 
 export function TrendLine({
   data,
   height = 220,
-  color = '#0c91f0',
+  color = 'rgb(var(--c-brand-500))',
   valueLabel = 'Average',
 }: {
   data: { label: string; value: number | null }[];
@@ -50,7 +50,7 @@ export function TrendLine({
           <XAxis dataKey="label" tick={axisStyle} tickLine={false} axisLine={{ stroke: gridColor }} />
           <YAxis domain={[60, 100]} tick={axisStyle} tickLine={false} axisLine={false} />
           <Tooltip
-            contentStyle={{ borderRadius: 10, border: '1px solid #e2ecf7', fontSize: 12 }}
+            contentStyle={{ borderRadius: 10, border: '1px solid rgb(var(--c-line))', fontSize: 12 }}
             formatter={(value) => [`${value}`, valueLabel]}
           />
           <Line type="monotone" dataKey="value" stroke={color} strokeWidth={2.5} dot={{ r: 3, fill: color }} connectNulls />
@@ -77,10 +77,10 @@ export function DomainBarChart({
           <CartesianGrid stroke={gridColor} strokeDasharray="3 3" horizontal={false} />
           <XAxis type="number" domain={[0, 100]} tick={axisStyle} tickLine={false} axisLine={false} />
           <YAxis type="category" dataKey="name" width={116} tick={axisStyle} tickLine={false} axisLine={false} />
-          <Tooltip contentStyle={{ borderRadius: 10, border: '1px solid #e2ecf7', fontSize: 12 }} formatter={(value) => [`${value}%`, 'Score']} />
+          <Tooltip contentStyle={{ borderRadius: 10, border: '1px solid rgb(var(--c-line))', fontSize: 12 }} formatter={(value) => [`${value}%`, 'Score']} />
           <Bar dataKey="percentage" radius={[0, 5, 5, 0]} barSize={13}>
             {data.map((entry, index) => (
-              <Cell key={`${entry.name}-${index}`} fill={entry.color ?? '#0c91f0'} />
+              <Cell key={`${entry.name}-${index}`} fill={entry.color ?? 'rgb(var(--c-brand-500))'} />
             ))}
           </Bar>
         </BarChart>
@@ -104,13 +104,13 @@ export function CompetencyRadar({
       <ResponsiveContainer width="100%" height="100%">
         <RadarChart data={data} outerRadius="72%">
           <PolarGrid stroke={gridColor} />
-          <PolarAngleAxis dataKey="domain" tick={{ fontSize: 10, fill: '#365e97' }} />
-          <Radar name="Current level" dataKey="level" stroke="#1fae9b" fill="#3cc8b4" fillOpacity={0.35} />
+          <PolarAngleAxis dataKey="domain" tick={{ fontSize: 10, fill: 'rgb(var(--c-ink-soft))' }} />
+          <Radar name="Current level" dataKey="level" stroke="rgb(var(--c-teal-500))" fill="rgb(var(--c-teal-400))" fillOpacity={0.35} />
           {data.some((entry) => entry.required !== undefined) ? (
-            <Radar name="Required level" dataKey="required" stroke="#0c91f0" fill="#0c91f0" fillOpacity={0.08} />
+            <Radar name="Required level" dataKey="required" stroke="rgb(var(--c-brand-500))" fill="rgb(var(--c-brand-500))" fillOpacity={0.08} />
           ) : null}
           <Legend wrapperStyle={{ fontSize: 11 }} />
-          <Tooltip contentStyle={{ borderRadius: 10, border: '1px solid #e2ecf7', fontSize: 12 }} />
+          <Tooltip contentStyle={{ borderRadius: 10, border: '1px solid rgb(var(--c-line))', fontSize: 12 }} />
         </RadarChart>
       </ResponsiveContainer>
     </div>
@@ -143,10 +143,10 @@ export function ComparisonChart({
             axisLine={{ stroke: gridColor }}
           />
           <YAxis domain={[0, 100]} tick={axisStyle} tickLine={false} axisLine={false} />
-          <Tooltip contentStyle={{ borderRadius: 10, border: '1px solid #e2ecf7', fontSize: 12 }} formatter={(value) => [`${value}%`, 'Alignment']} />
+          <Tooltip contentStyle={{ borderRadius: 10, border: '1px solid rgb(var(--c-line))', fontSize: 12 }} formatter={(value) => [`${value}%`, 'Alignment']} />
           <Bar dataKey="score" radius={[5, 5, 0, 0]} barSize={24}>
             {data.map((entry, index) => (
-              <Cell key={`${entry.name}-${index}`} fill={index === 0 ? '#1fae9b' : '#9bbce0'} />
+              <Cell key={`${entry.name}-${index}`} fill={index === 0 ? 'rgb(var(--c-teal-500))' : 'rgb(var(--c-brand-300))'} />
             ))}
           </Bar>
         </BarChart>
@@ -168,15 +168,15 @@ export function DevelopmentArea({
         <AreaChart data={data} margin={{ top: 8, right: 8, bottom: 0, left: -20 }}>
           <defs>
             <linearGradient id="developmentFill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#1fae9b" stopOpacity={0.35} />
-              <stop offset="100%" stopColor="#1fae9b" stopOpacity={0.02} />
+              <stop offset="0%" stopColor="rgb(var(--c-teal-500))" stopOpacity={0.35} />
+              <stop offset="100%" stopColor="rgb(var(--c-teal-500))" stopOpacity={0.02} />
             </linearGradient>
           </defs>
           <CartesianGrid stroke={gridColor} strokeDasharray="3 3" vertical={false} />
           <XAxis dataKey="label" tick={axisStyle} tickLine={false} axisLine={{ stroke: gridColor }} />
           <YAxis allowDecimals={false} tick={axisStyle} tickLine={false} axisLine={false} />
-          <Tooltip contentStyle={{ borderRadius: 10, border: '1px solid #e2ecf7', fontSize: 12 }} />
-          <Area type="monotone" dataKey="completed" stroke="#1fae9b" strokeWidth={2.5} fill="url(#developmentFill)" />
+          <Tooltip contentStyle={{ borderRadius: 10, border: '1px solid rgb(var(--c-line))', fontSize: 12 }} />
+          <Area type="monotone" dataKey="completed" stroke="rgb(var(--c-teal-500))" strokeWidth={2.5} fill="url(#developmentFill)" />
         </AreaChart>
       </ResponsiveContainer>
     </div>

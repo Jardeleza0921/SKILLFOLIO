@@ -9,15 +9,18 @@ import {
   ClipboardCheck,
   Database,
   FileText,
+  FolderKanban,
   GraduationCap,
   LayoutDashboard,
   LifeBuoy,
   LogOut,
   Menu,
   MonitorCog,
+  Palette,
   ShieldCheck,
   Sparkles,
   Target,
+  Trophy,
   UserRound,
   Users,
   Wrench,
@@ -27,6 +30,8 @@ import {
 import { cn, initials } from '../../lib/utils';
 import { useAuth } from '../../contexts/AuthContext';
 import { ConfirmDialog } from '../ui';
+import { ThemeMenu } from '../ThemeMenu';
+import { APP_NAME, APP_SHORT_NAME } from '../../shared/constants';
 
 interface NavItem {
   to: string;
@@ -43,22 +48,19 @@ interface NavGroup {
 const studentNav: NavGroup[] = [
   { title: 'Overview', items: [{ to: '/app', label: 'Dashboard', icon: LayoutDashboard, end: true }] },
   {
-    title: 'My records',
+    title: 'Identity',
     items: [
       { to: '/app/profile', label: 'Profile', icon: UserRound },
       { to: '/app/academics', label: 'Academic records', icon: BookOpen },
     ],
   },
   {
-    title: 'Competency',
-    items: [{ to: '/app/assessment', label: 'Competency assessment', icon: ClipboardCheck }],
-  },
-  {
-    title: 'Portfolio',
+    title: 'Evidence',
     items: [
-      { to: '/app/projects', label: 'Projects', icon: Wrench },
-      { to: '/app/certifications', label: 'Certifications', icon: Award },
-      { to: '/app/portfolio', label: 'Resume & portfolio', icon: FileText },
+      { to: '/app/assessment', label: 'Competency assessment', icon: ClipboardCheck },
+      { to: '/app/projects', label: 'Projects', icon: FolderKanban },
+      { to: '/app/certifications', label: 'Credentials', icon: Award },
+      { to: '/app/experience', label: 'Experience & awards', icon: Trophy },
     ],
   },
   {
@@ -67,6 +69,13 @@ const studentNav: NavGroup[] = [
       { to: '/app/careers', label: 'Career explorer', icon: BriefcaseBusiness },
       { to: '/app/career-validation', label: 'Career validation', icon: Target },
       { to: '/app/development', label: 'Development plan', icon: Sparkles },
+    ],
+  },
+  {
+    title: 'Presentation',
+    items: [
+      { to: '/app/resume', label: 'Resume builder', icon: FileText },
+      { to: '/app/portfolio', label: 'Portfolio & sharing', icon: Palette },
     ],
   },
   { title: 'Help', items: [{ to: '/app/support', label: 'Support', icon: LifeBuoy }] },
@@ -87,7 +96,7 @@ const adminNav: NavGroup[] = [
   {
     title: 'Review',
     items: [
-      { to: '/admin/certifications', label: 'Certifications', icon: ShieldCheck },
+      { to: '/admin/certifications', label: 'Credentials & awards', icon: ShieldCheck },
       { to: '/admin/development', label: 'Development', icon: Sparkles },
     ],
   },
@@ -136,23 +145,23 @@ export function AppShell({ variant }: { variant: 'student' | 'admin' }) {
   };
 
   const sidebar = (
-    <div className="flex h-full flex-col">
-      <div className="flex h-16 items-center gap-2.5 px-5">
-        <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-teal-500/15 text-teal-300">
-          <GraduationCap className="h-5 w-5" aria-hidden />
+    <div className="panel-deep flex h-full flex-col">
+      <div className="flex h-[4.5rem] items-center gap-3 px-5">
+        <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-white/10 font-display text-sm font-bold tracking-tight text-white shadow-soft ring-1 ring-white/15">
+          {APP_SHORT_NAME}
         </span>
         <div>
-          <p className="font-display text-base font-semibold leading-none tracking-tight text-white">SkillFolio</p>
-          <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-navy-400">
-            {variant === 'admin' ? 'Administrator' : 'Student portal'}
+          <p className="font-display text-sm font-semibold leading-none tracking-[0.14em] text-white">{APP_NAME}</p>
+          <p className="mt-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/45">
+            {variant === 'admin' ? 'Administration' : 'Student portal'}
           </p>
         </div>
       </div>
 
-      <nav className="flex-1 space-y-5 overflow-y-auto px-3 pb-6 pt-2" aria-label="Primary navigation">
+      <nav className="scrollbar-thin flex-1 space-y-5 overflow-y-auto px-3 pb-6 pt-3" aria-label="Primary navigation">
         {groups.map((group) => (
           <div key={group.title}>
-            <p className="px-2 pb-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-navy-500">{group.title}</p>
+            <p className="px-2.5 pb-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-white/35">{group.title}</p>
             <ul className="space-y-0.5">
               {group.items.map((item) => (
                 <li key={item.to}>
@@ -161,15 +170,26 @@ export function AppShell({ variant }: { variant: 'student' | 'admin' }) {
                     end={item.end}
                     className={({ isActive }) =>
                       cn(
-                        'flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-medium transition',
+                        'group relative flex items-center gap-2.5 rounded-xl px-2.5 py-2 text-sm font-medium transition-all duration-200',
                         isActive
-                          ? 'bg-white/10 text-white shadow-sm ring-1 ring-white/10'
-                          : 'text-navy-300 hover:bg-white/5 hover:text-white',
+                          ? 'bg-white/12 text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.12)] ring-1 ring-white/10'
+                          : 'text-white/60 hover:bg-white/[0.07] hover:text-white',
                       )
                     }
                   >
-                    <item.icon className="h-4 w-4 shrink-0" aria-hidden />
-                    {item.label}
+                    {({ isActive }) => (
+                      <>
+                        <span
+                          className={cn(
+                            'absolute left-0 top-1/2 h-5 w-[3px] -translate-y-1/2 rounded-r-full transition-opacity',
+                            isActive ? 'bg-teal-300 opacity-100' : 'opacity-0',
+                          )}
+                          aria-hidden
+                        />
+                        <item.icon className="h-4 w-4 shrink-0" aria-hidden />
+                        {item.label}
+                      </>
+                    )}
                   </NavLink>
                 </li>
               ))}
@@ -178,16 +198,16 @@ export function AppShell({ variant }: { variant: 'student' | 'admin' }) {
         ))}
       </nav>
 
-      <div className="border-t border-white/10 px-4 py-4">
-        <div className="rounded-lg bg-white/5 p-3">
-          <p className="flex items-center gap-1.5 text-[11px] font-semibold text-navy-200">
+      <div className="border-t border-white/10 px-3 py-3">
+        <div className="rounded-xl bg-white/[0.06] p-3 ring-1 ring-white/10">
+          <p className="flex items-center gap-1.5 text-[11px] font-semibold text-white/80">
             {runtime?.mode === 'server' ? <Database className="h-3.5 w-3.5" /> : <MonitorCog className="h-3.5 w-3.5" />}
             {runtime?.mode === 'server' ? 'Server mode' : 'Static demo mode'}
           </p>
-          <p className="mt-1 text-[11px] leading-relaxed text-navy-400">
+          <p className="mt-1 text-[11px] leading-relaxed text-white/45">
             {runtime?.mode === 'server'
               ? 'Records are stored in the school SQLite database.'
-              : 'Records are stored only in this browser. Demo authentication is not secure.'}
+              : 'Records stay in this browser. Demo sign-in is not secure.'}
           </p>
         </div>
       </div>
@@ -195,17 +215,17 @@ export function AppShell({ variant }: { variant: 'student' | 'admin' }) {
   );
 
   return (
-    <div className="min-h-screen bg-navy-50/70">
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 bg-navy-900 lg:block">{sidebar}</aside>
+    <div className="min-h-screen">
+      <aside className="no-print fixed inset-y-0 left-0 z-40 hidden w-64 overflow-hidden lg:block">{sidebar}</aside>
 
       {mobileOpen ? (
         <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Navigation">
-          <div className="absolute inset-0 bg-navy-950/60 backdrop-blur-sm" onClick={() => setMobileOpen(false)} aria-hidden />
-          <aside className="absolute inset-y-0 left-0 w-72 max-w-[85vw] bg-navy-900 shadow-lift">
+          <div className="absolute inset-0 bg-panel/70 backdrop-blur-sm" onClick={() => setMobileOpen(false)} aria-hidden />
+          <aside className="absolute inset-y-0 left-0 w-72 max-w-[85vw] overflow-hidden shadow-lift">
             <button
               type="button"
               onClick={() => setMobileOpen(false)}
-              className="absolute right-3 top-4 rounded-lg p-1.5 text-navy-300 hover:bg-white/10 hover:text-white"
+              className="absolute right-3 top-4 z-10 rounded-xl p-1.5 text-white/60 hover:bg-white/10 hover:text-white"
               aria-label="Close navigation"
             >
               <X className="h-5 w-5" />
@@ -216,59 +236,58 @@ export function AppShell({ variant }: { variant: 'student' | 'admin' }) {
       ) : null}
 
       <div className="lg:pl-64">
-        <header className="sticky top-0 z-30 border-b border-navy-100 bg-white/90 backdrop-blur">
-          <div className="flex h-16 items-center gap-3 px-4 sm:px-6">
+        <header className="no-print sticky top-0 z-30 border-b border-line bg-surface/80 backdrop-blur-xl">
+          <div className="flex h-[4.5rem] items-center gap-3 px-4 sm:px-6">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
-              className="rounded-lg border border-navy-200 p-2 text-navy-600 transition hover:bg-navy-50 lg:hidden"
+              className="rounded-xl border border-line p-2 text-ink-muted transition hover:bg-canvas-soft lg:hidden"
               aria-label="Open navigation menu"
             >
               <Menu className="h-5 w-5" />
             </button>
 
             <div className="min-w-0 flex-1">
-              <p className="truncate font-display text-sm font-semibold text-navy-900 sm:text-base">{current?.label}</p>
-              <p className="hidden text-xs text-navy-400 sm:block">
-                {variant === 'admin' ? 'SkillFolio administration' : 'Your development record'}
+              <p className="truncate font-display text-sm font-semibold text-ink sm:text-base">{current?.label}</p>
+              <p className="hidden text-[11px] text-ink-subtle sm:block">
+                {variant === 'admin' ? `${APP_NAME} administration` : 'Your development record'}
               </p>
             </div>
 
             <div className="hidden items-center gap-2 sm:flex">
               {user?.demo ? (
-                <span className="rounded-full border border-amber-200 bg-amber-50 px-2.5 py-1 text-[11px] font-semibold text-amber-700">
+                <span className="rounded-full border border-amber-300/60 bg-amber-50 px-2.5 py-1 text-[11px] font-semibold text-amber-700">
                   Demo account
                 </span>
               ) : null}
-              <span className="rounded-full border border-navy-200 bg-navy-50 px-2.5 py-1 text-[11px] font-semibold text-navy-600">
-                {runtime?.mode === 'server' ? 'Server' : 'Static'}
-              </span>
             </div>
+
+            <ThemeMenu />
 
             <div className="relative">
               <button
                 type="button"
                 onClick={() => setUserMenuOpen((open) => !open)}
-                className="flex items-center gap-2 rounded-lg border border-transparent px-1.5 py-1.5 transition hover:border-navy-200 hover:bg-navy-50"
+                className="flex items-center gap-2 rounded-xl border border-transparent px-1.5 py-1.5 transition hover:border-line hover:bg-canvas-soft"
                 aria-expanded={userMenuOpen}
                 aria-haspopup="menu"
               >
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-navy-900 text-xs font-semibold text-white">
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-strong text-xs font-semibold text-white shadow-soft">
                   {initials(user?.name)}
                 </span>
                 <span className="hidden text-left sm:block">
-                  <span className="block max-w-[9rem] truncate text-xs font-semibold text-navy-900">{user?.name}</span>
-                  <span className="block text-[11px] capitalize text-navy-400">{user?.role}</span>
+                  <span className="block max-w-[9rem] truncate text-xs font-semibold text-ink">{user?.name}</span>
+                  <span className="block text-[11px] capitalize text-ink-subtle">{user?.role}</span>
                 </span>
-                <ChevronDown className="h-4 w-4 text-navy-400" aria-hidden />
+                <ChevronDown className="h-4 w-4 text-ink-subtle" aria-hidden />
               </button>
               {userMenuOpen ? (
                 <>
                   <div className="fixed inset-0 z-10" onClick={() => setUserMenuOpen(false)} aria-hidden />
-                  <div className="absolute right-0 z-20 mt-2 w-56 overflow-hidden rounded-xl border border-navy-100 bg-white shadow-lift" role="menu">
-                    <div className="border-b border-navy-50 px-4 py-3">
-                      <p className="truncate text-sm font-semibold text-navy-900">{user?.name}</p>
-                      <p className="truncate text-xs text-navy-400">{user?.email}</p>
+                  <div className="absolute right-0 z-20 mt-2 w-60 overflow-hidden rounded-2xl border border-line bg-surface shadow-lift" role="menu">
+                    <div className="border-b border-line px-4 py-3">
+                      <p className="truncate text-sm font-semibold text-ink">{user?.name}</p>
+                      <p className="truncate text-xs text-ink-subtle">{user?.email}</p>
                     </div>
                     <button
                       type="button"
@@ -296,8 +315,8 @@ export function AppShell({ variant }: { variant: 'student' | 'admin' }) {
 
       <ConfirmDialog
         open={signOutOpen}
-        title="Sign out of SkillFolio?"
-        message="Your saved records stay on this device. You will need to sign in again to continue."
+        title={`Sign out of ${APP_NAME}?`}
+        message="Your saved records stay in this data mode. You will need to sign in again to continue."
         confirmLabel="Sign out"
         cancelLabel="Stay signed in"
         danger

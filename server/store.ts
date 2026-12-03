@@ -9,18 +9,37 @@ import { createTableSql, indexSql, RESOURCE_ORDER, SCHEMA } from './schema';
  * Every statement uses bound parameters; identifiers come only from SCHEMA.
  */
 
-const databasePath = resolve(process.cwd(), process.env.DATABASE_PATH || 'server/data/skillfolio.db');
+const databasePath = resolve(process.cwd(), process.env.DATABASE_PATH || 'server/data/profumes.db');
 mkdirSync(dirname(databasePath), { recursive: true });
 
 export const db = new DatabaseSync(databasePath);
 db.exec('PRAGMA journal_mode = WAL;');
 db.exec('PRAGMA foreign_keys = ON;');
 
+/**
+ * Additive migration: new optional columns are appended to existing tables so
+ * an existing SQLite file keeps every record. Never drops or rewrites data.
+ */
+function migrateColumns(): void {
+  for (const resource of RESOURCE_ORDER) {
+    const def = SCHEMA[resource];
+    const existing = new Set(
+      (db.prepare(`PRAGMA table_info("${def.table}")`).all() as { name: string }[]).map((column) => column.name),
+    );
+    for (const [name, type] of Object.entries(def.columns)) {
+      if (existing.has(name) || name === 'id') continue;
+      const sqlType = type === 'number' ? 'REAL' : type === 'boolean' ? 'INTEGER' : 'TEXT';
+      db.exec(`ALTER TABLE "${def.table}" ADD COLUMN "${name}" ${sqlType};`);
+    }
+  }
+}
+
 export function initialiseSchema(): void {
   for (const resource of RESOURCE_ORDER) {
     db.exec(createTableSql(resource));
     for (const statement of indexSql(resource)) db.exec(statement);
   }
+  migrateColumns();
 }
 
 type Row = Record<string, unknown>;

@@ -113,7 +113,7 @@ describe('Static mode adapter', () => {
         password: 'Student123!',
         firstName: 'Sam',
         lastName: 'Lee',
-        institution: 'SkillFolio University',
+        institution: 'Northbridge Institute of Technology',
         course: 'BS IT',
         yearLevel: 1,
       }),
@@ -124,7 +124,7 @@ describe('Static mode adapter', () => {
       password: 'Student123!',
       firstName: 'Sam',
       lastName: 'Lee',
-      institution: 'SkillFolio University',
+      institution: 'Northbridge Institute of Technology',
       course: 'BS IT',
       yearLevel: 1,
     });

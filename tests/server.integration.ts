@@ -10,7 +10,7 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { rmSync } from 'node:fs';
 
-process.env.DATABASE_PATH = join(tmpdir(), `skillfolio-server-${Date.now()}-${Math.random().toString(36).slice(2)}.db`);
+process.env.DATABASE_PATH = join(tmpdir(), `profumes-server-${Date.now()}-${Math.random().toString(36).slice(2)}.db`);
 
 const store = await import('../server/store');
 const auth = await import('../server/auth');
@@ -48,7 +48,7 @@ store.insertRow('studentProfiles', {
   firstName: 'Integration',
   lastName: 'Student',
   contactEmail: 'it@example.edu',
-  institution: 'SkillFolio University',
+  institution: 'Northbridge Institute of Technology',
   course: 'BS Information Technology',
   yearLevel: 2,
   careerInterests: [],

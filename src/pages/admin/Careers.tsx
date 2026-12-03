@@ -192,7 +192,7 @@ export default function AdminCareers() {
       <Card>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[820px] text-left text-sm">
-            <thead className="bg-navy-50/70 text-[11px] uppercase tracking-wide text-navy-400">
+            <thead className="bg-canvas-soft/70 text-[11px] uppercase tracking-wide text-ink-subtle">
               <tr>
                 <th className="px-4 py-3 font-semibold">Role</th>
                 <th className="px-4 py-3 font-semibold">Requirements</th>
@@ -202,33 +202,33 @@ export default function AdminCareers() {
                 <th className="px-4 py-3 text-right font-semibold">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-navy-50">
+            <tbody className="divide-y divide-line">
               {data.careers.map((career) => {
                 const requirements = data.requirements.filter((requirement) => requirement.careerId === career.id);
                 const total = requirements.reduce((sum, requirement) => sum + requirement.weight, 0);
                 return (
-                  <tr key={career.id} className="hover:bg-navy-50/40">
+                  <tr key={career.id} className="hover:bg-canvas-soft/40">
                     <td className="px-4 py-3">
-                      <p className="text-xs font-semibold text-navy-900">{career.title}</p>
-                      <p className="text-[11px] text-navy-400">{career.code}</p>
+                      <p className="text-xs font-semibold text-ink">{career.title}</p>
+                      <p className="text-[11px] text-ink-subtle">{career.code}</p>
                     </td>
                     <td className="px-4 py-3">
                       <div className="flex flex-wrap gap-1">
                         {requirements.slice(0, 4).map((requirement) => (
-                          <span key={requirement.id} className="rounded-full bg-navy-50 px-2 py-0.5 text-[10px] text-navy-500">
+                          <span key={requirement.id} className="rounded-full bg-canvas-soft px-2 py-0.5 text-[10px] text-ink-muted">
                             {data.domains.find((domain) => domain.id === requirement.domainId)?.code} {Math.round(requirement.weight * 100)}%
                           </span>
                         ))}
-                        {requirements.length > 4 ? <span className="text-[10px] text-navy-400">+{requirements.length - 4}</span> : null}
+                        {requirements.length > 4 ? <span className="text-[10px] text-ink-subtle">+{requirements.length - 4}</span> : null}
                       </div>
                     </td>
                     <td className="px-4 py-3">
                       <div className="w-24">
                         <ProgressBar value={total * 100} tone={Math.abs(total - 1) < 0.02 ? 'teal' : 'amber'} className="h-1.5" />
-                        <span className="text-[10px] text-navy-400">{total.toFixed(2)}</span>
+                        <span className="text-[10px] text-ink-subtle">{total.toFixed(2)}</span>
                       </div>
                     </td>
-                    <td className="px-4 py-3 text-xs text-navy-600">{preferenceCounts[career.id] ?? 0}</td>
+                    <td className="px-4 py-3 text-xs text-ink-muted">{preferenceCounts[career.id] ?? 0}</td>
                     <td className="px-4 py-3"><Toggle label={`Toggle ${career.title}`} checked={career.isActive} onChange={(value) => void toggleActive(career, value)} /></td>
                     <td className="px-4 py-3">
                       <div className="flex justify-end gap-1">
@@ -278,11 +278,11 @@ export default function AdminCareers() {
             <Textarea rows={2} value={form.recommendations} onChange={(event) => setForm((current) => ({ ...current, recommendations: event.target.value }))} />
           </Field>
 
-          <div className="rounded-lg border border-navy-100 p-3">
+          <div className="rounded-lg border border-line p-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <p className="text-sm font-semibold text-navy-900">Competency requirements</p>
-                <p className="text-[11px] text-navy-400">Total weight {requirements.reduce((total, requirement) => total + Number(requirement.weight), 0).toFixed(2)} — must equal 1.00</p>
+                <p className="text-sm font-semibold text-ink">Competency requirements</p>
+                <p className="text-[11px] text-ink-subtle">Total weight {requirements.reduce((total, requirement) => total + Number(requirement.weight), 0).toFixed(2)} — must equal 1.00</p>
               </div>
               <Button
                 size="sm"
@@ -320,12 +320,12 @@ export default function AdminCareers() {
                   <Button size="sm" variant="ghost" icon={Trash2} className="text-rose-600" onClick={() => setRequirements((current) => current.filter((_, entryIndex) => entryIndex !== index))} aria-label="Remove requirement" />
                 </div>
               ))}
-              {requirements.length === 0 ? <p className="text-xs text-navy-400">No requirements yet.</p> : null}
+              {requirements.length === 0 ? <p className="text-xs text-ink-subtle">No requirements yet.</p> : null}
             </div>
           </div>
 
-          <label className="flex items-center gap-2 text-sm text-navy-700">
-            <input type="checkbox" className="h-4 w-4 rounded border-navy-300 text-brand-600" checked={form.isActive} onChange={(event) => setForm((current) => ({ ...current, isActive: event.target.checked }))} />
+          <label className="flex items-center gap-2 text-sm text-ink-soft">
+            <input type="checkbox" className="h-4 w-4 rounded border-line-strong text-brand-600" checked={form.isActive} onChange={(event) => setForm((current) => ({ ...current, isActive: event.target.checked }))} />
             Visible to students in career exploration
           </label>
         </div>
@@ -344,17 +344,17 @@ export default function AdminCareers() {
 
       <Card>
         <CardHeader title="Career validation configuration" description="Weights are stored as a system setting so they can be changed without code." />
-        <div className="grid gap-3 p-5 text-xs text-navy-600 sm:grid-cols-5">
+        <div className="grid gap-3 p-5 text-xs text-ink-muted sm:grid-cols-5">
           {Object.entries((data.settings.find((setting) => setting.key === 'validation.weights')?.value as Record<string, number>) ?? {}).map(([key, value]) => (
-            <div key={key} className="rounded-lg bg-navy-50 p-3 text-center">
-              <p className="text-lg font-semibold text-navy-900">{Math.round(Number(value) * 100)}%</p>
-              <p className="capitalize text-navy-400">{key}</p>
+            <div key={key} className="rounded-lg bg-canvas-soft p-3 text-center">
+              <p className="text-lg font-semibold text-ink">{Math.round(Number(value) * 100)}%</p>
+              <p className="capitalize text-ink-subtle">{key}</p>
             </div>
           ))}
         </div>
       </Card>
 
-      <p className="flex items-center gap-1.5 text-xs text-navy-400"><Target className="h-3.5 w-3.5" /> Competency alignment always remains the dominant validation factor.</p>
+      <p className="flex items-center gap-1.5 text-xs text-ink-subtle"><Target className="h-3.5 w-3.5" /> Competency alignment always remains the dominant validation factor.</p>
     </div>
   );
 }

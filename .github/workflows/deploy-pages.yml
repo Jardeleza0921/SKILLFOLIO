@@ -1,4 +1,4 @@
-name: Deploy SkillFolio to GitHub Pages
+name: Deploy PROFUMES to GitHub Pages
 
 on:
   push:

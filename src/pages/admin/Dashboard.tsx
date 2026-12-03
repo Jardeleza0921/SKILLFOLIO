@@ -146,11 +146,11 @@ export default function AdminDashboard() {
                   const max = Math.max(1, ...metrics.academicDistribution.map((entry) => entry.count));
                   return (
                     <div key={bucket.name}>
-                      <div className="flex items-center justify-between text-xs text-navy-600">
+                      <div className="flex items-center justify-between text-xs text-ink-muted">
                         <span>{bucket.name}</span>
-                        <span className="font-semibold text-navy-900">{bucket.count} student(s)</span>
+                        <span className="font-semibold text-ink">{bucket.count} student(s)</span>
                       </div>
-                      <div className="mt-1 h-2.5 overflow-hidden rounded-full bg-navy-100">
+                      <div className="mt-1 h-2.5 overflow-hidden rounded-full bg-canvas-soft">
                         <div className="h-full rounded-full" style={{ width: `${(bucket.count / max) * 100}%`, background: bucket.color }} />
                       </div>
                     </div>
@@ -170,8 +170,8 @@ export default function AdminDashboard() {
               { label: 'Rejected', value: data!.certifications.filter((entry) => entry.status === 'rejected').length, tone: 'danger' as const },
               { label: 'Expired', value: data!.certifications.filter((entry) => entry.status === 'expired').length, tone: 'neutral' as const },
             ].map((row) => (
-              <div key={row.label} className="flex items-center justify-between rounded-lg border border-navy-100 px-3 py-2">
-                <span className="text-xs text-navy-600">{row.label}</span>
+              <div key={row.label} className="flex items-center justify-between rounded-lg border border-line px-3 py-2">
+                <span className="text-xs text-ink-muted">{row.label}</span>
                 <Badge tone={row.tone}>{row.value}</Badge>
               </div>
             ))}
@@ -205,9 +205,9 @@ export default function AdminDashboard() {
             <CardHeader title="Validation outcomes" description="Classifications recorded across all validation runs." />
             <div className="grid grid-cols-2 gap-2 p-4">
               {metrics.classifications.map((entry) => (
-                <div key={entry.name} className="rounded-lg bg-navy-50 px-3 py-2">
-                  <p className="text-lg font-semibold text-navy-900">{entry.count}</p>
-                  <p className="text-[11px] text-navy-500">{entry.name}</p>
+                <div key={entry.name} className="rounded-lg bg-canvas-soft px-3 py-2">
+                  <p className="text-lg font-semibold text-ink">{entry.count}</p>
+                  <p className="text-[11px] text-ink-muted">{entry.name}</p>
                 </div>
               ))}
             </div>
@@ -220,7 +220,7 @@ export default function AdminDashboard() {
           <CardHeader title="Students needing attention" description="Pending verification, no assessment, or an open support request." />
           <div className="overflow-x-auto">
             <table className="w-full min-w-[640px] text-left text-sm">
-              <thead className="bg-navy-50/70 text-[11px] uppercase tracking-wide text-navy-400">
+              <thead className="bg-canvas-soft/70 text-[11px] uppercase tracking-wide text-ink-subtle">
                 <tr>
                   <th className="px-4 py-2.5 font-semibold">Student</th>
                   <th className="px-4 py-2.5 font-semibold">Course</th>
@@ -229,22 +229,22 @@ export default function AdminDashboard() {
                   <th className="px-4 py-2.5 font-semibold">Portfolio</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-navy-50">
+              <tbody className="divide-y divide-line">
                 {metrics.profilesWithPortfolio.slice(0, 6).map(({ profile, academic, career, portfolio }) => (
                   <tr key={profile.id}>
                     <td className="px-4 py-2.5">
-                      <p className="text-xs font-semibold text-navy-900">{profile.firstName} {profile.lastName}</p>
-                      <p className="text-[11px] text-navy-400">Year {profile.yearLevel}</p>
+                      <p className="text-xs font-semibold text-ink">{profile.firstName} {profile.lastName}</p>
+                      <p className="text-[11px] text-ink-subtle">Year {profile.yearLevel}</p>
                     </td>
-                    <td className="px-4 py-2.5 text-xs text-navy-500">{profile.course}</td>
+                    <td className="px-4 py-2.5 text-xs text-ink-muted">{profile.course}</td>
                     <td className="px-4 py-2.5 text-xs">
-                      {academic.cumulativeAverage === null ? <Badge tone="neutral">No average</Badge> : <span className="font-medium text-navy-700">{academic.cumulativeAverage}</span>}
+                      {academic.cumulativeAverage === null ? <Badge tone="neutral">No average</Badge> : <span className="font-medium text-ink-soft">{academic.cumulativeAverage}</span>}
                     </td>
-                    <td className="px-4 py-2.5 text-xs text-navy-500">{career?.title ?? '—'}</td>
+                    <td className="px-4 py-2.5 text-xs text-ink-muted">{career?.title ?? '—'}</td>
                     <td className="px-4 py-2.5">
                       <div className="w-24">
                         <ProgressBar value={portfolio?.percent ?? 0} className="h-1.5" />
-                        <span className="text-[10px] text-navy-400">{portfolio?.percent ?? 0}%</span>
+                        <span className="text-[10px] text-ink-subtle">{portfolio?.percent ?? 0}%</span>
                       </div>
                     </td>
                   </tr>
@@ -252,7 +252,7 @@ export default function AdminDashboard() {
               </tbody>
             </table>
           </div>
-          <div className="border-t border-navy-50 px-4 py-2.5">
+          <div className="border-t border-line px-4 py-2.5">
             <Link to="/admin/students" className="text-xs font-semibold text-brand-700 hover:underline">Open student management</Link>
           </div>
         </Card>
@@ -262,19 +262,19 @@ export default function AdminDashboard() {
           <ol className="space-y-3 p-5">
             {metrics.logs.slice(0, 6).map((log) => (
               <li key={log.id} className="flex gap-2.5 text-xs">
-                <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-navy-50 text-navy-500">
+                <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-canvas-soft text-ink-muted">
                   {log.actorRole === 'admin' ? <ShieldCheck className="h-3 w-3" /> : <Activity className="h-3 w-3" />}
                 </span>
                 <div className="min-w-0">
-                  <p className="font-semibold text-navy-800">{log.action}</p>
-                  <p className="line-clamp-2 text-navy-500">{log.details}</p>
-                  <p className="text-[10px] text-navy-400">{relativeTime(log.createdAt)}</p>
+                  <p className="font-semibold text-ink">{log.action}</p>
+                  <p className="line-clamp-2 text-ink-muted">{log.details}</p>
+                  <p className="text-[10px] text-ink-subtle">{relativeTime(log.createdAt)}</p>
                 </div>
               </li>
             ))}
-            {metrics.logs.length === 0 ? <p className="text-xs text-navy-400">No activity in this window.</p> : null}
+            {metrics.logs.length === 0 ? <p className="text-xs text-ink-subtle">No activity in this window.</p> : null}
           </ol>
-          <div className="border-t border-navy-50 px-4 py-2.5">
+          <div className="border-t border-line px-4 py-2.5">
             <Link to="/admin/logs" className="text-xs font-semibold text-brand-700 hover:underline">View full audit log</Link>
           </div>
         </Card>
@@ -284,34 +284,34 @@ export default function AdminDashboard() {
         <Card className="flex items-center gap-3 p-4">
           <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-teal-50 text-teal-700"><Sparkles className="h-4 w-4" /></span>
           <div>
-            <p className="text-lg font-semibold text-navy-900">{metrics.completionRate}%</p>
-            <p className="text-[11px] text-navy-400">Development completion</p>
+            <p className="text-lg font-semibold text-ink">{metrics.completionRate}%</p>
+            <p className="text-[11px] text-ink-subtle">Development completion</p>
           </div>
         </Card>
         <Card className="flex items-center gap-3 p-4">
           <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-50 text-brand-700"><Award className="h-4 w-4" /></span>
           <div>
-            <p className="text-lg font-semibold text-navy-900">{data!.certifications.length}</p>
-            <p className="text-[11px] text-navy-400">Certification records</p>
+            <p className="text-lg font-semibold text-ink">{data!.certifications.length}</p>
+            <p className="text-[11px] text-ink-subtle">Certification records</p>
           </div>
         </Card>
         <Card className="flex items-center gap-3 p-4">
           <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-amber-50 text-amber-700"><ClipboardCheck className="h-4 w-4" /></span>
           <div>
-            <p className="text-lg font-semibold text-navy-900">{data!.validations.length}</p>
-            <p className="text-[11px] text-navy-400">Validation runs</p>
+            <p className="text-lg font-semibold text-ink">{data!.validations.length}</p>
+            <p className="text-[11px] text-ink-subtle">Validation runs</p>
           </div>
         </Card>
         <Card className="flex items-center gap-3 p-4">
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-navy-100 text-navy-700"><Activity className="h-4 w-4" /></span>
+          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-canvas-soft text-ink-soft"><Activity className="h-4 w-4" /></span>
           <div>
-            <p className="text-lg font-semibold text-navy-900">{data!.requests.filter((request) => request.status !== 'resolved' && request.status !== 'closed').length}</p>
-            <p className="text-[11px] text-navy-400">Open support requests</p>
+            <p className="text-lg font-semibold text-ink">{data!.requests.filter((request) => request.status !== 'resolved' && request.status !== 'closed').length}</p>
+            <p className="text-[11px] text-ink-subtle">Open support requests</p>
           </div>
         </Card>
       </div>
 
-      <p className="text-xs text-navy-400">
+      <p className="text-xs text-ink-subtle">
         Most recent preference recorded {metrics.profilesWithPortfolio.some((entry) => entry.career) ? 'for the students above' : 'not yet'} · Dashboard generated {formatDate(new Date().toISOString())}.
       </p>
     </div>

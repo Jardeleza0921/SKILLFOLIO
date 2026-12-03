@@ -84,7 +84,7 @@ export default function StudentCareerExplorer() {
         {preferredCareer ? (
           <Badge tone="teal" className="ml-auto">Preferred: {preferredCareer.title}</Badge>
         ) : (
-          <span className="ml-auto text-xs text-navy-400">No preferred career selected yet</span>
+          <span className="ml-auto text-xs text-ink-subtle">No preferred career selected yet</span>
         )}
       </div>
 
@@ -102,21 +102,21 @@ export default function StudentCareerExplorer() {
                 key={career.id}
                 type="button"
                 onClick={() => setSelectedId(career.id)}
-                className={`flex flex-col rounded-xl border bg-white p-5 text-left shadow-card transition hover:-translate-y-0.5 hover:shadow-lift ${
-                  isPreferred ? 'border-teal-400 ring-1 ring-teal-200' : 'border-navy-100'
+                className={`flex flex-col rounded-xl border bg-surface p-5 text-left shadow-card transition hover:-translate-y-0.5 hover:shadow-lift ${
+                  isPreferred ? 'border-teal-400 ring-1 ring-teal-200' : 'border-line'
                 }`}
               >
                 <div className="flex items-start justify-between gap-2">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-navy-900 text-teal-300">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-strong text-teal-300">
                     <BriefcaseBusiness className="h-4 w-4" />
                   </span>
                   {isPreferred ? <Badge tone="success">Preferred</Badge> : score !== undefined ? <Badge tone="brand">{score}% fit</Badge> : <Badge tone="neutral">Not assessed</Badge>}
                 </div>
-                <h2 className="mt-3 font-display text-base font-semibold text-navy-900">{career.title}</h2>
-                <p className="mt-1 line-clamp-3 text-xs leading-relaxed text-navy-500">{career.description}</p>
+                <h2 className="mt-3 font-display text-base font-semibold text-ink">{career.title}</h2>
+                <p className="mt-1 line-clamp-3 text-xs leading-relaxed text-ink-muted">{career.description}</p>
                 <div className="mt-3 flex flex-wrap gap-1">
                   {career.technologies.slice(0, 4).map((technology) => (
-                    <span key={technology} className="rounded-full bg-navy-50 px-2 py-0.5 text-[10px] font-medium text-navy-500">{technology}</span>
+                    <span key={technology} className="rounded-full bg-canvas-soft px-2 py-0.5 text-[10px] font-medium text-ink-muted">{technology}</span>
                   ))}
                 </div>
                 {score !== undefined ? (
@@ -158,24 +158,24 @@ export default function StudentCareerExplorer() {
       >
         {selected ? (
           <div className="space-y-5">
-            <div className="flex flex-wrap items-center gap-3 rounded-xl bg-navy-50 p-4">
+            <div className="flex flex-wrap items-center gap-3 rounded-xl bg-canvas-soft p-4">
               <div className="flex-1">
-                <p className="text-[11px] font-semibold uppercase tracking-wide text-navy-400">Current alignment</p>
-                <p className="mt-1 font-display text-2xl font-semibold text-navy-900">
+                <p className="text-[11px] font-semibold uppercase tracking-wide text-ink-subtle">Current alignment</p>
+                <p className="mt-1 font-display text-2xl font-semibold text-ink">
                   {selectedScore !== undefined ? `${selectedScore}%` : 'Not assessed'}
                 </p>
-                <p className="text-xs text-navy-500">
+                <p className="text-xs text-ink-muted">
                   {selectedMatch ? `${selectedMatch.contributions.filter((entry) => entry.status === 'met').length} of ${selectedMatch.contributions.length} requirements met` : 'Take the assessment to calculate alignment.'}
                 </p>
               </div>
-              {selectedScore !== undefined ? <ProgressBar value={selectedScore} className="w-32" /> : <Compass className="h-8 w-8 text-navy-300" />}
+              {selectedScore !== undefined ? <ProgressBar value={selectedScore} className="w-32" /> : <Compass className="h-8 w-8 text-ink-subtle" />}
             </div>
 
             <section>
-              <h3 className="text-sm font-semibold text-navy-900">Required competencies</h3>
-              <div className="mt-2 overflow-hidden rounded-lg border border-navy-100">
+              <h3 className="text-sm font-semibold text-ink">Required competencies</h3>
+              <div className="mt-2 overflow-hidden rounded-lg border border-line">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-navy-50/70 uppercase tracking-wide text-navy-400">
+                  <thead className="bg-canvas-soft/70 uppercase tracking-wide text-ink-subtle">
                     <tr>
                       <th className="px-3 py-2 font-semibold">Domain</th>
                       <th className="px-3 py-2 font-semibold">Weight</th>
@@ -183,18 +183,18 @@ export default function StudentCareerExplorer() {
                       <th className="px-3 py-2 font-semibold">Your level</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-navy-50">
+                  <tbody className="divide-y divide-line">
                     {requirements.map((requirement) => {
                       const competence = data.competencies.find((entry) => entry.domainId === requirement.domainId);
                       const domain = data.domains.find((entry) => entry.id === requirement.domainId);
                       const current = competence?.computedLevel ?? 0;
                       return (
                         <tr key={requirement.id}>
-                          <td className="px-3 py-2 text-navy-700">{domain?.name}</td>
-                          <td className="px-3 py-2 text-navy-500">{Math.round(requirement.weight * 100)}%</td>
-                          <td className="px-3 py-2 text-navy-500">{PROFICIENCY_LEVELS[requirement.minLevel].short}</td>
+                          <td className="px-3 py-2 text-ink-soft">{domain?.name}</td>
+                          <td className="px-3 py-2 text-ink-muted">{Math.round(requirement.weight * 100)}%</td>
+                          <td className="px-3 py-2 text-ink-muted">{PROFICIENCY_LEVELS[requirement.minLevel].short}</td>
                           <td className="px-3 py-2">
-                            <span className={current >= requirement.minLevel ? 'font-semibold text-teal-700' : current > 0 ? 'font-semibold text-amber-700' : 'text-navy-400'}>
+                            <span className={current >= requirement.minLevel ? 'font-semibold text-teal-700' : current > 0 ? 'font-semibold text-amber-700' : 'text-ink-subtle'}>
                               {current > 0 ? PROFICIENCY_LEVELS[current].short : 'No evidence'}
                             </span>
                           </td>
@@ -208,36 +208,36 @@ export default function StudentCareerExplorer() {
 
             <div className="grid gap-4 sm:grid-cols-2">
               <section>
-                <h3 className="text-sm font-semibold text-navy-900">Responsibilities</h3>
-                <ul className="mt-2 list-disc space-y-1 pl-5 text-xs text-navy-600">
+                <h3 className="text-sm font-semibold text-ink">Responsibilities</h3>
+                <ul className="mt-2 list-disc space-y-1 pl-5 text-xs text-ink-muted">
                   {selected.responsibilities.map((item) => <li key={item}>{item}</li>)}
                 </ul>
               </section>
               <section>
-                <h3 className="text-sm font-semibold text-navy-900">Technologies</h3>
+                <h3 className="text-sm font-semibold text-ink">Technologies</h3>
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   {selected.technologies.map((technology) => (
-                    <span key={technology} className="rounded-full border border-navy-200 px-2 py-0.5 text-[11px] text-navy-600">{technology}</span>
+                    <span key={technology} className="rounded-full border border-line-strong px-2 py-0.5 text-[11px] text-ink-muted">{technology}</span>
                   ))}
                 </div>
               </section>
               <section>
-                <h3 className="text-sm font-semibold text-navy-900">Recommended certifications</h3>
-                <ul className="mt-2 list-disc space-y-1 pl-5 text-xs text-navy-600">
+                <h3 className="text-sm font-semibold text-ink">Recommended certifications</h3>
+                <ul className="mt-2 list-disc space-y-1 pl-5 text-xs text-ink-muted">
                   {selected.recommendedCertifications.map((item) => <li key={item}>{item}</li>)}
                 </ul>
               </section>
               <section>
-                <h3 className="text-sm font-semibold text-navy-900">Suggested projects</h3>
-                <ul className="mt-2 list-disc space-y-1 pl-5 text-xs text-navy-600">
+                <h3 className="text-sm font-semibold text-ink">Suggested projects</h3>
+                <ul className="mt-2 list-disc space-y-1 pl-5 text-xs text-ink-muted">
                   {selected.suggestedProjects.map((item) => <li key={item}>{item}</li>)}
                 </ul>
               </section>
             </div>
 
             <section>
-              <h3 className="text-sm font-semibold text-navy-900">Development recommendations</h3>
-              <ul className="mt-2 space-y-1.5 text-xs text-navy-600">
+              <h3 className="text-sm font-semibold text-ink">Development recommendations</h3>
+              <ul className="mt-2 space-y-1.5 text-xs text-ink-muted">
                 {selected.recommendations.map((item) => (
                   <li key={item} className="flex items-start gap-2">
                     <span className="mt-1 h-1 w-1 shrink-0 rounded-full bg-teal-500" />

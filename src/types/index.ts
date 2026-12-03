@@ -39,9 +39,12 @@ export interface StudentProfile {
   yearLevel: number;
   academicHistory?: string | null;
   professionalSummary?: string | null;
+  careerObjective?: string | null;
   careerInterests: string[];
   technicalSkills: string[];
+  technicalInterests?: string[];
   softSkills: string[];
+  strengths?: string[];
   updatedAt: string;
 }
 
@@ -316,9 +319,22 @@ export interface Achievement {
   title: string;
   organization: string;
   date: string;
-  category: 'award' | 'competition' | 'recognition' | 'other';
+  category:
+    | 'award'
+    | 'competition'
+    | 'recognition'
+    | 'academic'
+    | 'seminar'
+    | 'workshop'
+    | 'training'
+    | 'internship'
+    | 'volunteer'
+    | 'freelance'
+    | 'other';
   description: string;
   fileUrl?: string | null;
+  /** Optional link to evidence: repository, certificate or employer page. */
+  link?: string | null;
 }
 
 export interface CareerRole {

@@ -2,87 +2,94 @@ import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   Award,
-  BarChart3,
+  BadgeCheck,
   BookOpen,
   BriefcaseBusiness,
   CheckCircle2,
   ClipboardCheck,
+  Compass,
   Database,
   FileText,
+  FolderKanban,
   GraduationCap,
   MonitorCog,
   ShieldCheck,
   Sparkles,
   Target,
-  Wrench,
+  Trophy,
 } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { Badge, Button } from '../components/ui';
-import { APP_TAGLINE, DISCLAIMER } from '../shared/constants';
+import { ThemeMenu } from '../components/ThemeMenu';
+import { APP_CAPSTONE, APP_NAME, APP_TAGLINE, DISCLAIMER } from '../shared/constants';
 
-const features = [
+const pillars = [
   {
     icon: BookOpen,
-    title: 'Academic record',
+    title: 'Academic profile',
     text: 'Unit-weighted semester and cumulative averages from your real grade records, with unverified entries kept separate.',
   },
   {
     icon: ClipboardCheck,
     title: 'Competency assessment',
-    text: 'A ten-domain IT diagnostic that reports demonstrated levels per domain and explains every score.',
+    text: 'A ten-domain IT diagnostic that reports demonstrated levels per domain and explains the calculation behind every score.',
   },
   {
-    icon: Wrench,
+    icon: FolderKanban,
     title: 'Evidence, not claims',
-    text: 'Projects, certifications and administrator verification are recorded as distinct evidence categories.',
+    text: 'Projects, credentials and administrator verification are recorded as distinct evidence categories — self-declared skills never become verified levels.',
   },
   {
-    icon: Target,
-    title: 'Career validation',
-    text: 'See how your evidenced competencies align with a chosen IT career, with gaps and next steps spelled out.',
+    icon: Compass,
+    title: 'Career direction',
+    text: 'Compare your evidenced competencies against IT career requirements, with gaps and next steps spelled out.',
   },
   {
     icon: Sparkles,
     title: 'Development plan',
-    text: 'A tiered plan built from your actual gaps. Progress is only credited when improvement is demonstrated.',
+    text: 'A tiered plan built from your actual gaps. Progress is credited when completion criteria are met, not when a box is ticked.',
   },
   {
     icon: FileText,
-    title: 'Portfolio & resume',
-    text: 'Turn your record into a professional portfolio and printable resume, with private sections by default.',
+    title: 'Resume & portfolio',
+    text: 'Three résumé layouts and a section-controlled portfolio, generated only from records you entered. Private by default.',
   },
 ];
 
 const journey = [
-  'Create your profile',
-  'Record academic results',
-  'Take the competency diagnostic',
-  'Document projects and certifications',
-  'Explore IT careers',
-  'Validate your chosen direction',
-  'Work through your development plan',
-  'Reassess and update your portfolio',
+  { title: 'Establish identity', text: 'Profile, programme, objective and strengths.' },
+  { title: 'Record academics', text: 'Grades, units, semesters and achievements.' },
+  { title: 'Demonstrate competency', text: 'Diagnostic assessment across IT domains.' },
+  { title: 'Build evidence', text: 'Projects, credentials, internships and awards.' },
+  { title: 'Choose direction', text: 'Explore IT careers and validate alignment.' },
+  { title: 'Develop and present', text: 'Close gaps, generate a résumé, publish a portfolio.' },
 ];
 
 export default function LandingPage() {
   const { user, runtime } = useAuth();
 
   return (
-    <div className="min-h-screen bg-white">
-      <header className="sticky top-0 z-40 border-b border-navy-100 bg-white/90 backdrop-blur">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
+    <div className="min-h-screen">
+      <header className="sticky top-0 z-40 border-b border-line bg-surface/80 backdrop-blur-xl">
+        <div className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
           <Link to="/" className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-navy-900 text-teal-300">
-              <GraduationCap className="h-5 w-5" aria-hidden />
+            <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-strong font-display text-sm font-bold text-white shadow-soft">
+              P
             </span>
-            <span className="font-display text-lg font-semibold tracking-tight text-navy-900">SkillFolio</span>
+            <span className="leading-tight">
+              <span className="block font-display text-sm font-semibold tracking-[0.2em] text-ink">{APP_NAME}</span>
+              <span className="hidden text-[10px] font-medium uppercase tracking-[0.14em] text-ink-subtle sm:block">
+                Professional profiling
+              </span>
+            </span>
           </Link>
-          <nav className="hidden items-center gap-6 text-sm font-medium text-navy-600 md:flex" aria-label="Site">
-            <a href="#features" className="transition hover:text-navy-900">Platform</a>
-            <a href="#journey" className="transition hover:text-navy-900">Student journey</a>
-            <a href="#modes" className="transition hover:text-navy-900">Deployment modes</a>
+          <nav className="hidden items-center gap-6 text-sm font-medium text-ink-muted md:flex" aria-label="Site">
+            <a href="#platform" className="transition hover:text-ink">Platform</a>
+            <a href="#journey" className="transition hover:text-ink">Student journey</a>
+            <a href="#modes" className="transition hover:text-ink">Deployment</a>
           </nav>
           <div className="flex items-center gap-2">
+            <ThemeMenu />
             {user ? (
               <Link to={user.role === 'admin' ? '/admin' : '/app'}>
                 <Button size="sm" icon={ArrowRight}>Open my portal</Button>
@@ -101,182 +108,236 @@ export default function LandingPage() {
         </div>
       </header>
 
-      <section className="relative overflow-hidden bg-navy-950 text-white">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(31,174,155,0.22),transparent_45%),radial-gradient(circle_at_80%_0%,rgba(12,145,240,0.25),transparent_50%)]" aria-hidden />
-        <div className="relative mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:py-24">
+      <section className="relative overflow-hidden">
+        <div className="absolute inset-0" aria-hidden>
+          <div className="absolute -left-32 top-0 h-[28rem] w-[28rem] rounded-full bg-brand-400/20 blur-3xl" />
+          <div className="absolute -right-24 top-24 h-[24rem] w-[24rem] rounded-full bg-teal-400/20 blur-3xl" />
+        </div>
+        <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-4 py-16 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:py-24">
           <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-semibold text-teal-200">
-              <ShieldCheck className="h-3.5 w-3.5" />
-              IT student development platform
+            <span className="inline-flex items-center gap-2 rounded-full border border-line-strong bg-surface/70 px-3 py-1 text-[11px] font-semibold text-ink-muted shadow-soft">
+              <ShieldCheck className="h-3.5 w-3.5 text-teal-600" />
+              Capstone platform for IT students
             </span>
-            <h1 className="mt-6 font-display text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
-              Your IT journey,
-              <span className="block text-teal-300">recorded and validated.</span>
+            <h1 className="mt-6 text-balance font-display text-4xl font-semibold leading-[1.05] tracking-tight text-ink sm:text-5xl lg:text-[3.4rem]">
+              One professional record,
+              <span className="block text-brand-600">from enrolment to employment.</span>
             </h1>
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-navy-200">
-              {APP_TAGLINE} SkillFolio brings your grades, demonstrated technical competencies, projects,
-              certifications and career direction into one explainable development record.
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-ink-muted">
+              {APP_NAME} brings your academic history, demonstrated IT competencies, credentials, projects and career direction into a single
+              explainable profile — then turns it into a résumé and portfolio you can defend.
             </p>
+            <p className="mt-3 text-sm font-semibold text-teal-700">{APP_TAGLINE}</p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <Link to="/register">
-                <Button size="lg" variant="teal" icon={ArrowRight}>Start your folio</Button>
+                <Button size="lg" icon={ArrowRight}>Start your profile</Button>
               </Link>
               <Link to="/login">
-                <Button size="lg" variant="secondary" className="border-white/20 bg-white/10 text-white hover:bg-white/20">
-                  Explore the demo
-                </Button>
+                <Button size="lg" variant="secondary" icon={MonitorCog}>Try the demo</Button>
               </Link>
             </div>
-            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-xs text-navy-300">
-              <span className="flex items-center gap-1.5"><CheckCircle2 className="h-3.5 w-3.5 text-teal-400" /> No paid AI service required</span>
-              <span className="flex items-center gap-1.5"><CheckCircle2 className="h-3.5 w-3.5 text-teal-400" /> Explainable scoring</span>
-              <span className="flex items-center gap-1.5"><CheckCircle2 className="h-3.5 w-3.5 text-teal-400" /> Private by default</span>
+            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-xs text-ink-subtle">
+              <span className="flex items-center gap-1.5"><CheckCircle2 className="h-3.5 w-3.5 text-teal-600" /> No paid services required</span>
+              <span className="flex items-center gap-1.5"><CheckCircle2 className="h-3.5 w-3.5 text-teal-600" /> Explainable scoring</span>
+              <span className="flex items-center gap-1.5"><CheckCircle2 className="h-3.5 w-3.5 text-teal-600" /> Private by default</span>
             </div>
           </div>
 
           <div className="relative">
-            <div className="rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur">
-              <div className="rounded-xl bg-white p-5 text-navy-900 shadow-lift">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-[10px] font-semibold uppercase tracking-wider text-navy-400">Career validation</p>
-                    <p className="mt-1 font-display text-lg font-semibold">Full-Stack Developer</p>
+            <div className="absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-brand-500/15 via-transparent to-teal-500/15 blur-2xl" aria-hidden />
+            <div className="relative space-y-3">
+              <div className="rounded-2xl border border-line bg-surface p-5 shadow-card">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="flex items-center gap-3">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-strong font-display text-sm font-semibold text-white">
+                      AR
+                    </span>
+                    <div>
+                      <p className="font-display text-sm font-semibold text-ink">Alex Reyes</p>
+                      <p className="text-[11px] text-ink-subtle">BS Information Technology · Year 3</p>
+                    </div>
                   </div>
-                  <Badge tone="success">Good alignment</Badge>
+                  <Badge tone="success">Profile 86%</Badge>
                 </div>
-                <div className="mt-5 grid grid-cols-2 gap-3">
-                  <div className="rounded-lg bg-navy-50 p-3">
-                    <p className="text-[10px] font-semibold uppercase tracking-wide text-navy-400">Alignment</p>
-                    <p className="mt-1 font-display text-2xl font-semibold text-teal-600">78%</p>
-                  </div>
-                  <div className="rounded-lg bg-navy-50 p-3">
-                    <p className="text-[10px] font-semibold uppercase tracking-wide text-navy-400">Readiness</p>
-                    <p className="mt-1 font-display text-2xl font-semibold text-navy-900">6 / 8</p>
-                  </div>
-                </div>
-                <div className="mt-4 space-y-3">
+                <div className="mt-4 grid grid-cols-3 gap-2">
                   {[
-                    { label: 'Web Development', value: 86, tone: 'bg-teal-500' },
-                    { label: 'Software Development', value: 62, tone: 'bg-amber-500' },
-                    { label: 'Cloud Computing', value: 38, tone: 'bg-rose-400' },
-                  ].map((item) => (
-                    <div key={item.label}>
-                      <div className="flex items-center justify-between text-xs font-medium text-navy-600">
-                        <span>{item.label}</span>
-                        <span>{item.value}%</span>
+                    { label: 'Cumulative', value: '2.1', note: 'verified only' },
+                    { label: 'Domains', value: '7 / 10', note: 'evidenced' },
+                    { label: 'Credentials', value: '3', note: 'verified' },
+                  ].map((stat) => (
+                    <div key={stat.label} className="rounded-xl bg-canvas-soft/80 p-2.5">
+                      <p className="text-[9px] font-semibold uppercase tracking-wide text-ink-subtle">{stat.label}</p>
+                      <p className="mt-0.5 font-display text-base font-semibold text-ink">{stat.value}</p>
+                      <p className="text-[9px] text-ink-subtle">{stat.note}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="ml-6 rounded-2xl border border-line bg-surface p-4 shadow-card">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-subtle">Career alignment</p>
+                <div className="mt-2 space-y-2">
+                  {[
+                    { role: 'Web Developer', score: 82, tone: 'bg-teal-500' },
+                    { role: 'Systems Analyst', score: 68, tone: 'bg-brand-500' },
+                    { role: 'Data Analyst', score: 54, tone: 'bg-brand-300' },
+                  ].map((row) => (
+                    <div key={row.role}>
+                      <div className="flex items-center justify-between text-[11px] text-ink-muted">
+                        <span>{row.role}</span>
+                        <span className="font-semibold text-ink">{row.score}%</span>
                       </div>
-                      <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-navy-100">
-                        <div className={`h-full rounded-full ${item.tone}`} style={{ width: `${item.value}%` }} />
+                      <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-canvas-soft">
+                        <div className={`h-full rounded-full ${row.tone}`} style={{ width: `${row.score}%` }} />
                       </div>
                     </div>
                   ))}
                 </div>
-                <p className="mt-4 border-t border-navy-100 pt-3 text-[11px] leading-relaxed text-navy-400">
-                  Competency alignment carries the greatest weight. Grades support the result; they never decide it.
-                </p>
+                <p className="mt-2.5 text-[9px] leading-relaxed text-ink-subtle">Illustrative demo data, not a real student record.</p>
               </div>
-            </div>
-            <div className="absolute -bottom-5 -left-4 hidden rounded-xl border border-white/10 bg-navy-900/90 px-4 py-3 text-xs text-navy-200 shadow-lift sm:block">
-              <p className="flex items-center gap-2 font-semibold text-white"><BarChart3 className="h-4 w-4 text-teal-300" /> 10 competency domains</p>
-              <p className="mt-1 text-navy-300">Assessment + project + certification evidence</p>
+
+              <div className="ml-12 flex items-center gap-3 rounded-2xl border border-line bg-surface p-4 shadow-card">
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
+                  <FileText className="h-4 w-4" />
+                </span>
+                <div>
+                  <p className="text-xs font-semibold text-ink">Résumé & portfolio ready</p>
+                  <p className="text-[11px] text-ink-subtle">Classic, modern or compact · PDF export</p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section id="features" className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
-        <div className="max-w-2xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-600">What SkillFolio does</p>
-          <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight text-navy-900">
-            One record that connects performance, evidence and direction
+      <section id="platform" className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
+        <div className="max-w-3xl">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-600">The platform</p>
+          <h2 className="mt-2 text-balance font-display text-3xl font-semibold tracking-tight text-ink">
+            One environment for the whole student journey.
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-navy-500">
-            Every module feeds the same student development profile. Nothing is decorative, and no score appears without an explanation.
+          <p className="mt-3 text-sm leading-relaxed text-ink-muted">
+            {APP_CAPSTONE}
           </p>
         </div>
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {features.map((feature) => (
-            <div key={feature.title} className="rounded-xl border border-navy-100 bg-white p-5 shadow-card transition hover:-translate-y-0.5 hover:shadow-lift">
-              <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-navy-900 text-teal-300">
-                <feature.icon className="h-5 w-5" aria-hidden />
+          {pillars.map((pillar) => (
+            <div key={pillar.title} className="group rounded-2xl border border-line bg-surface p-5 shadow-card transition-shadow hover:shadow-lift">
+              <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-canvas-soft text-brand-600 shadow-soft transition-colors group-hover:bg-brand-50">
+                <pillar.icon className="h-5 w-5" aria-hidden />
               </span>
-              <h3 className="mt-4 font-display text-base font-semibold text-navy-900">{feature.title}</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-navy-500">{feature.text}</p>
+              <h3 className="mt-4 font-display text-base font-semibold text-ink">{pillar.title}</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">{pillar.text}</p>
             </div>
           ))}
         </div>
       </section>
 
-      <section id="journey" className="border-y border-navy-100 bg-navy-50/60 py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr]">
+      <section id="journey" className="border-y border-line bg-canvas-soft/50">
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div className="max-w-2xl">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-600">Student journey</p>
+              <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight text-ink">Six stages, each with working tools.</h2>
+            </div>
+            <Badge tone="neutral">No fabricated records</Badge>
+          </div>
+          <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {journey.map((stage, index) => (
+              <li key={stage.title} className="relative rounded-2xl border border-line bg-surface p-5 shadow-card">
+                <span className="font-display text-xs font-bold text-brand-500">0{index + 1}</span>
+                <h3 className="mt-2 font-display text-base font-semibold text-ink">{stage.title}</h3>
+                <p className="mt-1 text-sm leading-relaxed text-ink-muted">{stage.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
+        <div className="grid gap-4 lg:grid-cols-3">
+          {[
+            { icon: GraduationCap, title: 'For students', text: 'Build identity, record academics, prove competency, target a career, and produce application-ready documents.' },
+            { icon: Target, title: 'For advisers', text: 'Monitor completion, review submitted credentials, and see where development plans stall — using real system data.' },
+            { icon: Database, title: 'For the institution', text: 'A shared schema, role-based access, activity logs and reports built on records, not fabricated analytics.' },
+          ].map((card) => (
+            <div key={card.title} className="rounded-2xl border border-line bg-surface p-6 shadow-card">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-canvas-soft text-teal-700 shadow-soft">
+                <card.icon className="h-5 w-5" aria-hidden />
+              </span>
+              <h3 className="mt-4 font-display text-base font-semibold text-ink">{card.title}</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">{card.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="modes" className="mx-auto max-w-7xl px-4 pb-16 sm:px-6">
+        <div className="overflow-hidden rounded-3xl border border-line bg-surface shadow-card">
+          <div className="grid gap-8 p-6 sm:p-10 lg:grid-cols-2">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-600">The student journey</p>
-              <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight text-navy-900">From first semester to first offer</h2>
-              <p className="mt-3 text-sm leading-relaxed text-navy-500">
-                Students can revisit any step. The plan updates as evidence and demonstrated competency change — it never
-                locks anyone into a career because an algorithm ranked it highest.
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-600">Deployment</p>
+              <h2 className="mt-2 font-display text-2xl font-semibold tracking-tight text-ink">Two supported modes, honestly labelled.</h2>
+              <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+                This demo is running in <strong className="text-ink">{runtime?.mode === 'server' ? 'server mode' : 'static mode'}</strong>.
               </p>
-              <div className="mt-6 rounded-xl border border-navy-100 bg-white p-4 text-sm text-navy-600 shadow-card">
-                <p className="flex items-start gap-2">
-                  <BriefcaseBusiness className="mt-0.5 h-4 w-4 shrink-0 text-brand-600" />
-                  <span>Career guidance is explainable and advisory. You keep the final choice.</span>
-                </p>
+              <div className="mt-5 space-y-3">
+                <div className="rounded-2xl border border-line bg-canvas-soft/60 p-4">
+                  <p className="flex items-center gap-2 text-sm font-semibold text-ink"><MonitorCog className="h-4 w-4" /> Static mode — GitHub Pages</p>
+                  <p className="mt-1 text-xs leading-relaxed text-ink-muted">
+                    Runs entirely in the browser and stores records in local storage. No server, database or API key required. Data is not shared
+                    between browsers or devices, and demo authentication is not secure.
+                  </p>
+                </div>
+                <div className="rounded-2xl border border-line bg-canvas-soft/60 p-4">
+                  <p className="flex items-center gap-2 text-sm font-semibold text-ink"><Database className="h-4 w-4" /> Server mode — Express + SQLite</p>
+                  <p className="mt-1 text-xs leading-relaxed text-ink-muted">
+                    Server-side sessions, hashed passwords, role enforcement and shared persistence. The same interface and algorithms, with records
+                    that follow the student across devices.
+                  </p>
+                </div>
               </div>
             </div>
-            <ol className="grid gap-3 sm:grid-cols-2">
-              {journey.map((step, index) => (
-                <li key={step} className="flex items-start gap-3 rounded-xl border border-navy-100 bg-white p-4 shadow-sm">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-navy-900 text-xs font-semibold text-white">
-                    {index + 1}
-                  </span>
-                  <span className="pt-1 text-sm font-medium text-navy-700">{step}</span>
-                </li>
-              ))}
-            </ol>
+            <div className="flex flex-col justify-between gap-6 rounded-2xl bg-canvas-soft/70 p-6">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-ink-subtle">What it will not do</p>
+                <ul className="mt-3 space-y-2.5 text-sm text-ink-muted">
+                  {[
+                    'Invent grades, certificates, projects or experience.',
+                    'Label self-reported credentials as verified.',
+                    'Call the career alignment algorithm scientifically validated.',
+                    'Hide its calculation steps behind a black box.',
+                  ].map((item) => (
+                    <li key={item} className="flex gap-2">
+                      <BadgeCheck className="mt-0.5 h-4 w-4 shrink-0 text-teal-600" aria-hidden />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <p className="text-[11px] leading-relaxed text-ink-subtle">{DISCLAIMER}</p>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  <Link to="/register"><Button size="sm" icon={ArrowRight}>Create your profile</Button></Link>
+                  <Link to="/login"><Button size="sm" variant="secondary">Sign in</Button></Link>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      <section id="modes" className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
-        <div className="grid gap-4 md:grid-cols-2">
-          <div className="rounded-xl border border-navy-100 bg-white p-6 shadow-card">
-            <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-amber-50 text-amber-700">
-              <MonitorCog className="h-5 w-5" aria-hidden />
-            </span>
-            <h3 className="mt-4 font-display text-lg font-semibold text-navy-900">Static mode</h3>
-            <p className="mt-2 text-sm leading-relaxed text-navy-500">
-              For GitHub Pages. Runs entirely in your browser with hash routing and local demo records. Accounts exist only
-              on this device: nothing is shared, and the sign-in is demonstration-only, not real security.
-            </p>
-            <p className="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-xs font-medium text-amber-800">
-              Current deployment: {runtime?.mode === 'server' ? 'server mode' : 'static demo mode'}
-            </p>
-          </div>
-          <div className="rounded-xl border border-navy-100 bg-white p-6 shadow-card">
-            <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-brand-50 text-brand-700">
-              <Database className="h-5 w-5" aria-hidden />
-            </span>
-            <h3 className="mt-4 font-display text-lg font-semibold text-navy-900">Server mode</h3>
-            <p className="mt-2 text-sm leading-relaxed text-navy-500">
-              For a school-hosted deployment. Node.js API, normalised SQLite database, scrypt password hashing, server-side
-              authorisation, shared accounts and audited administrator actions.
-            </p>
-            <p className="mt-3 rounded-lg bg-brand-50 px-3 py-2 text-xs font-medium text-brand-800">
-              Administrators are provisioned with <code className="font-mono">npm run provision:admin</code>, never by public registration.
-            </p>
-          </div>
-        </div>
-        <p className="mt-6 max-w-4xl text-xs leading-relaxed text-navy-400">{DISCLAIMER}</p>
-      </section>
-
-      <footer className="border-t border-navy-100 bg-white py-8">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 text-xs text-navy-400 sm:px-6">
-          <span className="flex items-center gap-2 font-display text-sm font-semibold text-navy-700">
-            <Award className="h-4 w-4 text-teal-600" /> SkillFolio
-          </span>
-          <span>IT student academic and competency profiling, portfolio development and career-path validation.</span>
-          <span>Demo data is labelled as demo throughout the application.</span>
+      <footer className="border-t border-line">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-6 text-xs text-ink-subtle sm:px-6">
+          <p className="flex items-center gap-2">
+            <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-strong font-display text-[10px] font-bold text-white">P</span>
+            {APP_NAME} · {APP_TAGLINE}
+          </p>
+          <p className="flex items-center gap-3">
+            <span className="inline-flex items-center gap-1"><Award className="h-3.5 w-3.5" /> Portfolio</span>
+            <span className="inline-flex items-center gap-1"><Trophy className="h-3.5 w-3.5" /> Résumé</span>
+            <span className="inline-flex items-center gap-1"><BriefcaseBusiness className="h-3.5 w-3.5" /> Career</span>
+          </p>
         </div>
       </footer>
     </div>

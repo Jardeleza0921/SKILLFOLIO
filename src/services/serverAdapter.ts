@@ -16,7 +16,7 @@ import {
  * by the authenticated session, so hiding UI is never the only protection.
  */
 
-const TOKEN_KEY = 'skillfolio.server.token';
+const TOKEN_KEY = 'profumes.server.token';
 
 export class ServerAdapter implements DataAdapter {
   mode = 'server' as const;
@@ -47,7 +47,7 @@ export class ServerAdapter implements DataAdapter {
     try {
       response = await fetch(`${this.baseUrl}${path}`, { ...init, headers });
     } catch {
-      throw new DataError('The SkillFolio server is unreachable. Check that the API is running.', 503);
+      throw new DataError('The PROFUMES server is unreachable. Check that the API is running.', 503);
     }
     if (response.status === 204) return undefined as T;
     const text = await response.text();

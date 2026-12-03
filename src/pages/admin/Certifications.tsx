@@ -83,9 +83,9 @@ export default function AdminCertifications() {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="Certification management"
-        title="Verification queue"
-        description="Inspect evidence and record a decision. Uploaded certificates are never verified automatically, and only verified evidence raises a competency level."
+        eyebrow="Credential & portfolio monitoring"
+        title="Credentials & awards"
+        description="Inspect certification evidence and record a decision. Uploaded certificates are never verified automatically, and only verified evidence raises a competency level. Student-entered achievements and experience are monitored below."
       />
 
       <div className="flex flex-wrap items-center gap-3">
@@ -124,19 +124,19 @@ export default function AdminCertifications() {
                           <Paperclip className="h-3 w-3" /> Inspect evidence
                         </a>
                       ) : (
-                        <span className="text-[11px] text-navy-400">No attachment</span>
+                        <span className="text-[11px] text-ink-subtle">No attachment</span>
                       )}
                     </div>
-                    <h2 className="mt-2 font-display text-base font-semibold text-navy-900">{certification.name}</h2>
-                    <p className="text-sm text-navy-500">{certification.issuer}</p>
-                    <p className="mt-1 text-xs text-navy-400">
+                    <h2 className="mt-2 font-display text-base font-semibold text-ink">{certification.name}</h2>
+                    <p className="text-sm text-ink-muted">{certification.issuer}</p>
+                    <p className="mt-1 text-xs text-ink-subtle">
                       {studentName(certification.studentId)} · {profile?.course ?? ''} · issued {formatDate(certification.issueDate)}
                       {certification.expirationDate ? ` · expires ${formatDate(certification.expirationDate)}` : ''}
                       {certification.reference ? ` · ref ${certification.reference}` : ''}
                     </p>
                     <div className="mt-2 flex flex-wrap gap-1">
                       {(certification.domainIds ?? []).map((domainId) => (
-                        <span key={domainId} className="rounded-full bg-navy-50 px-2 py-0.5 text-[10px] text-navy-500">
+                        <span key={domainId} className="rounded-full bg-canvas-soft px-2 py-0.5 text-[10px] text-ink-muted">
                           {data.domains.find((domain) => domain.id === domainId)?.name}
                         </span>
                       ))}
@@ -153,13 +153,13 @@ export default function AdminCertifications() {
                         </Button>
                       </div>
                     ) : (
-                      <div className="max-w-xs text-right text-[11px] text-navy-400">
+                      <div className="max-w-xs text-right text-[11px] text-ink-subtle">
                         <p>Reviewed {formatDate(certification.reviewedAt)}</p>
                         <p>by {data.users.find((user) => user.id === certification.reviewedBy)?.name ?? 'administrator'}</p>
                       </div>
                     )}
                     {certification.reviewNotes ? (
-                      <p className={`max-w-sm rounded-lg px-3 py-2 text-[11px] leading-relaxed ${certification.status === 'rejected' ? 'bg-rose-50 text-rose-700' : 'bg-navy-50 text-navy-500'}`}>
+                      <p className={`max-w-sm rounded-lg px-3 py-2 text-[11px] leading-relaxed ${certification.status === 'rejected' ? 'bg-rose-50 text-rose-700' : 'bg-canvas-soft text-ink-muted'}`}>
                         {certification.reviewNotes}
                       </p>
                     ) : null}
@@ -193,7 +193,7 @@ export default function AdminCertifications() {
       >
         <div className="space-y-3">
           {reviewError ? <Alert tone="danger">{reviewError}</Alert> : null}
-          <div className="rounded-lg bg-navy-50 px-3 py-2 text-xs text-navy-600">
+          <div className="rounded-lg bg-canvas-soft px-3 py-2 text-xs text-ink-muted">
             <p><span className="font-semibold">Issuer:</span> {reviewing?.certification.issuer}</p>
             <p><span className="font-semibold">Reference:</span> {reviewing?.certification.reference ?? '—'}</p>
             <p><span className="font-semibold">Issued:</span> {formatDate(reviewing?.certification.issueDate)}</p>
@@ -216,11 +216,50 @@ export default function AdminCertifications() {
           { label: 'Students with verified evidence', value: new Set(data.certifications.filter((entry) => entry.status === 'verified').map((entry) => entry.studentId)).size },
         ].map((stat) => (
           <Card key={stat.label} className="p-4">
-            <p className="text-xs font-semibold uppercase tracking-wide text-navy-400">{stat.label}</p>
-            <p className="mt-1 font-display text-2xl font-semibold text-navy-900">{stat.value}</p>
+            <p className="text-xs font-semibold uppercase tracking-wide text-ink-subtle">{stat.label}</p>
+            <p className="mt-1 font-display text-2xl font-semibold text-ink">{stat.value}</p>
           </Card>
         ))}
       </div>
+
+      <Card>
+        <CardHeader
+          title="Achievement & experience records"
+          description="Student-entered activity shown for monitoring. These records support the resume and portfolio but are not independently verified evidence."
+          action={<Badge tone="neutral">{data.achievements.length} record(s)</Badge>}
+        />
+        {data.achievements.length === 0 ? (
+          <div className="p-5">
+            <EmptyState icon={Award} title="No achievement records yet" description="Students add internships, competitions, seminars and awards from their portal." />
+          </div>
+        ) : (
+          <div className="divide-y divide-line">
+            {data.achievements
+              .slice()
+              .sort((a, b) => (a.date < b.date ? 1 : -1))
+              .slice(0, 12)
+              .map((record) => (
+                <div key={record.id} className="flex flex-wrap items-start justify-between gap-3 px-5 py-3">
+                  <div className="min-w-0">
+                    <p className="text-sm font-semibold text-ink">{record.title}</p>
+                    <p className="text-xs text-ink-muted">
+                      {studentName(record.studentId)} · {record.organization} · {formatDate(record.date)}
+                    </p>
+                    <p className="mt-0.5 line-clamp-2 text-xs leading-relaxed text-ink-subtle">{record.description}</p>
+                  </div>
+                  <div className="flex shrink-0 items-center gap-2">
+                    <Badge tone="neutral">{record.category}</Badge>
+                    {record.fileUrl ? (
+                      <a href={record.fileUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[11px] font-semibold text-brand-700 hover:underline">
+                        <Paperclip className="h-3 w-3" /> Evidence
+                      </a>
+                    ) : null}
+                  </div>
+                </div>
+              ))}
+          </div>
+        )}
+      </Card>
     </div>
   );
 }

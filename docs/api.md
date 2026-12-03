@@ -1,4 +1,4 @@
-# SkillFolio API (server mode)
+# PROFUMES API (server mode)
 
 Base path: `/api`. JSON in, JSON out. The Vite dev server proxies `/api` to `http://127.0.0.1:8787`.
 

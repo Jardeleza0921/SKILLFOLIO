@@ -101,16 +101,16 @@ export default function StudentSupport() {
 
       <div className="grid gap-4 sm:grid-cols-3">
         <Card className="p-4">
-          <p className="text-xs font-semibold uppercase tracking-wide text-navy-400">Open requests</p>
-          <p className="mt-1 font-display text-2xl font-semibold text-navy-900">{openCount}</p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-ink-subtle">Open requests</p>
+          <p className="mt-1 font-display text-2xl font-semibold text-ink">{openCount}</p>
         </Card>
         <Card className="p-4">
-          <p className="text-xs font-semibold uppercase tracking-wide text-navy-400">Resolved</p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-ink-subtle">Resolved</p>
           <p className="mt-1 font-display text-2xl font-semibold text-teal-700">{requests.filter((request) => request.status === 'resolved').length}</p>
         </Card>
         <Card className="p-4">
-          <p className="text-xs font-semibold uppercase tracking-wide text-navy-400">Total</p>
-          <p className="mt-1 font-display text-2xl font-semibold text-navy-900">{requests.length}</p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-ink-subtle">Total</p>
+          <p className="mt-1 font-display text-2xl font-semibold text-ink">{requests.length}</p>
         </Card>
       </div>
 
@@ -138,9 +138,9 @@ export default function StudentSupport() {
                       <Badge tone="neutral">{request.category}</Badge>
                       {request.priority === 'high' ? <Badge tone="danger">high priority</Badge> : null}
                     </div>
-                    <h2 className="mt-2 font-display text-sm font-semibold text-navy-900">{request.subject}</h2>
-                    <p className="mt-1 line-clamp-2 text-xs text-navy-500">{request.message}</p>
-                    <p className="mt-1 text-[11px] text-navy-400">
+                    <h2 className="mt-2 font-display text-sm font-semibold text-ink">{request.subject}</h2>
+                    <p className="mt-1 line-clamp-2 text-xs text-ink-muted">{request.message}</p>
+                    <p className="mt-1 text-[11px] text-ink-subtle">
                       Opened {formatDateTime(request.createdAt)} · {responses.length} repl{responses.length === 1 ? 'y' : 'ies'}
                     </p>
                   </div>
@@ -212,18 +212,18 @@ export default function StudentSupport() {
       >
         {selected ? (
           <div className="space-y-4">
-            <div className="rounded-lg bg-navy-50 p-3 text-sm leading-relaxed text-navy-700">{selected.message}</div>
+            <div className="rounded-lg bg-canvas-soft p-3 text-sm leading-relaxed text-ink-soft">{selected.message}</div>
             {thread.length === 0 ? (
-              <p className="text-xs text-navy-400">No replies yet. Administrators usually respond within two school days.</p>
+              <p className="text-xs text-ink-subtle">No replies yet. Administrators usually respond within two school days.</p>
             ) : (
               <div className="space-y-2">
                 {thread.map((response) => (
-                  <div key={response.id} className={`rounded-lg border px-3 py-2 ${response.authorRole === 'admin' ? 'border-brand-100 bg-brand-50/60' : 'border-navy-100 bg-white'}`}>
+                  <div key={response.id} className={`rounded-lg border px-3 py-2 ${response.authorRole === 'admin' ? 'border-brand-100 bg-brand-50/60' : 'border-line bg-surface'}`}>
                     <div className="flex items-center justify-between gap-2">
-                      <p className="text-[11px] font-semibold text-navy-700">{response.authorRole === 'admin' ? 'Administrator' : 'You'}</p>
-                      <span className="text-[10px] text-navy-400">{formatDateTime(response.createdAt)}</span>
+                      <p className="text-[11px] font-semibold text-ink-soft">{response.authorRole === 'admin' ? 'Administrator' : 'You'}</p>
+                      <span className="text-[10px] text-ink-subtle">{formatDateTime(response.createdAt)}</span>
                     </div>
-                    <p className="mt-1 text-xs leading-relaxed text-navy-600">{response.message}</p>
+                    <p className="mt-1 text-xs leading-relaxed text-ink-muted">{response.message}</p>
                   </div>
                 ))}
               </div>

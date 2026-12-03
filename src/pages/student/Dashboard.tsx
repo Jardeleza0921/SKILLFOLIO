@@ -67,7 +67,7 @@ export default function StudentDashboard() {
 
   return (
     <div className="space-y-6">
-      <div className="relative overflow-hidden rounded-2xl bg-navy-950 px-5 py-6 text-white sm:px-7 sm:py-7">
+      <div className="relative overflow-hidden rounded-2xl bg-panel px-5 py-6 text-white sm:px-7 sm:py-7">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_85%_10%,rgba(31,174,155,0.25),transparent_45%)]" aria-hidden />
         <div className="relative flex flex-wrap items-start justify-between gap-6">
           <div>
@@ -77,7 +77,7 @@ export default function StudentDashboard() {
             <h1 className="mt-1.5 font-display text-2xl font-semibold sm:text-3xl">
               Welcome back, {profile?.firstName ?? user?.name?.split(' ')[0] ?? 'student'}.
             </h1>
-            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-navy-200">
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/70">
               {profile
                 ? `${profile.course} · Year ${profile.yearLevel} · ${profile.institution}`
                 : 'Complete your profile to personalise this dashboard.'}
@@ -96,10 +96,10 @@ export default function StudentDashboard() {
             </div>
           </div>
           <div className="flex items-center gap-5 rounded-xl border border-white/10 bg-white/5 px-5 py-4">
-            <Ring value={portfolio.percent} size={92} label="Portfolio" />
-            <div className="text-xs text-navy-200">
+            <Ring value={portfolio.percent} size={92} label="Portfolio" onPanel />
+            <div className="text-xs text-white/70">
               <p className="font-semibold text-white">{portfolio.completeCount} of {portfolio.totalCount} sections</p>
-              <p className="mt-1 max-w-[10rem] leading-relaxed text-navy-300">
+              <p className="mt-1 max-w-[10rem] leading-relaxed text-ink-subtle">
                 {portfolio.percent >= 80 ? 'Almost ready to share.' : 'Add evidence to complete more sections.'}
               </p>
             </div>
@@ -166,7 +166,7 @@ export default function StudentDashboard() {
               />
             ) : (
               <>
-                <div className="mb-2 flex flex-wrap items-center gap-3 text-xs text-navy-500">
+                <div className="mb-2 flex flex-wrap items-center gap-3 text-xs text-ink-muted">
                   <span className="flex items-center gap-1"><TrendIcon className="h-3.5 w-3.5 text-teal-600" /> {academic.trendDirection === 'insufficient' ? 'Trend needs two semester averages' : `Trend ${academic.trendDirection}`}</span>
                   <span>{academic.unitsEarned} unit(s) earned</span>
                   {pendingGrades.length > 0 ? <Badge tone="warning">{pendingGrades.length} pending verification</Badge> : null}
@@ -181,7 +181,7 @@ export default function StudentDashboard() {
           <CardHeader title="Development progress" description={`${development.completed} of ${development.total} activities demonstrated`} />
           <div className="space-y-4 p-5">
             <div>
-              <div className="flex items-center justify-between text-xs font-medium text-navy-500">
+              <div className="flex items-center justify-between text-xs font-medium text-ink-muted">
                 <span>Plan completion</span>
                 <span>{development.percent}%</span>
               </div>
@@ -192,7 +192,7 @@ export default function StudentDashboard() {
               if (!entry) return null;
               return (
                 <div key={tier}>
-                  <div className="flex items-center justify-between text-xs font-medium capitalize text-navy-600">
+                  <div className="flex items-center justify-between text-xs font-medium capitalize text-ink-muted">
                     <span>{tier}</span>
                     <span>{entry.completed}/{entry.total}</span>
                   </div>
@@ -201,13 +201,13 @@ export default function StudentDashboard() {
               );
             })}
             {nextActivities.length > 0 ? (
-              <div className="border-t border-navy-50 pt-3">
-                <p className="text-[11px] font-semibold uppercase tracking-wide text-navy-400">Next up</p>
+              <div className="border-t border-line pt-3">
+                <p className="text-[11px] font-semibold uppercase tracking-wide text-ink-subtle">Next up</p>
                 <ul className="mt-2 space-y-2">
                   {nextActivities.map((activity) => (
-                    <li key={activity.id} className="text-xs text-navy-600">
+                    <li key={activity.id} className="text-xs text-ink-muted">
                       <span className="line-clamp-2 font-medium">{activity.title}</span>
-                      <span className="text-navy-400">{domainById.get(activity.domainId)?.name} · {activity.tier}</span>
+                      <span className="text-ink-subtle">{domainById.get(activity.domainId)?.name} · {activity.tier}</span>
                     </li>
                   ))}
                 </ul>
@@ -216,7 +216,7 @@ export default function StudentDashboard() {
                 </Link>
               </div>
             ) : (
-              <p className="text-xs text-navy-400">No development activities yet. Validate a career to generate a plan from real gaps.</p>
+              <p className="text-xs text-ink-subtle">No development activities yet. Validate a career to generate a plan from real gaps.</p>
             )}
           </div>
         </Card>
@@ -283,35 +283,35 @@ export default function StudentDashboard() {
             ) : (
               <div className="grid gap-5 sm:grid-cols-[1fr_1.2fr]">
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-wide text-navy-400">Preferred career</p>
-                  <p className="mt-1 font-display text-lg font-semibold text-navy-900">{preferredCareer.title}</p>
-                  <p className="mt-1 text-xs leading-relaxed text-navy-500">{preferredCareer.description}</p>
+                  <p className="text-xs font-semibold uppercase tracking-wide text-ink-subtle">Preferred career</p>
+                  <p className="mt-1 font-display text-lg font-semibold text-ink">{preferredCareer.title}</p>
+                  <p className="mt-1 text-xs leading-relaxed text-ink-muted">{preferredCareer.description}</p>
                   {latestValidation ? (
                     <div className="mt-3 flex items-center gap-2">
                       <Badge tone={latestValidation.score >= 80 ? 'success' : latestValidation.score >= 65 ? 'brand' : latestValidation.score >= 45 ? 'warning' : 'danger'}>
                         {latestValidation.classification}
                       </Badge>
-                      <span className="text-sm font-semibold text-navy-900">{latestValidation.score}%</span>
+                      <span className="text-sm font-semibold text-ink">{latestValidation.score}%</span>
                     </div>
                   ) : (
                     <p className="mt-3 text-xs font-medium text-amber-700">No validation result yet.</p>
                   )}
                 </div>
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-wide text-navy-400">Areas requiring improvement</p>
+                  <p className="text-xs font-semibold uppercase tracking-wide text-ink-subtle">Areas requiring improvement</p>
                   {highPriorityGaps.length === 0 ? (
                     <p className="mt-2 text-sm text-teal-700">No open gaps recorded for this career.</p>
                   ) : (
                     <ul className="mt-2 space-y-2">
                       {highPriorityGaps.map((gap) => (
-                        <li key={gap.id} className="flex items-center justify-between gap-2 rounded-lg border border-navy-100 px-3 py-2 text-xs">
-                          <span className="font-medium text-navy-700">{domainById.get(gap.domainId)?.name}</span>
-                          <span className="text-navy-500">Level {gap.currentLevel} → {gap.requiredLevel}</span>
+                        <li key={gap.id} className="flex items-center justify-between gap-2 rounded-lg border border-line px-3 py-2 text-xs">
+                          <span className="font-medium text-ink-soft">{domainById.get(gap.domainId)?.name}</span>
+                          <span className="text-ink-muted">Level {gap.currentLevel} → {gap.requiredLevel}</span>
                         </li>
                       ))}
                     </ul>
                   )}
-                  <p className="mt-3 text-[11px] leading-relaxed text-navy-400">{DISCLAIMER}</p>
+                  <p className="mt-3 text-[11px] leading-relaxed text-ink-subtle">{DISCLAIMER}</p>
                 </div>
               </div>
             )}
@@ -322,18 +322,18 @@ export default function StudentDashboard() {
           <CardHeader title="Recent activity" description="Latest records you added or updated." />
           <div className="p-5">
             {recent.length === 0 ? (
-              <p className="text-sm text-navy-400">No activity recorded yet.</p>
+              <p className="text-sm text-ink-subtle">No activity recorded yet.</p>
             ) : (
               <ol className="space-y-3">
                 {recent.map((entry, index) => (
                   <li key={`${entry.label}-${index}`} className="flex gap-3">
-                    <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-navy-50 text-navy-500">
+                    <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-canvas-soft text-ink-muted">
                       <entry.icon className="h-3.5 w-3.5" />
                     </span>
                     <div className="min-w-0">
-                      <p className="text-xs font-semibold text-navy-800">{entry.label}</p>
-                      <p className="truncate text-xs text-navy-500">{entry.detail}</p>
-                      <p className="text-[11px] text-navy-400">{relativeTime(entry.at)}</p>
+                      <p className="text-xs font-semibold text-ink">{entry.label}</p>
+                      <p className="truncate text-xs text-ink-muted">{entry.detail}</p>
+                      <p className="text-[11px] text-ink-subtle">{relativeTime(entry.at)}</p>
                     </div>
                   </li>
                 ))}
@@ -347,28 +347,30 @@ export default function StudentDashboard() {
         <Card className="flex items-center gap-3 p-4">
           <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-teal-50 text-teal-700"><Trophy className="h-5 w-5" /></span>
           <div>
-            <p className="text-sm font-semibold text-navy-900">{verifiedCerts.length} verified certification(s)</p>
-            <p className="text-xs text-navy-400">{data.certifications.filter((entry) => entry.status === 'pending').length} awaiting review</p>
+            <p className="text-sm font-semibold text-ink">{verifiedCerts.length} verified certification(s)</p>
+            <p className="text-xs text-ink-subtle">{data.certifications.filter((entry) => entry.status === 'pending').length} awaiting review</p>
           </div>
         </Card>
-        <Card className="flex items-center gap-3 p-4">
-          <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-brand-50 text-brand-700"><FileText className="h-5 w-5" /></span>
-          <div>
-            <p className="text-sm font-semibold text-navy-900">Portfolio {portfolio.percent}% complete</p>
-            <p className="text-xs text-navy-400">Resume export and section visibility</p>
-          </div>
-        </Card>
+        <Link to="/app/resume" className="block">
+          <Card className="flex items-center gap-3 p-4 transition hover:border-brand-300">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-brand-700"><FileText className="h-5 w-5" /></span>
+            <div>
+              <p className="text-sm font-semibold text-ink">Portfolio {portfolio.percent}% complete</p>
+              <p className="text-xs text-ink-subtle">Open the resume builder and section visibility</p>
+            </div>
+          </Card>
+        </Link>
         <Card className="flex items-center gap-3 p-4">
           <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-amber-50 text-amber-700"><GraduationCap className="h-5 w-5" /></span>
           <div>
-            <p className="text-sm font-semibold text-navy-900">{PROFICIENCY_LEVELS[latestResult?.overallLevel ?? 0].short} overall</p>
-            <p className="text-xs text-navy-400">Assessment-demonstrated level</p>
+            <p className="text-sm font-semibold text-ink">{PROFICIENCY_LEVELS[latestResult?.overallLevel ?? 0].short} overall</p>
+            <p className="text-xs text-ink-subtle">Assessment-demonstrated level</p>
           </div>
         </Card>
       </div>
 
       {runtime?.mode === 'static' ? (
-        <p className="rounded-lg border border-dashed border-navy-200 bg-white px-4 py-3 text-xs leading-relaxed text-navy-500">
+        <p className="rounded-lg border border-dashed border-line-strong bg-surface px-4 py-3 text-xs leading-relaxed text-ink-muted">
           Static demo mode: these figures come from records stored in this browser. Nothing is synchronised to another device,
           and the seeded student is demonstration data.
         </p>

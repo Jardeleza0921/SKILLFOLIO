@@ -1,9 +1,9 @@
 {
-  "name": "skillfolio",
+  "name": "profumes",
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "SkillFolio \u2014 IT student academic and competency profiling, portfolio development and career-path validation system",
+  "description": "PROFUMES \u2014 professional profiling, portfolio development and resume management system for IT students",
   "engines": {
     "node": ">=22.5.0"
   },

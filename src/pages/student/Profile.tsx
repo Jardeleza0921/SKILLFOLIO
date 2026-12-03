@@ -18,9 +18,12 @@ interface ProfileForm {
   yearLevel: number;
   academicHistory: string;
   professionalSummary: string;
+  careerObjective: string;
   careerInterests: string;
   technicalSkills: string;
+  technicalInterests: string;
   softSkills: string;
+  strengths: string;
   photoUrl: string;
 }
 
@@ -54,9 +57,12 @@ export default function StudentProfile() {
       yearLevel: profile.yearLevel,
       academicHistory: profile.academicHistory ?? '',
       professionalSummary: profile.professionalSummary ?? '',
+      careerObjective: profile.careerObjective ?? '',
       careerInterests: (profile.careerInterests ?? []).join(', '),
       technicalSkills: (profile.technicalSkills ?? []).join(', '),
+      technicalInterests: (profile.technicalInterests ?? []).join(', '),
       softSkills: (profile.softSkills ?? []).join(', '),
+      strengths: (profile.strengths ?? []).join(', '),
       photoUrl: profile.photoUrl ?? '',
     });
   }, [data?.profile]);
@@ -90,9 +96,12 @@ export default function StudentProfile() {
           yearLevel: Number(form.yearLevel),
           academicHistory: form.academicHistory.trim() || null,
           professionalSummary: form.professionalSummary.trim() || null,
+          careerObjective: form.careerObjective.trim() || null,
           careerInterests: toList(form.careerInterests),
           technicalSkills: toList(form.technicalSkills),
+          technicalInterests: toList(form.technicalInterests),
           softSkills: toList(form.softSkills),
+          strengths: toList(form.strengths),
           photoUrl: form.photoUrl || null,
         },
       });
@@ -139,7 +148,7 @@ export default function StudentProfile() {
               {form.photoUrl ? (
                 <img src={form.photoUrl} alt={`${displayName} profile`} className="h-16 w-16 rounded-full object-cover ring-2 ring-white shadow" />
               ) : (
-                <span className="flex h-16 w-16 items-center justify-center rounded-full bg-navy-100 font-display text-lg font-semibold text-navy-600">
+                <span className="flex h-16 w-16 items-center justify-center rounded-full bg-canvas-soft font-display text-lg font-semibold text-ink-muted">
                   {initials(displayName)}
                 </span>
               )}
@@ -154,7 +163,7 @@ export default function StudentProfile() {
                 <Button variant="secondary" size="sm" icon={Camera} loading={uploading} onClick={() => fileRef.current?.click()}>
                   Upload photo
                 </Button>
-                <p className="mt-1 text-[11px] text-navy-400">
+                <p className="mt-1 text-[11px] text-ink-subtle">
                   {runtime?.mode === 'server' ? 'Up to 3 MB. Stored by the server file adapter.' : 'Demo: images up to 1.5 MB stay in browser storage.'}
                 </p>
               </div>
@@ -199,34 +208,34 @@ export default function StudentProfile() {
         <Card>
           <CardHeader title="Record verification" description="Where your profile data comes from." />
           <div className="space-y-3 p-5 text-sm">
-            <div className="flex items-start justify-between gap-3 rounded-lg border border-navy-100 p-3">
+            <div className="flex items-start justify-between gap-3 rounded-lg border border-line p-3">
               <div>
-                <p className="font-medium text-navy-800">Personal details & skills</p>
-                <p className="text-xs text-navy-400">Student-entered</p>
+                <p className="font-medium text-ink">Personal details & skills</p>
+                <p className="text-xs text-ink-subtle">Student-entered</p>
               </div>
               <span className="flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-700">
                 <UserRound className="h-3 w-3" /> You
               </span>
             </div>
-            <div className="flex items-start justify-between gap-3 rounded-lg border border-navy-100 p-3">
+            <div className="flex items-start justify-between gap-3 rounded-lg border border-line p-3">
               <div>
-                <p className="font-medium text-navy-800">Grade records</p>
-                <p className="text-xs text-navy-400">Registrar-verified records are marked separately on the academic page.</p>
+                <p className="font-medium text-ink">Grade records</p>
+                <p className="text-xs text-ink-subtle">Registrar-verified records are marked separately on the academic page.</p>
               </div>
               <span className="flex items-center gap-1 rounded-full bg-teal-50 px-2 py-0.5 text-[11px] font-semibold text-teal-700">
                 <ShieldCheck className="h-3 w-3" /> Registrar
               </span>
             </div>
-            <div className="flex items-start justify-between gap-3 rounded-lg border border-navy-100 p-3">
+            <div className="flex items-start justify-between gap-3 rounded-lg border border-line p-3">
               <div>
-                <p className="font-medium text-navy-800">Competencies</p>
-                <p className="text-xs text-navy-400">Only assessment, project, certification or administrator evidence raises a level.</p>
+                <p className="font-medium text-ink">Competencies</p>
+                <p className="text-xs text-ink-subtle">Only assessment, project, certification or administrator evidence raises a level.</p>
               </div>
               <span className="flex items-center gap-1 rounded-full bg-brand-50 px-2 py-0.5 text-[11px] font-semibold text-brand-700">
                 <BadgeCheck className="h-3 w-3" /> Evidence
               </span>
             </div>
-            <p className="pt-1 text-xs leading-relaxed text-navy-400">
+            <p className="pt-1 text-xs leading-relaxed text-ink-subtle">
               Profile last updated {formatDate(data.profile?.updatedAt)}. Self-declared technical skills are shown to you and
               included in your portfolio, but they never count as verified competency evidence.
             </p>
@@ -246,6 +255,15 @@ export default function StudentProfile() {
               placeholder="What you build, how you work, and the direction you are heading."
             />
           </Field>
+          <Field label="Professional objective" hint="one or two sentences · shown on your resume">
+            <Textarea
+              rows={2}
+              maxLength={320}
+              value={form.careerObjective}
+              onChange={(event) => set('careerObjective', event.target.value)}
+              placeholder="Seeking an internship in software development where I can apply my React and SQL coursework."
+            />
+          </Field>
           <Field label="Academic history">
             <Textarea
               rows={3}
@@ -254,15 +272,21 @@ export default function StudentProfile() {
               placeholder="Scholarships, honours, relevant coursework or academic milestones."
             />
           </Field>
-          <div className="grid gap-4 sm:grid-cols-3">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <Field label="Career interests" hint="comma separated">
               <Textarea rows={3} value={form.careerInterests} onChange={(event) => set('careerInterests', event.target.value)} placeholder="Frontend Developer, Data Analyst" />
             </Field>
-            <Field label="Technical skills" hint="comma separated">
+            <Field label="Technical skills" hint="self-declared, comma separated">
               <Textarea rows={3} value={form.technicalSkills} onChange={(event) => set('technicalSkills', event.target.value)} placeholder="React, SQL, Linux" />
+            </Field>
+            <Field label="Technical interests" hint="what you want to learn next">
+              <Textarea rows={3} value={form.technicalInterests} onChange={(event) => set('technicalInterests', event.target.value)} placeholder="Cloud infrastructure, machine learning" />
             </Field>
             <Field label="Soft skills" hint="comma separated">
               <Textarea rows={3} value={form.softSkills} onChange={(event) => set('softSkills', event.target.value)} placeholder="Communication, mentoring" />
+            </Field>
+            <Field label="Personal strengths" hint="comma separated">
+              <Textarea rows={3} value={form.strengths} onChange={(event) => set('strengths', event.target.value)} placeholder="Detail-oriented, calm under deadlines" />
             </Field>
           </div>
           <div className="flex justify-end">

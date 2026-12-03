@@ -657,9 +657,12 @@ export async function runServerAction(
         'yearLevel',
         'academicHistory',
         'professionalSummary',
+        'careerObjective',
         'careerInterests',
         'technicalSkills',
+        'technicalInterests',
         'softSkills',
+        'strengths',
         'photoUrl',
       ];
       const patch: Record<string, unknown> = {};

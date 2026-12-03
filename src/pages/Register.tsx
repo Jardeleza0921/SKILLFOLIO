@@ -59,23 +59,23 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="min-h-screen bg-navy-50/60 px-4 py-10 sm:px-8">
+    <div className="min-h-screen bg-canvas-soft/60 px-4 py-10 sm:px-8">
       <div className="mx-auto w-full max-w-3xl">
         <div className="flex items-center justify-between">
           <Link to="/" className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-navy-900 text-teal-300">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-strong text-teal-300">
               <GraduationCap className="h-5 w-5" />
             </span>
-            <span className="font-display text-lg font-semibold text-navy-900">SkillFolio</span>
+            <span className="font-display text-lg font-semibold text-ink">PROFUMES</span>
           </Link>
-          <Link to="/login" className="inline-flex items-center gap-1.5 text-sm font-medium text-navy-500 hover:text-navy-800">
+          <Link to="/login" className="inline-flex items-center gap-1.5 text-sm font-medium text-ink-muted hover:text-ink">
             <ArrowLeft className="h-4 w-4" /> Back to sign in
           </Link>
         </div>
 
         <div className="mt-6">
-          <h1 className="font-display text-3xl font-semibold text-navy-900">Create your student account</h1>
-          <p className="mt-1.5 text-sm text-navy-500">
+          <h1 className="font-display text-3xl font-semibold text-ink">Create your student account</h1>
+          <p className="mt-1.5 text-sm text-ink-muted">
             This creates a student account only. Administrator accounts are provisioned separately by the institution.
           </p>
         </div>
@@ -132,7 +132,7 @@ export default function RegisterPage() {
             </Alert>
 
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <p className="text-xs text-navy-400">By creating an account you agree to keep demo records clearly labelled as such.</p>
+              <p className="text-xs text-ink-subtle">By creating an account you agree to keep demo records clearly labelled as such.</p>
               <Button type="submit" loading={submitting}>Create student account</Button>
             </div>
           </form>
