@@ -155,8 +155,8 @@ export default function AdminDevelopment() {
           { label: 'Completion rate', value: `${completion}%` },
         ].map((stat) => (
           <Card key={stat.label} className="p-4">
-            <p className="text-xs font-semibold uppercase tracking-wide text-navy-400">{stat.label}</p>
-            <p className="mt-1 font-display text-2xl font-semibold text-navy-900">{stat.value}</p>
+            <p className="text-xs font-semibold uppercase tracking-wide text-ink-subtle">{stat.label}</p>
+            <p className="mt-1 font-display text-2xl font-semibold text-ink">{stat.value}</p>
           </Card>
         ))}
       </div>
@@ -168,18 +168,18 @@ export default function AdminDevelopment() {
       ) : (
         <Card>
           <CardHeader title="Student plans" description="Progress is measured from evidence-backed activity completion." />
-          <div className="divide-y divide-navy-50">
+          <div className="divide-y divide-line">
             {plansWithStudents.map(({ plan, student, activities: planActivities }) => {
               const completed = planActivities.filter((activity) => activity.status === 'completed').length;
               return (
                 <div key={plan.id} className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
                   <div className="min-w-0">
-                    <p className="text-xs font-semibold text-navy-900">{student ? `${student.firstName} ${student.lastName}` : 'Unknown student'} · {plan.title}</p>
-                    <p className="text-[11px] text-navy-400">{planActivities.length} activities · created {formatDate(plan.createdAt)} · {plan.status}</p>
+                    <p className="text-xs font-semibold text-ink">{student ? `${student.firstName} ${student.lastName}` : 'Unknown student'} · {plan.title}</p>
+                    <p className="text-[11px] text-ink-subtle">{planActivities.length} activities · created {formatDate(plan.createdAt)} · {plan.status}</p>
                   </div>
                   <div className="flex w-full items-center gap-3 sm:w-64">
                     <ProgressBar value={planActivities.length ? (completed / planActivities.length) * 100 : 0} className="flex-1" />
-                    <span className="text-xs font-semibold text-navy-700">{completed}/{planActivities.length}</span>
+                    <span className="text-xs font-semibold text-ink-soft">{completed}/{planActivities.length}</span>
                   </div>
                 </div>
               );
@@ -206,7 +206,7 @@ export default function AdminDevelopment() {
             <div className="p-5"><EmptyState icon={Sparkles} title="No activities in this view" description="Adjust the filter or create an activity for a student plan." /></div>
           ) : (
             <table className="w-full min-w-[880px] text-left text-sm">
-              <thead className="bg-navy-50/70 text-[11px] uppercase tracking-wide text-navy-400">
+              <thead className="bg-canvas-soft/70 text-[11px] uppercase tracking-wide text-ink-subtle">
                 <tr>
                   <th className="px-4 py-3 font-semibold">Activity</th>
                   <th className="px-4 py-3 font-semibold">Student</th>
@@ -217,19 +217,19 @@ export default function AdminDevelopment() {
                   <th className="px-4 py-3 font-semibold">Evidence</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-navy-50">
+              <tbody className="divide-y divide-line">
                 {activities.map((activity) => {
                   const student = data.profiles.find((profile) => profile.id === activity.studentId);
                   return (
                     <tr key={activity.id}>
                       <td className="px-4 py-3">
-                        <p className="text-xs font-medium text-navy-800">{activity.title}</p>
-                        <p className="text-[11px] text-navy-400">{activity.durationHours}h · {activity.difficulty}</p>
+                        <p className="text-xs font-medium text-ink">{activity.title}</p>
+                        <p className="text-[11px] text-ink-subtle">{activity.durationHours}h · {activity.difficulty}</p>
                       </td>
-                      <td className="px-4 py-3 text-xs text-navy-600">{student ? `${student.firstName} ${student.lastName}` : '—'}</td>
-                      <td className="px-4 py-3 text-xs text-navy-500">{data.domains.find((domain) => domain.id === activity.domainId)?.name}</td>
-                      <td className="px-4 py-3 text-xs text-navy-500">{activity.tier}</td>
-                      <td className="px-4 py-3 text-xs text-navy-500">{activity.knowledgeCheckScore !== null && activity.knowledgeCheckScore !== undefined ? `${activity.knowledgeCheckScore}%` : '—'}</td>
+                      <td className="px-4 py-3 text-xs text-ink-muted">{student ? `${student.firstName} ${student.lastName}` : '—'}</td>
+                      <td className="px-4 py-3 text-xs text-ink-muted">{data.domains.find((domain) => domain.id === activity.domainId)?.name}</td>
+                      <td className="px-4 py-3 text-xs text-ink-muted">{activity.tier}</td>
+                      <td className="px-4 py-3 text-xs text-ink-muted">{activity.knowledgeCheckScore !== null && activity.knowledgeCheckScore !== undefined ? `${activity.knowledgeCheckScore}%` : '—'}</td>
                       <td className="px-4 py-3">
                         <Badge tone={activity.status === 'completed' ? 'success' : activity.status === 'in_progress' ? 'brand' : 'neutral'}>{activity.status.replace('_', ' ')}</Badge>
                       </td>
@@ -239,7 +239,7 @@ export default function AdminDevelopment() {
                             Open <ExternalLink className="h-3 w-3" />
                           </a>
                         ) : (
-                          <span className="text-[11px] text-navy-300">None</span>
+                          <span className="text-[11px] text-ink-subtle">None</span>
                         )}
                       </td>
                     </tr>
@@ -309,9 +309,9 @@ export default function AdminDevelopment() {
             <Field label="Completion criteria" required><Textarea rows={2} value={form.completionCriteria} onChange={(event) => setForm((current) => ({ ...current, completionCriteria: event.target.value }))} /></Field>
             <Field label="Evidence requirements"><Textarea rows={2} value={form.evidenceRequirements} onChange={(event) => setForm((current) => ({ ...current, evidenceRequirements: event.target.value }))} /></Field>
           </div>
-          <div className="rounded-lg border border-navy-100 p-3">
-            <p className="text-sm font-semibold text-navy-900">Optional knowledge check</p>
-            <p className="text-[11px] text-navy-400">A student needs 70% or higher to count this check toward a level.</p>
+          <div className="rounded-lg border border-line p-3">
+            <p className="text-sm font-semibold text-ink">Optional knowledge check</p>
+            <p className="text-[11px] text-ink-subtle">A student needs 70% or higher to count this check toward a level.</p>
             <div className="mt-2 space-y-3">
               <Field label="Question"><Input value={form.checkQuestion} onChange={(event) => setForm((current) => ({ ...current, checkQuestion: event.target.value }))} /></Field>
               <Field label="Options" hint="one per line"><Textarea rows={3} value={form.checkOptions} onChange={(event) => setForm((current) => ({ ...current, checkOptions: event.target.value }))} /></Field>
@@ -323,7 +323,7 @@ export default function AdminDevelopment() {
         </div>
       </Modal>
 
-      <p className="flex items-center gap-1.5 text-xs text-navy-400"><Target className="h-3.5 w-3.5" /> {data.plans.filter((plan) => plan.status === 'active').length} active plan(s) · {data.activities.filter((activity) => activity.status === 'in_progress').length} activity in progress <CheckCircle2 className="ml-2 h-3.5 w-3.5" /> {data.activities.filter((activity) => activity.status === 'completed').length} completed</p>
+      <p className="flex items-center gap-1.5 text-xs text-ink-subtle"><Target className="h-3.5 w-3.5" /> {data.plans.filter((plan) => plan.status === 'active').length} active plan(s) · {data.activities.filter((activity) => activity.status === 'in_progress').length} activity in progress <CheckCircle2 className="ml-2 h-3.5 w-3.5" /> {data.activities.filter((activity) => activity.status === 'completed').length} completed</p>
     </div>
   );
 }

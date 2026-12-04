@@ -164,7 +164,7 @@ export default function AdminCompetencies() {
       <PageHeader
         eyebrow="Competency management"
         title="Competency framework"
-        description="Domains and skills define what SkillFolio measures. Evidence categories remain separate: self-declared, assessment, project, certification and verified."
+        description="Domains and skills define what PROFUMES measures. Evidence categories remain separate: self-declared, assessment, project, certification and verified."
         actions={<Button icon={Plus} onClick={() => openDomain()}>Add domain</Button>}
       />
 
@@ -183,19 +183,19 @@ export default function AdminCompetencies() {
                   <Button size="sm" variant="ghost" icon={Trash2} className="text-rose-600 hover:bg-rose-50" onClick={() => setRemoving({ kind: 'domain', id: domain.id, label: domain.name })} aria-label={`Delete ${domain.name}`} />
                 </div>
               </div>
-              <h2 className="mt-2 font-display text-sm font-semibold text-navy-900">{domain.name}</h2>
-              <p className="mt-1 line-clamp-2 text-[11px] leading-relaxed text-navy-500">{domain.description}</p>
-              <div className="mt-2 flex flex-wrap gap-1.5 text-[10px] text-navy-500">
+              <h2 className="mt-2 font-display text-sm font-semibold text-ink">{domain.name}</h2>
+              <p className="mt-1 line-clamp-2 text-[11px] leading-relaxed text-ink-muted">{domain.description}</p>
+              <div className="mt-2 flex flex-wrap gap-1.5 text-[10px] text-ink-muted">
                 <Badge tone="neutral">{domain.code}</Badge>
                 <Badge tone="brand">{usage.skills} skills</Badge>
                 <Badge tone="neutral">{usage.careers} career maps</Badge>
                 <Badge tone="success">{usage.evidenced} evidenced</Badge>
               </div>
               <div className="mt-3 space-y-1">
-                {skills.length === 0 ? <p className="text-[11px] text-navy-400">No skills listed.</p> : skills.map((skill) => (
-                  <div key={skill.id} className="flex items-center justify-between gap-2 rounded bg-navy-50/60 px-2 py-1 text-[11px]">
-                    <span className="text-navy-600"><span className="font-semibold text-navy-400">{skill.code}</span> {skill.name}</span>
-                    <button type="button" className="text-navy-300 hover:text-rose-600" onClick={() => setRemoving({ kind: 'skill', id: skill.id, label: skill.name })} aria-label={`Delete ${skill.name}`}>×</button>
+                {skills.length === 0 ? <p className="text-[11px] text-ink-subtle">No skills listed.</p> : skills.map((skill) => (
+                  <div key={skill.id} className="flex items-center justify-between gap-2 rounded bg-canvas-soft/60 px-2 py-1 text-[11px]">
+                    <span className="text-ink-muted"><span className="font-semibold text-ink-subtle">{skill.code}</span> {skill.name}</span>
+                    <button type="button" className="text-ink-subtle hover:text-rose-600" onClick={() => setRemoving({ kind: 'skill', id: skill.id, label: skill.name })} aria-label={`Delete ${skill.name}`}>×</button>
                   </div>
                 ))}
               </div>
@@ -240,11 +240,11 @@ export default function AdminCompetencies() {
 
         <Card>
           <CardHeader title="How levels are computed" />
-          <div className="space-y-2 p-5 text-xs leading-relaxed text-navy-600">
-            <p className="rounded-lg bg-navy-50 p-3"><strong className="text-navy-900">Self-declared</strong> is displayed but never raises the computed level.</p>
-            <p className="rounded-lg bg-navy-50 p-3"><strong className="text-navy-900">Assessment</strong> maps the objective domain percentage through the published thresholds.</p>
-            <p className="rounded-lg bg-navy-50 p-3"><strong className="text-navy-900">Projects</strong> support Developing (1 project) or Proficient (2+ completed projects).</p>
-            <p className="rounded-lg bg-navy-50 p-3"><strong className="text-navy-900">Certifications</strong> support Developing when pending, Proficient when verified.</p>
+          <div className="space-y-2 p-5 text-xs leading-relaxed text-ink-muted">
+            <p className="rounded-lg bg-canvas-soft p-3"><strong className="text-ink">Self-declared</strong> is displayed but never raises the computed level.</p>
+            <p className="rounded-lg bg-canvas-soft p-3"><strong className="text-ink">Assessment</strong> maps the objective domain percentage through the published thresholds.</p>
+            <p className="rounded-lg bg-canvas-soft p-3"><strong className="text-ink">Projects</strong> support Developing (1 project) or Proficient (2+ completed projects).</p>
+            <p className="rounded-lg bg-canvas-soft p-3"><strong className="text-ink">Certifications</strong> support Developing when pending, Proficient when verified.</p>
             <p className="rounded-lg bg-teal-50 p-3 text-teal-800"><strong>Computed level</strong> is the strongest supported evidence category per domain, not an average of claims.</p>
           </div>
         </Card>
@@ -296,13 +296,13 @@ export default function AdminCompetencies() {
           { label: 'Evidence records', value: data.competencies.filter((competency) => competency.verifiedLevel > 0).length },
         ].map((stat) => (
           <Card key={stat.label} className="flex items-center gap-3 p-4">
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-navy-100 text-navy-600"><BadgeCheck className="h-4 w-4" /></span>
-            <div><p className="text-lg font-semibold text-navy-900">{stat.value}</p><p className="text-[11px] text-navy-400">{stat.label}</p></div>
+            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-canvas-soft text-ink-muted"><BadgeCheck className="h-4 w-4" /></span>
+            <div><p className="text-lg font-semibold text-ink">{stat.value}</p><p className="text-[11px] text-ink-subtle">{stat.label}</p></div>
           </Card>
         ))}
       </div>
 
-      <p className="text-xs text-navy-400">Signed in as {user?.name}. Framework changes are recorded in the administrative activity log.</p>
+      <p className="text-xs text-ink-subtle">Signed in as {user?.name}. Framework changes are recorded in the administrative activity log.</p>
     </div>
   );
 }

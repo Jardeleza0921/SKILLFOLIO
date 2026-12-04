@@ -120,7 +120,7 @@ export default function AdminReports() {
   if (error) return <EmptyState icon={ChartNoAxesCombined} title="Could not build reports" description={error} />;
 
   const exportSection = (name: string, headers: string[], rows: (string | number)[][]) =>
-    downloadCSV(`skillfolio-${name}.csv`, [headers, ...rows]);
+    downloadCSV(`profumes-${name}.csv`, [headers, ...rows]);
 
   return (
     <div className="space-y-6">
@@ -141,7 +141,7 @@ export default function AdminReports() {
             <option value="all">All year levels</option>
             {[1, 2, 3, 4, 5].map((level) => <option key={level} value={level}>Year {level}</option>)}
           </Select>
-          <div className="flex items-center text-xs text-navy-400">{filteredProfiles.length} student(s) included</div>
+          <div className="flex items-center text-xs text-ink-subtle">{filteredProfiles.length} student(s) included</div>
         </div>
       </Card>
 
@@ -209,8 +209,8 @@ export default function AdminReports() {
         onExport={() => exportSection('development-progress', ['Student', 'Activities', 'Completed', 'In progress', 'Completion %'], report.developmentRows.map((row) => [row.student, row.activities, row.completed, row.inProgress, row.percent]))}
       />
 
-      <p className="text-xs leading-relaxed text-navy-400">
-        Reports include seeded demonstration accounts, labelled as demo in student management. SkillFolio does not fabricate
+      <p className="text-xs leading-relaxed text-ink-subtle">
+        Reports include seeded demonstration accounts, labelled as demo in student management. PROFUMES does not fabricate
         analytics: empty cells and zero counts mean no matching records exist.
       </p>
     </div>
@@ -234,24 +234,24 @@ function ReportTable({
     <Card>
       <CardHeader
         title={
-          <span className="flex items-center gap-2"><Table2 className="h-4 w-4 text-navy-400" /> {title}</span>
+          <span className="flex items-center gap-2"><Table2 className="h-4 w-4 text-ink-subtle" /> {title}</span>
         }
         description={description}
         action={<Button size="sm" variant="secondary" icon={Download} onClick={onExport} disabled={rows.length === 0}>CSV</Button>}
       />
       <div className="overflow-x-auto">
         {rows.length === 0 ? (
-          <p className="px-4 py-4 text-xs text-navy-400">No records for this report with the current filters.</p>
+          <p className="px-4 py-4 text-xs text-ink-subtle">No records for this report with the current filters.</p>
         ) : (
           <table className="w-full min-w-[560px] text-left text-sm">
-            <thead className="bg-navy-50/70 text-[11px] uppercase tracking-wide text-navy-400">
+            <thead className="bg-canvas-soft/70 text-[11px] uppercase tracking-wide text-ink-subtle">
               <tr>{headers.map((header) => <th key={header} className="px-4 py-2.5 font-semibold">{header}</th>)}</tr>
             </thead>
-            <tbody className="divide-y divide-navy-50">
+            <tbody className="divide-y divide-line">
               {rows.map((row, rowIndex) => (
                 <tr key={rowIndex}>
                   {row.map((cell, cellIndex) => (
-                    <td key={cellIndex} className="px-4 py-2 text-xs text-navy-600">
+                    <td key={cellIndex} className="px-4 py-2 text-xs text-ink-muted">
                       {typeof cell === 'string' && cell.includes('Alignment') ? <Badge tone={cell === 'Strong Alignment' ? 'success' : cell === 'Good Alignment' ? 'brand' : cell === 'Developing Alignment' ? 'warning' : 'neutral'}>{cell}</Badge> : cell}
                     </td>
                   ))}

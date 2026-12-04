@@ -59,7 +59,7 @@ import {
  * no protection against a user editing their own local storage.
  */
 
-const STORAGE_KEY = 'skillfolio.static.v1';
+const STORAGE_KEY = 'profumes.static.v1';
 const SESSION_DAYS = 7;
 
 interface PersistedState {

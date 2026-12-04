@@ -184,13 +184,13 @@ export default function StudentDevelopment() {
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {[
-          { label: 'Activities', value: development.total, tone: 'text-navy-900' },
+          { label: 'Activities', value: development.total, tone: 'text-ink' },
           { label: 'Completed', value: development.completed, tone: 'text-teal-700' },
           { label: 'In progress', value: development.inProgress, tone: 'text-brand-700' },
-          { label: 'Pending', value: development.pending, tone: 'text-navy-500' },
+          { label: 'Pending', value: development.pending, tone: 'text-ink-muted' },
         ].map((item) => (
           <Card key={item.label} className="p-4">
-            <p className="text-xs font-semibold uppercase tracking-wide text-navy-400">{item.label}</p>
+            <p className="text-xs font-semibold uppercase tracking-wide text-ink-subtle">{item.label}</p>
             <p className={`mt-1 font-display text-2xl font-semibold ${item.tone}`}>{item.value}</p>
           </Card>
         ))}
@@ -199,8 +199,8 @@ export default function StudentDevelopment() {
       <Card className="p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="text-sm font-semibold text-navy-900">Plan completion</p>
-            <p className="text-xs text-navy-400">{development.breakdown.summary}</p>
+            <p className="text-sm font-semibold text-ink">Plan completion</p>
+            <p className="text-xs text-ink-subtle">{development.breakdown.summary}</p>
           </div>
           <span className="font-display text-xl font-semibold text-teal-600">{development.percent}%</span>
         </div>
@@ -209,8 +209,8 @@ export default function StudentDevelopment() {
           {tierOrder.map((tier) => {
             const entry = development.byTier[tier];
             return (
-              <div key={tier} className="rounded-lg bg-navy-50/70 px-3 py-2">
-                <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wide text-navy-400">
+              <div key={tier} className="rounded-lg bg-canvas-soft/70 px-3 py-2">
+                <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wide text-ink-subtle">
                   <span>{tierLabels[tier]}</span>
                   <span>{entry ? `${entry.completed}/${entry.total}` : '0/0'}</span>
                 </div>
@@ -248,8 +248,8 @@ export default function StudentDevelopment() {
             return (
               <div key={tier}>
                 <div className="mb-2 flex items-center justify-between">
-                  <h2 className="font-display text-base font-semibold text-navy-900">{tierLabels[tier]}</h2>
-                  <span className="text-xs text-navy-400">{activities.filter((activity) => activity.status === 'completed').length}/{activities.length} complete</span>
+                  <h2 className="font-display text-base font-semibold text-ink">{tierLabels[tier]}</h2>
+                  <span className="text-xs text-ink-subtle">{activities.filter((activity) => activity.status === 'completed').length}/{activities.length} complete</span>
                 </div>
                 <div className="grid gap-3 lg:grid-cols-2">
                   {activities.map((activity) => (
@@ -260,13 +260,13 @@ export default function StudentDevelopment() {
                           <Badge tone="neutral">{activity.difficulty}</Badge>
                           {activity.knowledgeCheck ? <Badge tone="brand">Knowledge check</Badge> : null}
                         </div>
-                        <span className="inline-flex items-center gap-1 text-[11px] text-navy-400"><Clock3 className="h-3 w-3" /> {activity.durationHours}h</span>
+                        <span className="inline-flex items-center gap-1 text-[11px] text-ink-subtle"><Clock3 className="h-3 w-3" /> {activity.durationHours}h</span>
                       </div>
-                      <h3 className="mt-2 font-display text-sm font-semibold text-navy-900">{activity.title}</h3>
-                      <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-navy-500">{activity.description}</p>
+                      <h3 className="mt-2 font-display text-sm font-semibold text-ink">{activity.title}</h3>
+                      <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-ink-muted">{activity.description}</p>
                       <p className="mt-2 text-[11px] font-medium text-brand-700">{data.domains.find((domain) => domain.id === activity.domainId)?.name}</p>
                       <div className="mt-auto flex items-center justify-between gap-2 pt-3">
-                        <span className="text-[11px] text-navy-400">
+                        <span className="text-[11px] text-ink-subtle">
                           {activity.status === 'completed' ? `Completed ${formatDate(activity.completedAt)}` : `${activity.progressPct}% evidence readiness`}
                         </span>
                         <Button size="sm" variant="secondary" onClick={() => openActivity(activity)}>
@@ -284,18 +284,18 @@ export default function StudentDevelopment() {
 
       <Card>
         <CardHeader title="How improvement is credited" />
-        <div className="grid gap-3 p-5 text-xs leading-relaxed text-navy-600 sm:grid-cols-3">
-          <div className="rounded-lg bg-navy-50 p-3">
-            <p className="font-semibold text-navy-800">1. Knowledge check</p>
-            <p className="mt-1 text-navy-500">Score 70% or higher on the activity check.</p>
+        <div className="grid gap-3 p-5 text-xs leading-relaxed text-ink-muted sm:grid-cols-3">
+          <div className="rounded-lg bg-canvas-soft p-3">
+            <p className="font-semibold text-ink">1. Knowledge check</p>
+            <p className="mt-1 text-ink-muted">Score 70% or higher on the activity check.</p>
           </div>
-          <div className="rounded-lg bg-navy-50 p-3">
-            <p className="font-semibold text-navy-800">2. Practical evidence</p>
-            <p className="mt-1 text-navy-500">Provide a working link and a reflection of at least 20 characters.</p>
+          <div className="rounded-lg bg-canvas-soft p-3">
+            <p className="font-semibold text-ink">2. Practical evidence</p>
+            <p className="mt-1 text-ink-muted">Provide a working link and a reflection of at least 20 characters.</p>
           </div>
-          <div className="rounded-lg bg-navy-50 p-3">
-            <p className="font-semibold text-navy-800">3. Post-assessment</p>
-            <p className="mt-1 text-navy-500">A linked post-assessment can credit the demonstrated level directly.</p>
+          <div className="rounded-lg bg-canvas-soft p-3">
+            <p className="font-semibold text-ink">3. Post-assessment</p>
+            <p className="mt-1 text-ink-muted">A linked post-assessment can credit the demonstrated level directly.</p>
           </div>
         </div>
       </Card>
@@ -322,35 +322,35 @@ export default function StudentDevelopment() {
           <div className="space-y-5">
             {error ? <Alert tone="danger">{error}</Alert> : null}
             <div className="grid gap-3 sm:grid-cols-2">
-              <div className="rounded-lg bg-navy-50 p-3 text-xs">
-                <p className="font-semibold text-navy-800">Target competency</p>
-                <p className="mt-0.5 text-navy-500">{data.domains.find((domain) => domain.id === selected.domainId)?.name}</p>
+              <div className="rounded-lg bg-canvas-soft p-3 text-xs">
+                <p className="font-semibold text-ink">Target competency</p>
+                <p className="mt-0.5 text-ink-muted">{data.domains.find((domain) => domain.id === selected.domainId)?.name}</p>
               </div>
-              <div className="rounded-lg bg-navy-50 p-3 text-xs">
-                <p className="font-semibold text-navy-800">Evidence requirement</p>
-                <p className="mt-0.5 text-navy-500">{selected.evidenceRequirements}</p>
+              <div className="rounded-lg bg-canvas-soft p-3 text-xs">
+                <p className="font-semibold text-ink">Evidence requirement</p>
+                <p className="mt-0.5 text-ink-muted">{selected.evidenceRequirements}</p>
               </div>
             </div>
 
             <section>
-              <h3 className="text-sm font-semibold text-navy-900">Learning objectives</h3>
-              <ul className="mt-1.5 list-disc space-y-1 pl-5 text-xs text-navy-600">
+              <h3 className="text-sm font-semibold text-ink">Learning objectives</h3>
+              <ul className="mt-1.5 list-disc space-y-1 pl-5 text-xs text-ink-muted">
                 {selected.objectives.map((objective) => <li key={objective}>{objective}</li>)}
               </ul>
             </section>
             <section>
-              <h3 className="text-sm font-semibold text-navy-900">Instructions</h3>
-              <p className="mt-1.5 text-xs leading-relaxed text-navy-600">{selected.instructions}</p>
+              <h3 className="text-sm font-semibold text-ink">Instructions</h3>
+              <p className="mt-1.5 text-xs leading-relaxed text-ink-muted">{selected.instructions}</p>
             </section>
             <section>
-              <h3 className="text-sm font-semibold text-navy-900">Completion criteria</h3>
-              <p className="mt-1.5 rounded-lg bg-navy-50 px-3 py-2 text-xs leading-relaxed text-navy-600">{selected.completionCriteria}</p>
+              <h3 className="text-sm font-semibold text-ink">Completion criteria</h3>
+              <p className="mt-1.5 rounded-lg bg-canvas-soft px-3 py-2 text-xs leading-relaxed text-ink-muted">{selected.completionCriteria}</p>
             </section>
 
             {selected.knowledgeCheck ? (
               <section>
-                <h3 className="text-sm font-semibold text-navy-900">Knowledge check</h3>
-                <p className="mt-1.5 text-xs text-navy-600">{selected.knowledgeCheck.question}</p>
+                <h3 className="text-sm font-semibold text-ink">Knowledge check</h3>
+                <p className="mt-1.5 text-xs text-ink-muted">{selected.knowledgeCheck.question}</p>
                 <div className="mt-2 space-y-1.5">
                   {selected.knowledgeCheck.options.map((option, optionIndex) => (
                     <button
@@ -358,16 +358,16 @@ export default function StudentDevelopment() {
                       type="button"
                       onClick={() => setAnswers([optionIndex])}
                       className={`flex w-full items-center gap-2 rounded-lg border px-3 py-2 text-left text-xs transition ${
-                        answers[0] === optionIndex ? 'border-brand-500 bg-brand-50 text-navy-900' : 'border-navy-100 text-navy-600 hover:bg-navy-50'
+                        answers[0] === optionIndex ? 'border-brand-500 bg-brand-50 text-ink' : 'border-line text-ink-muted hover:bg-canvas-soft'
                       }`}
                     >
-                      <span className={`h-3.5 w-3.5 rounded-full border ${answers[0] === optionIndex ? 'border-brand-600 bg-brand-600' : 'border-navy-300'}`} />
+                      <span className={`h-3.5 w-3.5 rounded-full border ${answers[0] === optionIndex ? 'border-brand-600 bg-brand-600' : 'border-line-strong'}`} />
                       {option}
                     </button>
                   ))}
                 </div>
                 {selected.knowledgeCheckScore !== null ? (
-                  <p className="mt-2 text-[11px] text-navy-400">Previously recorded score: {selected.knowledgeCheckScore}%</p>
+                  <p className="mt-2 text-[11px] text-ink-subtle">Previously recorded score: {selected.knowledgeCheckScore}%</p>
                 ) : null}
               </section>
             ) : null}
@@ -421,7 +421,7 @@ export default function StudentDevelopment() {
         onCancel={() => setConfirmGenerate(false)}
       />
 
-      <p className="flex items-center gap-2 text-xs text-navy-400">
+      <p className="flex items-center gap-2 text-xs text-ink-subtle">
         <CircleDashed className="h-3.5 w-3.5" />
         Activity completion is tracked separately from demonstrated competency. Read the notes on every submission.
         <Link to="/app/assessment" className="ml-auto inline-flex items-center gap-1 font-semibold text-brand-700 hover:underline">

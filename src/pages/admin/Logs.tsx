@@ -63,7 +63,7 @@ export default function AdminLogs() {
             <div className="p-5"><EmptyState icon={MonitorCog} title="No events in this window" description="Widen the date range or clear the search." /></div>
           ) : (
             <table className="w-full min-w-[820px] text-left text-sm">
-              <thead className="bg-navy-50/70 text-[11px] uppercase tracking-wide text-navy-400">
+              <thead className="bg-canvas-soft/70 text-[11px] uppercase tracking-wide text-ink-subtle">
                 <tr>
                   <th className="px-4 py-3 font-semibold">When</th>
                   <th className="px-4 py-3 font-semibold">Actor</th>
@@ -72,20 +72,20 @@ export default function AdminLogs() {
                   <th className="px-4 py-3 font-semibold">Details</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-navy-50">
+              <tbody className="divide-y divide-line">
                 {logs.map((log) => (
                   <tr key={log.id}>
-                    <td className="px-4 py-2.5 text-[11px] text-navy-400">{formatDateTime(log.createdAt)}</td>
+                    <td className="px-4 py-2.5 text-[11px] text-ink-subtle">{formatDateTime(log.createdAt)}</td>
                     <td className="px-4 py-2.5">
-                      <span className="flex items-center gap-1.5 text-xs text-navy-700">
-                        {log.actorRole === 'admin' ? <ShieldCheck className="h-3.5 w-3.5 text-brand-600" /> : <UserRound className="h-3.5 w-3.5 text-navy-400" />}
+                      <span className="flex items-center gap-1.5 text-xs text-ink-soft">
+                        {log.actorRole === 'admin' ? <ShieldCheck className="h-3.5 w-3.5 text-brand-600" /> : <UserRound className="h-3.5 w-3.5 text-ink-subtle" />}
                         {actorName(log.actorId)}
                       </span>
                       <Badge tone={log.actorRole === 'admin' ? 'brand' : 'neutral'} className="mt-1">{log.actorRole}</Badge>
                     </td>
-                    <td className="px-4 py-2.5 text-xs font-medium text-navy-800">{log.action}</td>
-                    <td className="px-4 py-2.5 text-[11px] text-navy-500">{log.entity}{log.entityId ? <span className="block text-navy-400">{log.entityId}</span> : null}</td>
-                    <td className="px-4 py-2.5 text-[11px] text-navy-500">{log.details}</td>
+                    <td className="px-4 py-2.5 text-xs font-medium text-ink">{log.action}</td>
+                    <td className="px-4 py-2.5 text-[11px] text-ink-muted">{log.entity}{log.entityId ? <span className="block text-ink-subtle">{log.entityId}</span> : null}</td>
+                    <td className="px-4 py-2.5 text-[11px] text-ink-muted">{log.details}</td>
                   </tr>
                 ))}
               </tbody>
@@ -94,7 +94,7 @@ export default function AdminLogs() {
         </div>
       </Card>
 
-      <p className="text-xs text-navy-400">
+      <p className="text-xs text-ink-subtle">
         Demo mode includes seeded audit entries so the interface has data to show. Live actions append new rows with the
         authenticated administrator’s identity.
       </p>

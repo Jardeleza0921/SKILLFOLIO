@@ -88,7 +88,7 @@ const profile: StudentProfile = {
   firstName: 'Alex',
   lastName: 'Reyes',
   contactEmail: 'alex@example.edu',
-  institution: 'SkillFolio University',
+  institution: 'Northbridge Institute of Technology',
   course: 'BS Information Technology',
   yearLevel: 3,
   academicHistory: 'Completed three years of IT coursework with consistent performance.',

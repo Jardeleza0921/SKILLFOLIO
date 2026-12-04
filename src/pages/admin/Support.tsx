@@ -112,11 +112,11 @@ export default function AdminSupport() {
                       <Badge tone="neutral">{request.category}</Badge>
                       {request.priority === 'high' ? <Badge tone="danger">high</Badge> : null}
                     </div>
-                    <h2 className="mt-2 font-display text-sm font-semibold text-navy-900">{request.subject}</h2>
-                    <p className="mt-0.5 text-[11px] text-navy-400">
+                    <h2 className="mt-2 font-display text-sm font-semibold text-ink">{request.subject}</h2>
+                    <p className="mt-0.5 text-[11px] text-ink-subtle">
                       {profile ? `${profile.firstName} ${profile.lastName}` : 'Unknown student'} · {formatDateTime(request.createdAt)} · {responses.length} repl{responses.length === 1 ? 'y' : 'ies'}
                     </p>
-                    <p className="mt-1 line-clamp-2 text-xs text-navy-500">{request.message}</p>
+                    <p className="mt-1 line-clamp-2 text-xs text-ink-muted">{request.message}</p>
                   </div>
                   <Button size="sm" variant="secondary" icon={MessageSquare} onClick={() => openRequest(request)}>Open thread</Button>
                 </div>
@@ -154,22 +154,22 @@ export default function AdminSupport() {
       >
         {selected ? (
           <div className="space-y-4">
-            <div className="rounded-lg bg-navy-50 p-3 text-sm leading-relaxed text-navy-700">{selected.message}</div>
+            <div className="rounded-lg bg-canvas-soft p-3 text-sm leading-relaxed text-ink-soft">{selected.message}</div>
             <div className="space-y-2">
               {thread.map((response) => (
-                <div key={response.id} className={`rounded-lg border px-3 py-2 ${response.authorRole === 'admin' ? 'border-brand-100 bg-brand-50/60' : 'border-navy-100'}`}>
+                <div key={response.id} className={`rounded-lg border px-3 py-2 ${response.authorRole === 'admin' ? 'border-brand-100 bg-brand-50/60' : 'border-line'}`}>
                   <div className="flex items-center justify-between gap-2 text-[11px]">
-                    <span className="flex items-center gap-1 font-semibold text-navy-700">
+                    <span className="flex items-center gap-1 font-semibold text-ink-soft">
                       {response.authorRole === 'admin' ? <><ShieldIcon /> Administrator</> : <><UserRound className="h-3 w-3" /> Student</>}
                     </span>
-                    <span className="text-navy-400">{formatDateTime(response.createdAt)}</span>
+                    <span className="text-ink-subtle">{formatDateTime(response.createdAt)}</span>
                   </div>
-                  <p className="mt-1 text-xs leading-relaxed text-navy-600">{response.message}</p>
+                  <p className="mt-1 text-xs leading-relaxed text-ink-muted">{response.message}</p>
                 </div>
               ))}
-              {thread.length === 0 ? <p className="text-xs text-navy-400">No replies yet.</p> : null}
+              {thread.length === 0 ? <p className="text-xs text-ink-subtle">No replies yet.</p> : null}
             </div>
-            <p className="text-[11px] text-navy-400">
+            <p className="text-[11px] text-ink-subtle">
               Replying as {user?.name}. The student sees the status change immediately in their portal.
             </p>
           </div>

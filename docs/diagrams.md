@@ -1,4 +1,4 @@
-# SkillFolio system diagrams
+# PROFUMES system diagrams
 
 These diagrams describe the implemented flows: React portals → shared `DataAdapter` → static local storage or the Express/SQLite API → shared algorithms → persisted results.
 
@@ -6,7 +6,7 @@ These diagrams describe the implemented flows: React portals → shared `DataAda
 
 ```mermaid
 flowchart LR
-  Student[IT student] -->|profile, grades, answers, projects, certifications, career choice| S[(SkillFolio)]
+  Student[IT student] -->|profile, grades, answers, projects, certifications, career choice| S[(PROFUMES)]
   Admin[Administrator] -->|questionnaires, frameworks, reviews, support replies, settings| S
   S -->|averages, competency levels, alignment guidance, gaps, development plan, portfolio, resume| Student
   S -->|analytics, verification queue, audit log, reports| Admin
@@ -87,7 +87,7 @@ Data stores D1–D7 correspond to the table groups in [database.md](database.md)
 
 ```mermaid
 flowchart TD
-  A([Visit SkillFolio]) --> B{Account?}
+  A([Visit PROFUMES]) --> B{Account?}
   B -- No --> C[Register as student]
   C --> D[Set up profile]
   B -- Yes --> E[Sign in]
@@ -149,7 +149,7 @@ flowchart LR
   Admin((Administrator))
   Visitor((Public visitor))
 
-  subgraph SkillFolio
+  subgraph PROFUMES
     UC1[Register / sign in]
     UC2[Manage profile]
     UC3[Record grades and view averages]

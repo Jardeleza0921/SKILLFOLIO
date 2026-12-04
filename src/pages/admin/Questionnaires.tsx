@@ -298,7 +298,7 @@ export default function AdminQuestionnaires() {
       <div className="grid gap-4 lg:grid-cols-[0.9fr_2fr]">
         <Card className="h-fit">
           <CardHeader title="Questionnaires" description={`${data.questionnaires.length} record(s)`} />
-          <div className="divide-y divide-navy-50">
+          <div className="divide-y divide-line">
             {data.questionnaires.length === 0 ? (
               <div className="p-4">
                 <EmptyState icon={ClipboardCheck} title="No questionnaires" description="Create your first questionnaire to begin the validation workflow." action={<Button size="sm" onClick={openCreate}>Create</Button>} />
@@ -309,15 +309,15 @@ export default function AdminQuestionnaires() {
                   key={questionnaire.id}
                   type="button"
                   onClick={() => setSelectedId(questionnaire.id)}
-                  className={`w-full px-4 py-3 text-left transition hover:bg-navy-50/60 ${selectedId === questionnaire.id ? 'bg-brand-50/60' : ''}`}
+                  className={`w-full px-4 py-3 text-left transition hover:bg-canvas-soft/60 ${selectedId === questionnaire.id ? 'bg-brand-50/60' : ''}`}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-semibold text-navy-900">{questionnaire.title}</span>
+                    <span className="text-xs font-semibold text-ink">{questionnaire.title}</span>
                     <Badge tone={questionnaire.status === 'published' ? 'success' : questionnaire.status === 'approved' ? 'brand' : questionnaire.status === 'archived' ? 'neutral' : 'warning'}>
                       {questionnaire.status.replace('_', ' ')}
                     </Badge>
                   </div>
-                  <p className="mt-1 text-[11px] text-navy-400">
+                  <p className="mt-1 text-[11px] text-ink-subtle">
                     v{questionnaire.currentVersion || '—'} · {data.questions.filter((question) => question.questionnaireId === questionnaire.id).length} questions
                   </p>
                 </button>
@@ -354,10 +354,10 @@ export default function AdminQuestionnaires() {
                 <div className="flex flex-wrap items-center gap-2">
                   {workflow.slice(0, 5).map((step, index) => (
                     <span key={step.status} className="flex items-center gap-2">
-                      <span className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${index <= workflowIndex ? 'bg-navy-900 text-white' : 'bg-navy-100 text-navy-400'}`}>
+                      <span className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${index <= workflowIndex ? 'bg-strong text-white' : 'bg-canvas-soft text-ink-subtle'}`}>
                         {step.label}
                       </span>
-                      {index < 4 ? <span className="text-navy-200">→</span> : null}
+                      {index < 4 ? <span className="text-white/70">→</span> : null}
                     </span>
                   ))}
                 </div>
@@ -388,7 +388,7 @@ export default function AdminQuestionnaires() {
                     <Button size="sm" variant="secondary" icon={Eye} onClick={() => setPreviewOpen(true)}>Preview</Button>
                   ) : null}
                 </div>
-                <p className="text-[11px] leading-relaxed text-navy-400">
+                <p className="text-[11px] leading-relaxed text-ink-subtle">
                   Publish is only enabled after approval. Publishing freezes the current question set as version {selected.currentVersion + 1} and archives
                   the previous published version. Students’ existing results remain linked to the version they used.
                 </p>
@@ -402,11 +402,11 @@ export default function AdminQuestionnaires() {
                 action={<Button size="sm" icon={Plus} onClick={() => openQuestion()} disabled={selected.status === 'published' || selected.status === 'archived'}>Add question</Button>}
               />
               {selected.status === 'published' || selected.status === 'archived' ? (
-                <div className="border-b border-navy-50 px-4 py-2">
+                <div className="border-b border-line px-4 py-2">
                   <Alert tone="warning">This version set is read-only. Start a new revision or preserve it for historical reproducibility.</Alert>
                 </div>
               ) : null}
-              <div className="divide-y divide-navy-50">
+              <div className="divide-y divide-line">
                 {questions.length === 0 ? (
                   <div className="p-4">
                     <EmptyState icon={ClipboardCheck} title="No questions yet" description="Add questions and assign each one to a competency domain with a weight." action={<Button size="sm" onClick={() => openQuestion()} disabled={selected.status === 'published'}>Add question</Button>} />
@@ -422,11 +422,11 @@ export default function AdminQuestionnaires() {
                         <div className="flex flex-wrap items-center gap-1.5">
                           <Badge tone="brand">{data.domains.find((domain) => domain.id === question.domainId)?.name}</Badge>
                           <Badge tone="neutral">{question.type}</Badge>
-                          <span className="text-[11px] text-navy-400">weight {question.weight}</span>
-                          {question.type === 'multiple' ? <span className="text-[11px] text-navy-400">max {question.maxSelections}</span> : null}
+                          <span className="text-[11px] text-ink-subtle">weight {question.weight}</span>
+                          {question.type === 'multiple' ? <span className="text-[11px] text-ink-subtle">max {question.maxSelections}</span> : null}
                         </div>
-                        <p className="mt-1 text-xs font-medium text-navy-800">{question.order}. {question.prompt}</p>
-                        <p className="mt-0.5 text-[11px] text-navy-400">
+                        <p className="mt-1 text-xs font-medium text-ink">{question.order}. {question.prompt}</p>
+                        <p className="mt-0.5 text-[11px] text-ink-subtle">
                           {question.options.length} options · scores {question.options.map((option) => option.score).join(', ')}
                         </p>
                       </div>
@@ -443,21 +443,21 @@ export default function AdminQuestionnaires() {
 
             <Card>
               <CardHeader title="Version history" description="Published versions are immutable snapshots." />
-              <div className="divide-y divide-navy-50">
+              <div className="divide-y divide-line">
                 {versions.length === 0 ? (
-                  <p className="px-4 py-3 text-xs text-navy-400">No versions published yet.</p>
+                  <p className="px-4 py-3 text-xs text-ink-subtle">No versions published yet.</p>
                 ) : (
                   versions.map((version) => (
                     <div key={version.id} className="px-4 py-3">
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="text-xs font-semibold text-navy-800">Version {version.version}</span>
+                        <span className="text-xs font-semibold text-ink">Version {version.version}</span>
                         <div className="flex items-center gap-2">
                           <Badge tone={version.status === 'published' ? 'success' : version.status === 'archived' ? 'neutral' : 'warning'}>{version.status}</Badge>
-                          <span className="text-[11px] text-navy-400">{version.publishedAt ? formatDate(version.publishedAt) : formatDate(version.createdAt)}</span>
+                          <span className="text-[11px] text-ink-subtle">{version.publishedAt ? formatDate(version.publishedAt) : formatDate(version.createdAt)}</span>
                         </div>
                       </div>
-                      <p className="mt-1 text-[11px] text-navy-500">{version.changeNote}</p>
-                      <p className="text-[10px] text-navy-400">{version.content.questions.length} questions frozen · {version.validatedBy ? 'validated' : 'no validation record'}</p>
+                      <p className="mt-1 text-[11px] text-ink-muted">{version.changeNote}</p>
+                      <p className="text-[10px] text-ink-subtle">{version.content.questions.length} questions frozen · {version.validatedBy ? 'validated' : 'no validation record'}</p>
                     </div>
                   ))
                 )}
@@ -513,7 +513,7 @@ export default function AdminQuestionnaires() {
             </Field>
             <div>
               <div className="flex items-center justify-between">
-                <p className="text-sm font-medium text-navy-700">Answer options & scores</p>
+                <p className="text-sm font-medium text-ink-soft">Answer options & scores</p>
                 <Button
                   size="sm"
                   variant="secondary"
@@ -550,7 +550,7 @@ export default function AdminQuestionnaires() {
                   </div>
                 ))}
               </div>
-              <p className="mt-1 text-[11px] text-navy-400">Scores 0–4 map answer quality to the level scale. The maximum option score normalises each question.</p>
+              <p className="mt-1 text-[11px] text-ink-subtle">Scores 0–4 map answer quality to the level scale. The maximum option score normalises each question.</p>
             </div>
           </div>
         ) : null}
@@ -559,22 +559,22 @@ export default function AdminQuestionnaires() {
       <Modal open={previewOpen} onClose={() => setPreviewOpen(false)} title={`Preview — ${selected?.title ?? ''}`} description={`${questions.filter((question) => question.enabled).length} enabled question(s), ordered as students see them.`} size="lg" footer={<Button variant="secondary" onClick={() => setPreviewOpen(false)}>Close preview</Button>}>
         <div className="space-y-4">
           {questions.filter((question) => question.enabled).map((question, index) => (
-            <div key={question.id} className="rounded-lg border border-navy-100 p-3">
+            <div key={question.id} className="rounded-lg border border-line p-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <p className="text-xs font-semibold text-navy-900">{index + 1}. {question.prompt}</p>
+                <p className="text-xs font-semibold text-ink">{index + 1}. {question.prompt}</p>
                 <Badge tone="neutral">{data.domains.find((domain) => domain.id === question.domainId)?.name}</Badge>
               </div>
               <div className="mt-2 space-y-1">
                 {question.options.sort((a, b) => a.order - b.order).map((option) => (
-                  <p key={option.id} className="flex items-center justify-between rounded bg-navy-50/60 px-2 py-1 text-[11px] text-navy-600">
+                  <p key={option.id} className="flex items-center justify-between rounded bg-canvas-soft/60 px-2 py-1 text-[11px] text-ink-muted">
                     <span>{option.label}</span>
-                    <span className="font-semibold text-navy-400">{option.score}</span>
+                    <span className="font-semibold text-ink-subtle">{option.score}</span>
                   </p>
                 ))}
               </div>
             </div>
           ))}
-          {questions.filter((question) => question.enabled).length === 0 ? <p className="text-xs text-navy-400">No enabled questions to preview.</p> : null}
+          {questions.filter((question) => question.enabled).length === 0 ? <p className="text-xs text-ink-subtle">No enabled questions to preview.</p> : null}
         </div>
       </Modal>
 
@@ -599,7 +599,7 @@ export default function AdminQuestionnaires() {
 
       <ConfirmDialog open={Boolean(removingQuestion)} title="Delete this question?" message="It will be removed from the current draft. Published versions keep their frozen copy." confirmLabel="Delete question" danger loading={busy} onConfirm={() => void removeQuestion()} onCancel={() => setRemovingQuestion(null)} />
 
-      <p className="flex items-center gap-1.5 text-xs text-navy-400">
+      <p className="flex items-center gap-1.5 text-xs text-ink-subtle">
         <FileCheck2 className="h-3.5 w-3.5" />
         {data.versions.filter((version) => version.status === 'published').length} published version(s) across all questionnaires.
       </p>

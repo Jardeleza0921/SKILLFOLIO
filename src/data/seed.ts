@@ -43,9 +43,9 @@ import { emptyDatabase } from '../services/resources';
  */
 
 export const DEMO_ACCOUNTS = {
-  student: { email: 'alex.reyes@student.skillfolio.demo', password: 'Student123!' },
-  studentTwo: { email: 'maya.cruz@student.skillfolio.demo', password: 'Student123!' },
-  admin: { email: 'admin@skillfolio.demo', password: 'Admin123!' },
+  student: { email: 'alex.reyes@student.profumes.demo', password: 'Student123!' },
+  studentTwo: { email: 'maya.cruz@student.profumes.demo', password: 'Student123!' },
+  admin: { email: 'admin@profumes.demo', password: 'Admin123!' },
 };
 
 const daysAgo = (days: number): string => new Date(Date.now() - days * 86400000).toISOString();
@@ -91,7 +91,7 @@ const STUDENTS: StudentProfile[] = [
     firstName: 'Alex',
     lastName: 'Reyes',
     photoUrl: null,
-    contactEmail: 'alex.reyes@student.skillfolio.demo',
+    contactEmail: 'alex.reyes@student.profumes.demo',
     phone: '+63 917 000 1122',
     address: 'Quezon City, Philippines',
     institution: 'Northbridge Institute of Technology',
@@ -112,7 +112,7 @@ const STUDENTS: StudentProfile[] = [
     firstName: 'Maya',
     lastName: 'Cruz',
     photoUrl: null,
-    contactEmail: 'maya.cruz@student.skillfolio.demo',
+    contactEmail: 'maya.cruz@student.profumes.demo',
     phone: null,
     address: 'Cebu City, Philippines',
     institution: 'Northbridge Institute of Technology',
@@ -294,6 +294,41 @@ const ACHIEVEMENTS = [
     category: 'competition' as const,
     description: 'Team of four; built a campus lost-and-found prototype in 24 hours. I led the interface design.',
     fileUrl: null,
+    link: null,
+  },
+  {
+    id: 'ach_internship',
+    studentId: 'stu_alex',
+    title: 'Web Development Intern',
+    organization: 'Northbridge IT Services Office',
+    date: isoDate(220),
+    category: 'internship' as const,
+    description:
+      'Maintained the student services portal during a 200-hour internship. Rebuilt two form pages in React, wrote the accessibility checklist the office still uses, and documented the deployment steps for the next intern.',
+    fileUrl: null,
+    link: null,
+  },
+  {
+    id: 'ach_seminar',
+    studentId: 'stu_alex',
+    title: 'Cloud Fundamentals Seminar',
+    organization: 'Department of Information Technology',
+    date: isoDate(60),
+    category: 'seminar' as const,
+    description: 'Two-day seminar on cloud deployment models, cost awareness and shared responsibility. Completed the guided lab on static hosting.',
+    fileUrl: null,
+    link: null,
+  },
+  {
+    id: 'ach_academic',
+    studentId: 'stu_maya',
+    title: "Dean's List — First Semester",
+    organization: 'Northbridge Institute of Technology',
+    date: isoDate(45),
+    category: 'academic' as const,
+    description: 'Recognised for a semester average above the college honours threshold while carrying a full unit load.',
+    fileUrl: null,
+    link: null,
   },
 ];
 

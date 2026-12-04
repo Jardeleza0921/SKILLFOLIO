@@ -2,14 +2,64 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * Fallback palette. The ThemeProvider overwrites these custom properties on
+ * <html> before first paint (see src/main.tsx), so every surface, line, text
+ * and accent colour below follows the selected PROFUMES theme.
+ */
+:root {
+  --c-surface: 255 255 255;
+  --c-canvas: 246 248 252;
+  --c-canvas-soft: 238 243 249;
+  --c-ink: 17 29 47;
+  --c-ink-soft: 44 61 83;
+  --c-ink-muted: 90 109 133;
+  --c-ink-subtle: 133 150 170;
+  --c-line: 229 236 245;
+  --c-line-strong: 210 223 239;
+  --c-strong: 18 31 51;
+  --c-strong-hover: 29 46 70;
+  --c-panel: 11 16 32;
+  --c-panel-soft: 24 32 52;
+  --c-glow: 79 70 229;
+  --c-secondary-glow: 13 148 136;
+  --shadow-rgb: 19 30 52;
+  --c-brand-50: 238 238 253;
+  --c-brand-100: 224 223 251;
+  --c-brand-200: 198 197 248;
+  --c-brand-300: 160 158 242;
+  --c-brand-400: 113 110 236;
+  --c-brand-500: 79 70 229;
+  --c-brand-600: 68 60 197;
+  --c-brand-700: 56 49 160;
+  --c-brand-800: 44 39 128;
+  --c-brand-900: 34 30 100;
+  --c-teal-50: 238 249 248;
+  --c-teal-100: 220 243 240;
+  --c-teal-200: 184 231 226;
+  --c-teal-300: 135 214 206;
+  --c-teal-400: 74 191 181;
+  --c-teal-500: 13 148 136;
+  --c-teal-600: 11 127 117;
+  --c-teal-700: 9 104 96;
+  --c-teal-800: 8 83 76;
+  --c-teal-900: 6 65 60;
+}
+
 @layer base {
   html {
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
   }
 
   body {
-    @apply bg-navy-50/70 font-sans text-navy-800;
+    @apply bg-canvas font-sans text-ink;
+    background-image:
+      radial-gradient(1100px 620px at 12% -12%, rgb(var(--c-glow) / 0.09), transparent 62%),
+      radial-gradient(900px 560px at 92% 4%, rgb(var(--c-secondary-glow) / 0.08), transparent 60%);
+    background-attachment: fixed;
+    min-height: 100vh;
   }
 
   h1,
@@ -17,17 +67,53 @@
   h3,
   h4 {
     @apply font-display;
+    letter-spacing: -0.012em;
   }
 
   ::selection {
-    @apply bg-teal-200 text-navy-950;
+    background: rgb(var(--c-brand-200) / 0.85);
+    color: rgb(var(--c-ink));
+  }
+
+  :focus-visible {
+    outline-color: rgb(var(--c-brand-500));
+  }
+}
+
+@layer components {
+  /* Layered, soft-depth panel used for primary content surfaces. */
+  .surface-card {
+    @apply rounded-2xl border border-line bg-surface;
+    box-shadow:
+      0 1px 1px rgb(var(--shadow-rgb) / 0.05),
+      0 16px 34px -24px rgb(var(--shadow-rgb) / 0.32);
+  }
+
+  .panel-deep {
+    background:
+      linear-gradient(145deg, rgb(var(--c-panel)) 0%, rgb(var(--c-panel-soft)) 100%);
+    color: #fff;
   }
 }
 
 @layer utilities {
   .scrollbar-thin {
     scrollbar-width: thin;
-    scrollbar-color: #c5d8ee transparent;
+    scrollbar-color: rgb(var(--c-line-strong)) transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: rgb(var(--c-line-strong));
+    border-radius: 999px;
+  }
+
+  .text-balance {
+    text-wrap: balance;
   }
 }
 
@@ -53,5 +139,26 @@
 
   @page {
     margin: 14mm;
+  }
+}
+
+@media print {
+  /* The résumé sheet must print light-on-white regardless of the active theme. */
+  .resume-sheet,
+  .resume-sheet * {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #101828 !important;
+    border-color: #d3dbe6 !important;
+    box-shadow: none !important;
+  }
+
+  .resume-sheet .resume-section-title {
+    color: #3b4a63 !important;
+  }
+
+  .resume-sheet a {
+    text-decoration: none !important;
+    color: #101828 !important;
   }
 }

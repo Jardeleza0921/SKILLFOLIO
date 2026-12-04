@@ -118,7 +118,7 @@ export default function AdminStudents() {
             <option value="suspended">Suspended</option>
           </Select>
         </div>
-        <p className="mt-3 text-xs text-navy-400">{rows.length} student record(s) in this view · {data.profiles.length} total profiles.</p>
+        <p className="mt-3 text-xs text-ink-subtle">{rows.length} student record(s) in this view · {data.profiles.length} total profiles.</p>
       </Card>
 
       <Card>
@@ -129,7 +129,7 @@ export default function AdminStudents() {
             </div>
           ) : (
             <table className="w-full min-w-[900px] text-left text-sm">
-              <thead className="bg-navy-50/70 text-[11px] uppercase tracking-wide text-navy-400">
+              <thead className="bg-canvas-soft/70 text-[11px] uppercase tracking-wide text-ink-subtle">
                 <tr>
                   <th className="px-4 py-3 font-semibold">Student</th>
                   <th className="px-4 py-3 font-semibold">Program</th>
@@ -141,30 +141,30 @@ export default function AdminStudents() {
                   <th className="px-4 py-3 text-right font-semibold">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-navy-50">
+              <tbody className="divide-y divide-line">
                 {rows.map(({ user, profile, academic, portfolio, career, assessmentCount }) => (
-                  <tr key={profile.id} className="hover:bg-navy-50/40">
+                  <tr key={profile.id} className="hover:bg-canvas-soft/40">
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-2">
-                        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-navy-900 text-[11px] font-semibold text-white">
+                        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-strong text-[11px] font-semibold text-white">
                           {profile.firstName[0]}{profile.lastName[0]}
                         </span>
                         <div>
-                          <p className="text-xs font-semibold text-navy-900">{profile.firstName} {profile.lastName}</p>
-                          <p className="text-[11px] text-navy-400">{user.email}</p>
+                          <p className="text-xs font-semibold text-ink">{profile.firstName} {profile.lastName}</p>
+                          <p className="text-[11px] text-ink-subtle">{user.email}</p>
                         </div>
                       </div>
                     </td>
-                    <td className="px-4 py-3 text-xs text-navy-600">{profile.course}<span className="block text-[11px] text-navy-400">Year {profile.yearLevel}</span></td>
+                    <td className="px-4 py-3 text-xs text-ink-muted">{profile.course}<span className="block text-[11px] text-ink-subtle">Year {profile.yearLevel}</span></td>
                     <td className="px-4 py-3 text-xs">
-                      {academic.cumulativeAverage === null ? <span className="text-navy-300">No verified average</span> : <span className="font-semibold text-navy-900">{academic.cumulativeAverage}</span>}
+                      {academic.cumulativeAverage === null ? <span className="text-ink-subtle">No verified average</span> : <span className="font-semibold text-ink">{academic.cumulativeAverage}</span>}
                     </td>
-                    <td className="px-4 py-3 text-xs text-navy-500">{assessmentCount} attempt(s)</td>
-                    <td className="px-4 py-3 text-xs text-navy-600">{career?.title ?? '—'}</td>
+                    <td className="px-4 py-3 text-xs text-ink-muted">{assessmentCount} attempt(s)</td>
+                    <td className="px-4 py-3 text-xs text-ink-muted">{career?.title ?? '—'}</td>
                     <td className="px-4 py-3">
                       <div className="w-24">
                         <ProgressBar value={portfolio.percent} className="h-1.5" />
-                        <span className="text-[10px] text-navy-400">{portfolio.percent}%</span>
+                        <span className="text-[10px] text-ink-subtle">{portfolio.percent}%</span>
                       </div>
                     </td>
                     <td className="px-4 py-3">
@@ -215,20 +215,20 @@ export default function AdminStudents() {
 
             {tab === 'overview' ? (
               <div className="grid gap-4 sm:grid-cols-2">
-                <div className="space-y-3 rounded-lg border border-navy-100 p-3 text-xs">
-                  <p className="font-semibold text-navy-900">Account</p>
-                  <p className="flex justify-between text-navy-500"><span>Email</span><span className="text-navy-800">{selectedUser.email}</span></p>
-                  <p className="flex justify-between text-navy-500"><span>Status</span><Badge tone={selectedUser.status === 'active' ? 'success' : 'danger'}>{selectedUser.status}</Badge></p>
-                  <p className="flex justify-between text-navy-500"><span>Created</span><span className="text-navy-800">{formatDate(selectedUser.createdAt)}</span></p>
-                  <p className="flex justify-between text-navy-500"><span>Last sign-in</span><span className="text-navy-800">{formatDate(selectedUser.lastLoginAt)}</span></p>
-                  <p className="flex justify-between text-navy-500"><span>Account type</span><span className="text-navy-800">{selectedUser.email.endsWith('.demo') ? 'Seeded demo student' : 'Registered student'}</span></p>
+                <div className="space-y-3 rounded-lg border border-line p-3 text-xs">
+                  <p className="font-semibold text-ink">Account</p>
+                  <p className="flex justify-between text-ink-muted"><span>Email</span><span className="text-ink">{selectedUser.email}</span></p>
+                  <p className="flex justify-between text-ink-muted"><span>Status</span><Badge tone={selectedUser.status === 'active' ? 'success' : 'danger'}>{selectedUser.status}</Badge></p>
+                  <p className="flex justify-between text-ink-muted"><span>Created</span><span className="text-ink">{formatDate(selectedUser.createdAt)}</span></p>
+                  <p className="flex justify-between text-ink-muted"><span>Last sign-in</span><span className="text-ink">{formatDate(selectedUser.lastLoginAt)}</span></p>
+                  <p className="flex justify-between text-ink-muted"><span>Account type</span><span className="text-ink">{selectedUser.email.endsWith('.demo') ? 'Seeded demo student' : 'Registered student'}</span></p>
                 </div>
-                <div className="space-y-3 rounded-lg border border-navy-100 p-3 text-xs">
-                  <p className="font-semibold text-navy-900">Profile</p>
-                  <p className="text-navy-500">{selected.professionalSummary || 'No professional summary recorded.'}</p>
-                  <p className="text-navy-500"><span className="font-medium text-navy-700">Career interests:</span> {selected.careerInterests.join(', ') || '—'}</p>
-                  <p className="text-navy-500"><span className="font-medium text-navy-700">Technical skills:</span> {selected.technicalSkills.join(', ') || '—'}</p>
-                  <p className="text-navy-500"><span className="font-medium text-navy-700">Soft skills:</span> {selected.softSkills.join(', ') || '—'}</p>
+                <div className="space-y-3 rounded-lg border border-line p-3 text-xs">
+                  <p className="font-semibold text-ink">Profile</p>
+                  <p className="text-ink-muted">{selected.professionalSummary || 'No professional summary recorded.'}</p>
+                  <p className="text-ink-muted"><span className="font-medium text-ink-soft">Career interests:</span> {selected.careerInterests.join(', ') || '—'}</p>
+                  <p className="text-ink-muted"><span className="font-medium text-ink-soft">Technical skills:</span> {selected.technicalSkills.join(', ') || '—'}</p>
+                  <p className="text-ink-muted"><span className="font-medium text-ink-soft">Soft skills:</span> {selected.softSkills.join(', ') || '—'}</p>
                 </div>
               </div>
             ) : null}
@@ -241,26 +241,26 @@ export default function AdminStudents() {
                     { label: 'Units earned', value: academicFor(data, selected.id).unitsEarned },
                     { label: 'Pending records', value: data.grades.filter((grade) => grade.studentId === selected.id && grade.status === 'pending').length },
                   ].map((stat) => (
-                    <div key={stat.label} className="rounded-lg bg-navy-50 px-3 py-2">
-                      <p className="text-[10px] uppercase tracking-wide text-navy-400">{stat.label}</p>
-                      <p className="mt-0.5 text-lg font-semibold text-navy-900">{stat.value}</p>
+                    <div key={stat.label} className="rounded-lg bg-canvas-soft px-3 py-2">
+                      <p className="text-[10px] uppercase tracking-wide text-ink-subtle">{stat.label}</p>
+                      <p className="mt-0.5 text-lg font-semibold text-ink">{stat.value}</p>
                     </div>
                   ))}
                 </div>
-                <div className="overflow-hidden rounded-lg border border-navy-100">
+                <div className="overflow-hidden rounded-lg border border-line">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-navy-50/70 uppercase tracking-wide text-navy-400">
+                    <thead className="bg-canvas-soft/70 uppercase tracking-wide text-ink-subtle">
                       <tr><th className="px-3 py-2">Subject</th><th className="px-3 py-2">Period</th><th className="px-3 py-2">Grade</th><th className="px-3 py-2">Status</th></tr>
                     </thead>
-                    <tbody className="divide-y divide-navy-50">
+                    <tbody className="divide-y divide-line">
                       {data.grades.filter((grade) => grade.studentId === selected.id).map((grade) => {
                         const subject = data.subjects.find((entry) => entry.id === grade.subjectId);
                         const semester = data.semesters.find((entry) => entry.id === grade.semesterId);
                         return (
                           <tr key={grade.id}>
-                            <td className="px-3 py-2 text-navy-700">{subject?.code} — {subject?.title}</td>
-                            <td className="px-3 py-2 text-navy-500">{semester?.label}</td>
-                            <td className="px-3 py-2 font-semibold text-navy-900">{grade.gradeValue ?? '—'}</td>
+                            <td className="px-3 py-2 text-ink-soft">{subject?.code} — {subject?.title}</td>
+                            <td className="px-3 py-2 text-ink-muted">{semester?.label}</td>
+                            <td className="px-3 py-2 font-semibold text-ink">{grade.gradeValue ?? '—'}</td>
                             <td className="px-3 py-2"><Badge tone={grade.status === 'verified' ? 'success' : grade.status === 'pending' ? 'warning' : 'danger'}>{grade.status}</Badge></td>
                           </tr>
                         );
@@ -274,14 +274,14 @@ export default function AdminStudents() {
             {tab === 'assessment' ? (
               <div className="space-y-3">
                 {data.attempts.filter((attempt) => attempt.studentId === selected.id).length === 0 ? (
-                  <p className="text-xs text-navy-400">This student has not taken an assessment.</p>
+                  <p className="text-xs text-ink-subtle">This student has not taken an assessment.</p>
                 ) : (
                   data.attempts.filter((attempt) => attempt.studentId === selected.id).map((attempt) => {
                     const result = data.results.find((entry) => entry.attemptId === attempt.id);
                     return (
-                      <div key={attempt.id} className="rounded-lg border border-navy-100 p-3">
+                      <div key={attempt.id} className="rounded-lg border border-line p-3">
                         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                          <span className="font-semibold text-navy-800">{attempt.assessmentType}-assessment · version {attempt.questionnaireVersion}</span>
+                          <span className="font-semibold text-ink">{attempt.assessmentType}-assessment · version {attempt.questionnaireVersion}</span>
                           <Badge tone={attempt.overallScore >= 65 ? 'success' : 'warning'}>{attempt.overallScore}% · {PROFICIENCY_LEVELS[attempt.overallLevel].short}</Badge>
                         </div>
                         {result ? (
@@ -289,9 +289,9 @@ export default function AdminStudents() {
                             {result.domainScores.map((score) => {
                               const domain = data.domains.find((entry) => entry.id === score.domainId);
                               return (
-                                <div key={score.domainId} className="flex items-center justify-between text-[11px] text-navy-500">
+                                <div key={score.domainId} className="flex items-center justify-between text-[11px] text-ink-muted">
                                   <span>{domain?.name}</span>
-                                  <span className="font-medium text-navy-700">{score.percentage}% · L{score.level}</span>
+                                  <span className="font-medium text-ink-soft">{score.percentage}% · L{score.level}</span>
                                 </div>
                               );
                             })}
@@ -301,9 +301,9 @@ export default function AdminStudents() {
                     );
                   })
                 )}
-                <div className="rounded-lg bg-navy-50 p-3">
-                  <p className="text-[11px] font-semibold uppercase tracking-wide text-navy-400">Evidence categories</p>
-                  <div className="mt-1 grid grid-cols-2 gap-1 text-[11px] text-navy-600 sm:grid-cols-4">
+                <div className="rounded-lg bg-canvas-soft p-3">
+                  <p className="text-[11px] font-semibold uppercase tracking-wide text-ink-subtle">Evidence categories</p>
+                  <div className="mt-1 grid grid-cols-2 gap-1 text-[11px] text-ink-muted sm:grid-cols-4">
                     <span>Self-declared: {data.competencies.filter((entry) => entry.studentId === selected.id && entry.selfLevel > 0).length}</span>
                     <span>Assessment: {data.competencies.filter((entry) => entry.studentId === selected.id && entry.assessmentLevel > 0).length}</span>
                     <span>Project: {data.competencies.filter((entry) => entry.studentId === selected.id && entry.projectLevel > 0).length}</span>
@@ -315,20 +315,20 @@ export default function AdminStudents() {
 
             {tab === 'career' ? (
               <div className="space-y-3 text-xs">
-                <p className="text-navy-600">Preferred career: <strong>{preferredCareerFor(data, selected.id)?.title ?? 'Not selected'}</strong></p>
+                <p className="text-ink-muted">Preferred career: <strong>{preferredCareerFor(data, selected.id)?.title ?? 'Not selected'}</strong></p>
                 {data.validations.filter((entry) => entry.studentId === selected.id).length === 0 ? (
-                  <p className="text-navy-400">No validation results recorded.</p>
+                  <p className="text-ink-subtle">No validation results recorded.</p>
                 ) : (
                   data.validations.filter((entry) => entry.studentId === selected.id).map((validation) => (
-                    <div key={validation.id} className="rounded-lg border border-navy-100 p-3">
+                    <div key={validation.id} className="rounded-lg border border-line p-3">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-semibold text-navy-800">{data.careers.find((career) => career.id === validation.careerId)?.title}</span>
+                        <span className="font-semibold text-ink">{data.careers.find((career) => career.id === validation.careerId)?.title}</span>
                         <Badge tone={validation.score >= 65 ? 'success' : validation.score >= 45 ? 'warning' : 'danger'}>{validation.classification} · {validation.score}%</Badge>
                       </div>
-                      <p className="mt-1 text-[11px] text-navy-400">{formatDate(validation.createdAt)} · {validation.algorithmVersion}</p>
+                      <p className="mt-1 text-[11px] text-ink-subtle">{formatDate(validation.createdAt)} · {validation.algorithmVersion}</p>
                       <ul className="mt-2 space-y-1">
                         {validation.factors.map((factor) => (
-                          <li key={factor.key} className="flex items-center justify-between text-[11px] text-navy-500">
+                          <li key={factor.key} className="flex items-center justify-between text-[11px] text-ink-muted">
                             <span>{factor.label} ({Math.round(factor.weight * 100)}%)</span>
                             <span>{factor.score}% · {factor.status}</span>
                           </li>
@@ -343,16 +343,16 @@ export default function AdminStudents() {
             {tab === 'development' ? (
               <div className="space-y-2">
                 {data.activities.filter((activity) => activity.studentId === selected.id).length === 0 ? (
-                  <p className="text-xs text-navy-400">No development activities assigned.</p>
+                  <p className="text-xs text-ink-subtle">No development activities assigned.</p>
                 ) : (
                   data.activities.filter((activity) => activity.studentId === selected.id).map((activity) => (
-                    <div key={activity.id} className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-navy-100 px-3 py-2 text-xs">
+                    <div key={activity.id} className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-line px-3 py-2 text-xs">
                       <div>
-                        <p className="font-medium text-navy-800">{activity.title}</p>
-                        <p className="text-[11px] text-navy-400">{data.domains.find((domain) => domain.id === activity.domainId)?.name} · {activity.tier}</p>
+                        <p className="font-medium text-ink">{activity.title}</p>
+                        <p className="text-[11px] text-ink-subtle">{data.domains.find((domain) => domain.id === activity.domainId)?.name} · {activity.tier}</p>
                       </div>
                       <div className="flex items-center gap-2">
-                        <span className="text-[11px] text-navy-400">{activity.progressPct}%</span>
+                        <span className="text-[11px] text-ink-subtle">{activity.progressPct}%</span>
                         <Badge tone={activity.status === 'completed' ? 'success' : activity.status === 'in_progress' ? 'brand' : 'neutral'}>{activity.status}</Badge>
                       </div>
                     </div>
@@ -361,8 +361,8 @@ export default function AdminStudents() {
               </div>
             ) : null}
 
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-navy-50 pt-3">
-              <p className="text-[11px] text-navy-400">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3">
+              <p className="text-[11px] text-ink-subtle">
                 Portfolio completion {portfolioFor(data, selected).percent}% · {data.attempts.filter((attempt) => attempt.studentId === selected.id).length} assessment attempt(s)
               </p>
               <div className="flex gap-2">
@@ -403,8 +403,8 @@ export default function AdminStudents() {
           { icon: ShieldCheck, label: 'Verified certifications', value: data.certifications.filter((certification) => certification.status === 'verified').length },
         ].map((item) => (
           <Card key={item.label} className="flex items-center gap-3 p-4">
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-navy-100 text-navy-600"><item.icon className="h-4 w-4" /></span>
-            <div><p className="text-lg font-semibold text-navy-900">{item.value}</p><p className="text-[11px] text-navy-400">{item.label}</p></div>
+            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-canvas-soft text-ink-muted"><item.icon className="h-4 w-4" /></span>
+            <div><p className="text-lg font-semibold text-ink">{item.value}</p><p className="text-[11px] text-ink-subtle">{item.label}</p></div>
           </Card>
         ))}
       </div>

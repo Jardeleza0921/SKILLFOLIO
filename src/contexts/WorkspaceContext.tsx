@@ -199,7 +199,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
         weights: { ...DEFAULT_VALIDATION_WEIGHTS, ...((weightSetting?.value as Partial<ValidationWeights>) ?? {}) },
       });
     } catch (loadError) {
-      setError(loadError instanceof Error ? loadError.message : 'Could not load your SkillFolio records.');
+      setError(loadError instanceof Error ? loadError.message : 'Could not load your PROFUMES records.');
     } finally {
       setLoading(false);
     }

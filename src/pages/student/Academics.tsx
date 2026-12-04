@@ -183,7 +183,7 @@ export default function StudentAcademics() {
             </div>
           ) : (
             <table className="w-full min-w-[720px] text-left text-sm">
-              <thead className="bg-navy-50/70 text-[11px] uppercase tracking-wide text-navy-400">
+              <thead className="bg-canvas-soft/70 text-[11px] uppercase tracking-wide text-ink-subtle">
                 <tr>
                   <th className="px-4 py-3 font-semibold">Subject</th>
                   <th className="px-4 py-3 font-semibold">Academic period</th>
@@ -194,31 +194,31 @@ export default function StudentAcademics() {
                   <th className="px-4 py-3 text-right font-semibold">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-navy-50">
+              <tbody className="divide-y divide-line">
                 {rows.map(({ grade, subject, semester, year }) => {
                   const band = policy?.bands.find((entry) => grade.gradeValue !== null && grade.gradeValue >= entry.min && grade.gradeValue <= entry.max);
                   return (
-                    <tr key={grade.id} className="hover:bg-navy-50/40">
+                    <tr key={grade.id} className="hover:bg-canvas-soft/40">
                       <td className="px-4 py-3">
-                        <p className="font-medium text-navy-900">{subject?.code ?? 'Unknown subject'}</p>
-                        <p className="text-xs text-navy-400">{subject?.title ?? '—'}</p>
+                        <p className="font-medium text-ink">{subject?.code ?? 'Unknown subject'}</p>
+                        <p className="text-xs text-ink-subtle">{subject?.title ?? '—'}</p>
                       </td>
-                      <td className="px-4 py-3 text-xs text-navy-600">
+                      <td className="px-4 py-3 text-xs text-ink-muted">
                         {year?.name ?? '—'}
-                        <span className="block text-navy-400">{semester?.label ?? '—'}</span>
+                        <span className="block text-ink-subtle">{semester?.label ?? '—'}</span>
                       </td>
-                      <td className="px-4 py-3 text-navy-700">{subject?.units ?? '—'}</td>
+                      <td className="px-4 py-3 text-ink-soft">{subject?.units ?? '—'}</td>
                       <td className="px-4 py-3">
-                        <span className="font-semibold text-navy-900">{grade.gradeValue ?? '—'}</span>
-                        {band ? <span className="block text-[11px] text-navy-400">{band.label}</span> : null}
+                        <span className="font-semibold text-ink">{grade.gradeValue ?? '—'}</span>
+                        {band ? <span className="block text-[11px] text-ink-subtle">{band.label}</span> : null}
                       </td>
                       <td className="px-4 py-3">
                         <Badge tone={grade.status === 'verified' ? 'success' : grade.status === 'pending' ? 'warning' : 'danger'}>
                           {grade.status}
                         </Badge>
-                        {grade.notes ? <p className="mt-1 max-w-[16rem] text-[11px] leading-snug text-navy-400">{grade.notes}</p> : null}
+                        {grade.notes ? <p className="mt-1 max-w-[16rem] text-[11px] leading-snug text-ink-subtle">{grade.notes}</p> : null}
                       </td>
-                      <td className="px-4 py-3 text-xs text-navy-500">
+                      <td className="px-4 py-3 text-xs text-ink-muted">
                         {formatDate(grade.createdAt)}
                         {grade.verifiedAt ? <span className="block text-[11px] text-teal-600">Verified {formatDate(grade.verifiedAt)}</span> : null}
                       </td>
@@ -226,7 +226,7 @@ export default function StudentAcademics() {
                         {grade.status === 'pending' ? (
                           <Button size="sm" variant="ghost" icon={Trash2} onClick={() => setRemoving(grade)} aria-label="Remove pending grade" />
                         ) : (
-                          <span className="text-[11px] text-navy-300">Locked</span>
+                          <span className="text-[11px] text-ink-subtle">Locked</span>
                         )}
                       </td>
                     </tr>
@@ -241,20 +241,20 @@ export default function StudentAcademics() {
       <div className="grid gap-4 lg:grid-cols-2">
         <Card>
           <CardHeader title="How averages are calculated" />
-          <div className="space-y-3 p-5 text-sm leading-relaxed text-navy-600">
+          <div className="space-y-3 p-5 text-sm leading-relaxed text-ink-muted">
             <p>
               <strong>Semester average</strong> = Σ(grade × subject units) ÷ Σ(subject units), using included records only.
             </p>
             <p>
               <strong>Cumulative average</strong> = Σ(grade × units) ÷ Σ(units) across every included record from every semester.
             </p>
-            <ul className="list-disc space-y-1.5 pl-5 text-xs text-navy-500">
+            <ul className="list-disc space-y-1.5 pl-5 text-xs text-ink-muted">
               <li>Pending grades are excluded unless the institution enables unverified grades in its policy.</li>
               <li>Incomplete subjects are excluded, never counted as failures.</li>
               <li>Invalid values outside the configured scale are rejected at entry.</li>
               <li>Rejected records remain visible to you but never affect the average.</li>
             </ul>
-            <p className="rounded-lg bg-navy-50 px-3 py-2 text-xs text-navy-500">
+            <p className="rounded-lg bg-canvas-soft px-3 py-2 text-xs text-ink-muted">
               Academic support indicators appear in career validation, but they never determine suitability on their own.
             </p>
           </div>
@@ -264,7 +264,7 @@ export default function StudentAcademics() {
           <CardHeader title="Semester summaries" description={`${academic.excluded.length} record(s) excluded with reasons.`} />
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="bg-navy-50/70 text-[11px] uppercase tracking-wide text-navy-400">
+              <thead className="bg-canvas-soft/70 text-[11px] uppercase tracking-wide text-ink-subtle">
                 <tr>
                   <th className="px-4 py-2.5 font-semibold">Period</th>
                   <th className="px-4 py-2.5 font-semibold">Average</th>
@@ -272,16 +272,16 @@ export default function StudentAcademics() {
                   <th className="px-4 py-2.5 font-semibold">Standing</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-navy-50">
+              <tbody className="divide-y divide-line">
                 {academic.semesterSummaries.length === 0 ? (
-                  <tr><td colSpan={4} className="px-4 py-6 text-center text-xs text-navy-400">No semesters recorded yet.</td></tr>
+                  <tr><td colSpan={4} className="px-4 py-6 text-center text-xs text-ink-subtle">No semesters recorded yet.</td></tr>
                 ) : (
                   academic.semesterSummaries.map((semester) => (
                     <tr key={semester.semesterId}>
-                      <td className="px-4 py-2.5 text-xs text-navy-700">{semester.academicYear}<span className="block text-navy-400">{semester.label}</span></td>
-                      <td className="px-4 py-2.5 font-semibold text-navy-900">{semester.average ?? '—'}</td>
-                      <td className="px-4 py-2.5 text-xs text-navy-500">{semester.subjectsIncluded}/{semester.subjectsIncluded + semester.subjectsExcluded}</td>
-                      <td className="px-4 py-2.5 text-xs text-navy-500">{semester.standing}</td>
+                      <td className="px-4 py-2.5 text-xs text-ink-soft">{semester.academicYear}<span className="block text-ink-subtle">{semester.label}</span></td>
+                      <td className="px-4 py-2.5 font-semibold text-ink">{semester.average ?? '—'}</td>
+                      <td className="px-4 py-2.5 text-xs text-ink-muted">{semester.subjectsIncluded}/{semester.subjectsIncluded + semester.subjectsExcluded}</td>
+                      <td className="px-4 py-2.5 text-xs text-ink-muted">{semester.standing}</td>
                     </tr>
                   ))
                 )}
@@ -289,9 +289,9 @@ export default function StudentAcademics() {
             </table>
           </div>
           {academic.excluded.length > 0 ? (
-            <div className="border-t border-navy-50 p-4">
-              <p className="text-[11px] font-semibold uppercase tracking-wide text-navy-400">Excluded records</p>
-              <ul className="mt-2 space-y-1 text-xs text-navy-500">
+            <div className="border-t border-line p-4">
+              <p className="text-[11px] font-semibold uppercase tracking-wide text-ink-subtle">Excluded records</p>
+              <ul className="mt-2 space-y-1 text-xs text-ink-muted">
                 {academic.excluded.slice(0, 5).map((record) => (
                   <li key={record.gradeId}>{record.subjectCode}: {record.reason}</li>
                 ))}
@@ -364,7 +364,7 @@ export default function StudentAcademics() {
           </>
         }
       >
-        <p className="text-sm text-navy-600">
+        <p className="text-sm text-ink-muted">
           This removes the pending record for {removing?.gradeValue ?? '—'}. Verified records cannot be removed here.
         </p>
       </Modal>

@@ -1,7 +1,10 @@
 import type { CompetencyLevel, GradeBand } from '../types';
 
-export const APP_NAME = 'SkillFolio';
-export const APP_TAGLINE = 'Academic growth, demonstrated skills, validated direction.';
+export const APP_NAME = 'PROFUMES';
+export const APP_SHORT_NAME = 'P';
+export const APP_TAGLINE = 'From IT Student to IT Professional.';
+export const APP_CAPSTONE =
+  'PROFUMES: A Professional Profiling, Portfolio Development, and Résumé Management System for IT Students.';
 
 /** Safe in both Vite (import.meta.env) and Node (server-side algorithm reuse). */
 const viteEnv = ((import.meta as unknown as { env?: Record<string, string | undefined> }).env ?? {});
@@ -73,4 +76,28 @@ export const ASSESSMENT_LEVEL_RULES =
   'Domain percentage = Σ(question weight × normalised option score) ÷ Σ(question weight) × 100. Levels: 0–24.99 Not Yet Demonstrated, 25–44.99 Beginner, 45–64.99 Developing, 65–84.99 Proficient, 85–100 Advanced.';
 
 export const DISCLAIMER =
-  'SkillFolio alignment indicators are explainable system-generated guidance. They are not scientifically validated predictions of career success and never prevent a student from choosing a career path.';
+  'PROFUMES alignment indicators are explainable, rule-based guidance computed from the records you enter. They are not a scientifically validated prediction of career success, and they never prevent you from choosing a career path.';
+
+export const ACHIEVEMENT_CATEGORIES: {
+  key: string;
+  label: string;
+  group: 'Awards' | 'Academic' | 'Experience' | 'Other';
+}[] = [
+  { key: 'award', label: 'Award', group: 'Awards' },
+  { key: 'competition', label: 'Competition', group: 'Awards' },
+  { key: 'recognition', label: 'Recognition', group: 'Awards' },
+  { key: 'academic', label: 'Academic distinction', group: 'Academic' },
+  { key: 'seminar', label: 'Seminar', group: 'Academic' },
+  { key: 'workshop', label: 'Workshop', group: 'Academic' },
+  { key: 'training', label: 'Training', group: 'Academic' },
+  { key: 'internship', label: 'Internship', group: 'Experience' },
+  { key: 'volunteer', label: 'Volunteer work', group: 'Experience' },
+  { key: 'freelance', label: 'Freelance work', group: 'Experience' },
+  { key: 'other', label: 'Other', group: 'Other' },
+];
+
+export const RESUME_LAYOUTS: { key: 'classic' | 'modern' | 'compact'; label: string; description: string }[] = [
+  { key: 'classic', label: 'Classic', description: 'Single column, serif accents. Safest for academic and government applications.' },
+  { key: 'modern', label: 'Modern', description: 'Two columns with an accent sidebar for skills and credentials.' },
+  { key: 'compact', label: 'Compact', description: 'Dense one-page layout for early-career and internship applications.' },
+];

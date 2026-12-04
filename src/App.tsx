@@ -1,42 +1,46 @@
+import { lazy, Suspense, type ReactNode } from 'react';
 import { HashRouter, BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
-import type { ReactNode } from 'react';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
 import { ToastProvider } from './contexts/ToastContext';
 import { WorkspaceProvider } from './contexts/WorkspaceContext';
+import { ThemeProvider } from './contexts/ThemeContext';
 import { AppShell } from './components/layout/AppShell';
 import { Spinner } from './components/ui';
 import { DATA_MODE } from './shared/constants';
 
-import LandingPage from './pages/Landing';
-import LoginPage from './pages/Login';
-import RegisterPage from './pages/Register';
-import PublicPortfolioPage from './pages/PublicPortfolio';
-import NotFoundPage from './pages/NotFound';
+/* Pages are split per route: the landing page no longer downloads both portals. */
+const LandingPage = lazy(() => import('./pages/Landing'));
+const LoginPage = lazy(() => import('./pages/Login'));
+const RegisterPage = lazy(() => import('./pages/Register'));
+const PublicPortfolioPage = lazy(() => import('./pages/PublicPortfolio'));
+const NotFoundPage = lazy(() => import('./pages/NotFound'));
 
-import StudentDashboard from './pages/student/Dashboard';
-import StudentProfile from './pages/student/Profile';
-import StudentAcademics from './pages/student/Academics';
-import StudentAssessment from './pages/student/Assessment';
-import StudentProjects from './pages/student/Projects';
-import StudentCertifications from './pages/student/Certifications';
-import StudentCareers from './pages/student/CareerExplorer';
-import StudentCareerValidation from './pages/student/CareerValidation';
-import StudentDevelopment from './pages/student/Development';
-import StudentPortfolio from './pages/student/Portfolio';
-import StudentSupport from './pages/student/Support';
+const StudentDashboard = lazy(() => import('./pages/student/Dashboard'));
+const StudentProfile = lazy(() => import('./pages/student/Profile'));
+const StudentAcademics = lazy(() => import('./pages/student/Academics'));
+const StudentAssessment = lazy(() => import('./pages/student/Assessment'));
+const StudentProjects = lazy(() => import('./pages/student/Projects'));
+const StudentCertifications = lazy(() => import('./pages/student/Certifications'));
+const StudentExperience = lazy(() => import('./pages/student/Experience'));
+const StudentCareers = lazy(() => import('./pages/student/CareerExplorer'));
+const StudentCareerValidation = lazy(() => import('./pages/student/CareerValidation'));
+const StudentDevelopment = lazy(() => import('./pages/student/Development'));
+const StudentResume = lazy(() => import('./pages/student/Resume'));
+const StudentPortfolio = lazy(() => import('./pages/student/Portfolio'));
+const StudentSupport = lazy(() => import('./pages/student/Support'));
 
-import AdminDashboard from './pages/admin/Dashboard';
-import AdminStudents from './pages/admin/Students';
-import AdminAcademics from './pages/admin/Academics';
-import AdminQuestionnaires from './pages/admin/Questionnaires';
-import AdminCompetencies from './pages/admin/Competencies';
-import AdminCareers from './pages/admin/Careers';
-import AdminCertifications from './pages/admin/Certifications';
-import AdminDevelopment from './pages/admin/Development';
-import AdminReports from './pages/admin/Reports';
-import AdminSupport from './pages/admin/Support';
-import AdminLogs from './pages/admin/Logs';
-import AdminSettings from './pages/admin/Settings';
+const AdminDashboard = lazy(() => import('./pages/admin/Dashboard'));
+const AdminStudents = lazy(() => import('./pages/admin/Students'));
+const AdminAcademics = lazy(() => import('./pages/admin/Academics'));
+const AdminQuestionnaires = lazy(() => import('./pages/admin/Questionnaires'));
+const AdminCompetencies = lazy(() => import('./pages/admin/Competencies'));
+const AdminCareers = lazy(() => import('./pages/admin/Careers'));
+const AdminCertifications = lazy(() => import('./pages/admin/Certifications'));
+const AdminDevelopment = lazy(() => import('./pages/admin/Development'));
+const AdminReports = lazy(() => import('./pages/admin/Reports'));
+const AdminSupport = lazy(() => import('./pages/admin/Support'));
+const AdminLogs = lazy(() => import('./pages/admin/Logs'));
+const AdminSettings = lazy(() => import('./pages/admin/Settings'));
 
 function RequireRole({ role, children }: { role: 'student' | 'admin'; children: ReactNode }) {
   const { user, loading } = useAuth();
@@ -49,72 +53,78 @@ function RequireRole({ role, children }: { role: 'student' | 'admin'; children: 
 
 function AppRoutes() {
   return (
-    <Routes>
-      <Route path="/" element={<LandingPage />} />
-      <Route path="/login" element={<LoginPage />} />
-      <Route path="/register" element={<RegisterPage />} />
-      <Route path="/portfolio/:slug" element={<PublicPortfolioPage />} />
-      <Route path="/about/modes" element={<LandingPage />} />
+    <Suspense fallback={<Spinner label="Loading workspace" />}>
+      <Routes>
+        <Route path="/" element={<LandingPage />} />
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/register" element={<RegisterPage />} />
+        <Route path="/portfolio/:slug" element={<PublicPortfolioPage />} />
+        <Route path="/about/modes" element={<LandingPage />} />
 
-      <Route
-        path="/app"
-        element={
-          <RequireRole role="student">
-            <WorkspaceProvider>
-              <AppShell variant="student" />
-            </WorkspaceProvider>
-          </RequireRole>
-        }
-      >
-        <Route index element={<StudentDashboard />} />
-        <Route path="profile" element={<StudentProfile />} />
-        <Route path="academics" element={<StudentAcademics />} />
-        <Route path="assessment" element={<StudentAssessment />} />
-        <Route path="projects" element={<StudentProjects />} />
-        <Route path="certifications" element={<StudentCertifications />} />
-        <Route path="careers" element={<StudentCareers />} />
-        <Route path="career-validation" element={<StudentCareerValidation />} />
-        <Route path="development" element={<StudentDevelopment />} />
-        <Route path="portfolio" element={<StudentPortfolio />} />
-        <Route path="support" element={<StudentSupport />} />
-      </Route>
+        <Route
+          path="/app"
+          element={
+            <RequireRole role="student">
+              <WorkspaceProvider>
+                <AppShell variant="student" />
+              </WorkspaceProvider>
+            </RequireRole>
+          }
+        >
+          <Route index element={<StudentDashboard />} />
+          <Route path="profile" element={<StudentProfile />} />
+          <Route path="academics" element={<StudentAcademics />} />
+          <Route path="assessment" element={<StudentAssessment />} />
+          <Route path="projects" element={<StudentProjects />} />
+          <Route path="certifications" element={<StudentCertifications />} />
+          <Route path="experience" element={<StudentExperience />} />
+          <Route path="careers" element={<StudentCareers />} />
+          <Route path="career-validation" element={<StudentCareerValidation />} />
+          <Route path="development" element={<StudentDevelopment />} />
+          <Route path="resume" element={<StudentResume />} />
+          <Route path="portfolio" element={<StudentPortfolio />} />
+          <Route path="support" element={<StudentSupport />} />
+        </Route>
 
-      <Route
-        path="/admin"
-        element={
-          <RequireRole role="admin">
-            <AppShell variant="admin" />
-          </RequireRole>
-        }
-      >
-        <Route index element={<AdminDashboard />} />
-        <Route path="students" element={<AdminStudents />} />
-        <Route path="academics" element={<AdminAcademics />} />
-        <Route path="questionnaires" element={<AdminQuestionnaires />} />
-        <Route path="competencies" element={<AdminCompetencies />} />
-        <Route path="careers" element={<AdminCareers />} />
-        <Route path="certifications" element={<AdminCertifications />} />
-        <Route path="development" element={<AdminDevelopment />} />
-        <Route path="reports" element={<AdminReports />} />
-        <Route path="support" element={<AdminSupport />} />
-        <Route path="logs" element={<AdminLogs />} />
-        <Route path="settings" element={<AdminSettings />} />
-      </Route>
+        <Route
+          path="/admin"
+          element={
+            <RequireRole role="admin">
+              <AppShell variant="admin" />
+            </RequireRole>
+          }
+        >
+          <Route index element={<AdminDashboard />} />
+          <Route path="students" element={<AdminStudents />} />
+          <Route path="academics" element={<AdminAcademics />} />
+          <Route path="questionnaires" element={<AdminQuestionnaires />} />
+          <Route path="competencies" element={<AdminCompetencies />} />
+          <Route path="careers" element={<AdminCareers />} />
+          <Route path="certifications" element={<AdminCertifications />} />
+          <Route path="development" element={<AdminDevelopment />} />
+          <Route path="reports" element={<AdminReports />} />
+          <Route path="support" element={<AdminSupport />} />
+          <Route path="logs" element={<AdminLogs />} />
+          <Route path="settings" element={<AdminSettings />} />
+        </Route>
 
-      <Route path="*" element={<NotFoundPage />} />
-    </Routes>
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
+    </Suspense>
   );
 }
 
 export default function App() {
   const Router = DATA_MODE === 'static' ? HashRouter : BrowserRouter;
   return (
-    <AuthProvider>
-      <ToastProvider>
-        <Router>
-          <AppRoutes />
-        </Router>
-      </ToastProvider>
-    </AuthProvider>
+    <ThemeProvider>
+      <AuthProvider>
+        <ToastProvider>
+          <Router>
+            <AppRoutes />
+          </Router>
+        </ToastProvider>
+      </AuthProvider>
+    </ThemeProvider>
   );
 }

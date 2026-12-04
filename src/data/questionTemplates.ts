@@ -1,7 +1,7 @@
 import type { Question, QuestionType, Questionnaire } from '../types';
 
 /**
- * Default competency assessment template shipped with SkillFolio.
+ * Default competency assessment template shipped with PROFUMES.
  * Administrators edit this through the questionnaire builder and publish
  * immutable versions for students.
  */
@@ -121,9 +121,9 @@ const QUESTION_SEEDS: QuestionSeed[] = [
 
 export const DEFAULT_QUESTIONNAIRE: Omit<Questionnaire, 'id' | 'createdBy' | 'createdAt' | 'updatedAt'> & { id: string } = {
   id: 'qn_core_it',
-  title: 'SkillFolio IT Competency Diagnostic',
+  title: 'PROFUMES IT Competency Diagnostic',
   description:
-    'A 20-question diagnostic across the ten SkillFolio IT competency domains. Answer honestly: the result is a starting point for development, not a judgement.',
+    'A 20-question diagnostic across the ten PROFUMES IT competency domains. Answer honestly: the result is a starting point for development, not a judgement.',
   status: 'published',
   currentVersion: 1,
 };

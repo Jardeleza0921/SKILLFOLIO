@@ -1,4 +1,4 @@
-# SkillFolio database
+# PROFUMES database
 
 Server mode uses SQLite through Node's built-in `node:sqlite` driver. The schema is defined once in `server/schema.ts` with explicit columns, primary keys, foreign keys, unique constraints and indexes. Static mode stores the same logical collections in browser local storage, using the shared camelCase row shape from `src/types`.
 
@@ -154,6 +154,6 @@ erDiagram
 The schema is created idempotently with `CREATE TABLE IF NOT EXISTS` and `CREATE INDEX IF NOT EXISTS` (`initialiseSchema`). For a production deployment:
 
 1. Stop the API.
-2. Copy `server/data/skillfolio.db` (plus `-wal`/`-shm` if present) and `server/uploads`.
+2. Copy `server/data/profumes.db` (plus `-wal`/`-shm` if present) and `server/uploads`.
 3. Apply schema changes and start the API; it creates missing tables/indexes on boot.
 4. Run `npm run seed` only for demo environments, never against real student data.

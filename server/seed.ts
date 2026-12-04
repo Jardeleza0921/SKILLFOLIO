@@ -51,7 +51,7 @@ const isDirectRun = process.argv[1]?.includes('seed');
 if (isDirectRun) {
   const result = seedIfEmpty();
   if (result.seeded) {
-    console.log('SkillFolio demo data seeded.');
+    console.log('PROFUMES demo data seeded.');
     for (const [resource, count] of Object.entries(result.counts)) {
       if (count > 0) console.log(`  ${resource}: ${count}`);
     }

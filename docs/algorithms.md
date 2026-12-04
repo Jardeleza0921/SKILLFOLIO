@@ -1,4 +1,4 @@
-# SkillFolio algorithms
+# PROFUMES algorithms
 
 Every algorithm is an independent TypeScript module under `src/algorithms`, with no UI or transport dependency. The same function is called by student pages, administrator pages, the server action layer and the tests. Each result includes an `AlgorithmBreakdown` (summary, steps, assumptions) and the algorithm version used, so historical results stay reproducible.
 

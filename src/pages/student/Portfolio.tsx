@@ -1,5 +1,22 @@
 import { useEffect, useMemo, useState } from 'react';
-import { CheckCircle2, CircleDashed, Eye, EyeOff, FileText, Link2, Printer, Share2, ShieldAlert } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import {
+  Award,
+  CheckCircle2,
+  CircleDashed,
+  Eye,
+  EyeOff,
+  ExternalLink,
+  FileText,
+  GraduationCap,
+  Link2,
+  Printer,
+  Share2,
+  ShieldAlert,
+  Sparkles,
+  Trophy,
+  UserRound,
+} from 'lucide-react';
 import { useWorkspace } from '../../contexts/WorkspaceContext';
 import { useAuth, errorMessage } from '../../contexts/AuthContext';
 import { useToast } from '../../contexts/ToastContext';
@@ -19,8 +36,8 @@ import {
   Spinner,
   Toggle,
 } from '../../components/ui';
-import { formatDate } from '../../lib/utils';
-import { Link } from 'react-router-dom';
+import { formatDate, initials } from '../../lib/utils';
+import type { PortfolioSettings } from '../../types';
 
 export default function StudentPortfolio() {
   const { data, loading, refresh, portfolio, preferredCareer, latestValidation } = useWorkspace();
@@ -35,10 +52,12 @@ export default function StudentPortfolio() {
   useEffect(() => {
     if (!data) return;
     setVisibility(
-      data.settings?.sectionVisibility ??
-        Object.fromEntries(PORTFOLIO_SECTIONS.map((section) => [section.key, true])),
+      data.settings?.sectionVisibility ?? Object.fromEntries(PORTFOLIO_SECTIONS.map((section) => [section.key, true])),
     );
-    setSlug(data.settings?.slug ?? `${data.profile?.firstName ?? 'student'}-${data.profile?.lastName ?? ''}`.toLowerCase().replace(/[^a-z0-9]+/g, '-'));
+    setSlug(
+      data.settings?.slug ??
+        `${data.profile?.firstName ?? 'student'}-${data.profile?.lastName ?? ''}`.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+    );
   }, [data]);
 
   const verifiedCertifications = useMemo(
@@ -54,13 +73,19 @@ export default function StudentPortfolio() {
 
   const profile = data.profile;
   const isVisible = (key: string) => visibility[key] !== false;
+  const displayName = `${profile?.firstName ?? ''} ${profile?.lastName ?? ''}`.trim() || 'Your name';
+  const evidenced = data.competencies.filter((competency) => competency.computedLevel > 0);
 
   const saveVisibility = async (key: string, value: boolean) => {
     const next = { ...visibility, [key]: value };
     setVisibility(next);
     try {
+      const now = new Date().toISOString();
       if (data.settings) {
-        await dataAdapter.update('portfolioSettings', data.settings.id, { sectionVisibility: next, updatedAt: new Date().toISOString() });
+        await dataAdapter.update('portfolioSettings', data.settings.id, {
+          sectionVisibility: next,
+          updatedAt: now,
+        });
       } else if (profile) {
         await dataAdapter.create('portfolioSettings', {
           studentId: profile.id,
@@ -69,7 +94,7 @@ export default function StudentPortfolio() {
           sectionVisibility: next,
           isPublic: false,
           slug,
-          updatedAt: new Date().toISOString(),
+          updatedAt: now,
         });
       }
       await refresh();
@@ -98,113 +123,191 @@ export default function StudentPortfolio() {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="Resume & professional portfolio"
-        title="Your professional record"
-        description="Build the portfolio from records you already entered. Grades, assessment answers and contact details stay private by default."
+        eyebrow="Professional presentation"
+        title="Portfolio & sharing"
+        description="A reader-facing view of your professional identity, assembled from your records. You decide which sections are visible; grades and assessment responses are never shown."
         actions={
           <>
-            <Button variant="secondary" icon={Printer} onClick={() => window.print()}>Print / Save as PDF</Button>
-            <Button variant="teal" icon={Share2} onClick={() => setShareOpen(true)}>Sharing settings</Button>
+            <Link to="/app/resume">
+              <Button variant="secondary" icon={FileText}>Resume builder</Button>
+            </Link>
+            <Button variant="teal" icon={Share2} onClick={() => setShareOpen(true)} disabled={runtime?.mode !== 'server'}>
+              Sharing settings
+            </Button>
           </>
         }
       />
 
-      <div className="grid gap-4 lg:grid-cols-[1.55fr_1fr]">
+      <div className="grid gap-4 xl:grid-cols-[1.6fr_1fr]">
         <Card className="overflow-hidden">
-          <CardHeader title="Resume preview" description="This is the exact content used for printing and PDF export." action={<Badge tone="neutral">Private draft</Badge>} />
-          <div className="max-h-[70vh] overflow-y-auto bg-navy-50/50 p-4 sm:p-6">
-            <div className="print-area mx-auto max-w-2xl rounded-lg bg-white p-6 shadow-card sm:p-8">
-              <header className="border-b-2 border-navy-900 pb-4">
-                <h1 className="font-display text-2xl font-semibold text-navy-900">{profile?.firstName} {profile?.lastName}</h1>
-                <p className="mt-1 text-sm font-medium text-brand-700">{data.settings?.headline || `${profile?.course} student`}</p>
-                <p className="mt-1 text-xs text-navy-500">
-                  {profile?.contactEmail}{profile?.phone ? ` · ${profile.phone}` : ''}{profile?.address ? ` · ${profile.address}` : ''}
-                </p>
-              </header>
+          <CardHeader
+            title="Portfolio preview"
+            description={runtime?.mode === 'server' ? 'This is what a reader with the link sees, filtered by your visibility settings.' : 'Local preview. Static mode cannot publish a link to another device.'}
+            action={<Badge tone={data.settings?.isPublic ? 'success' : 'neutral'}>{data.settings?.isPublic ? 'Published' : 'Preview'}</Badge>}
+          />
+          <div className="max-h-[76vh] overflow-y-auto bg-canvas-soft/60 p-4 sm:p-6">
+            <div className="mx-auto max-w-2xl overflow-hidden rounded-2xl border border-line bg-surface shadow-card">
+              <div className="panel-deep relative px-6 py-7">
+                <div className="relative flex flex-wrap items-center gap-4">
+                  {profile?.photoUrl ? (
+                    <img src={profile.photoUrl} alt="" className="h-16 w-16 rounded-2xl object-cover ring-2 ring-white/20" />
+                  ) : (
+                    <span className="flex h-16 w-16 items-center justify-center rounded-2xl bg-white/10 font-display text-lg font-semibold text-white ring-1 ring-white/15">
+                      {initials(displayName)}
+                    </span>
+                  )}
+                  <div className="min-w-0">
+                    <h1 className="font-display text-xl font-semibold text-white">{displayName}</h1>
+                    <p className="mt-0.5 text-sm text-teal-200">{data.settings?.headline || `${profile?.course ?? 'IT'} student`}</p>
+                    <p className="mt-1 text-xs text-white/55">
+                      {profile?.institution}{profile?.address ? ` · ${profile.address}` : ''}
+                    </p>
+                  </div>
+                </div>
+              </div>
 
-              {isVisible('summary') && profile?.professionalSummary ? (
-                <section className="mt-4">
-                  <h2 className="text-[11px] font-bold uppercase tracking-[0.14em] text-navy-500">Professional summary</h2>
-                  <p className="mt-1.5 text-xs leading-relaxed text-navy-700">{profile.professionalSummary}</p>
-                </section>
-              ) : null}
+              <div className="space-y-5 px-6 py-6 text-sm">
+                {isVisible('summary') && profile?.professionalSummary ? (
+                  <section>
+                    <h2 className="text-[10px] font-bold uppercase tracking-[0.18em] text-ink-subtle">About</h2>
+                    <p className="mt-1.5 leading-relaxed text-ink-soft">{profile.professionalSummary}</p>
+                    {profile.careerObjective ? <p className="mt-2 italic leading-relaxed text-ink-muted">{profile.careerObjective}</p> : null}
+                  </section>
+                ) : null}
 
-              {isVisible('education') ? (
-                <section className="mt-4">
-                  <h2 className="text-[11px] font-bold uppercase tracking-[0.14em] text-navy-500">Education</h2>
-                  <p className="mt-1.5 text-xs font-semibold text-navy-800">{profile?.institution}</p>
-                  <p className="text-xs text-navy-600">{profile?.course} · Year {profile?.yearLevel}</p>
-                  {profile?.academicHistory ? <p className="mt-1 text-xs leading-relaxed text-navy-500">{profile.academicHistory}</p> : null}
-                </section>
-              ) : null}
+                {isVisible('education') ? (
+                  <section>
+                    <h2 className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-ink-subtle">
+                      <GraduationCap className="h-3.5 w-3.5" /> Education
+                    </h2>
+                    <p className="mt-1.5 font-semibold text-ink">{profile?.institution}</p>
+                    <p className="text-ink-muted">{profile?.course} · Year {profile?.yearLevel}</p>
+                    {profile?.academicHistory ? <p className="mt-1 text-xs leading-relaxed text-ink-muted">{profile.academicHistory}</p> : null}
+                  </section>
+                ) : null}
 
-              {isVisible('competencies') ? (
-                <section className="mt-4">
-                  <h2 className="text-[11px] font-bold uppercase tracking-[0.14em] text-navy-500">Technical competencies</h2>
-                  <div className="mt-1.5 grid gap-x-4 gap-y-1 sm:grid-cols-2">
-                    {data.competencies
-                      .filter((competency) => competency.computedLevel > 0)
-                      .map((competency) => {
+                {isVisible('competencies') && evidenced.length > 0 ? (
+                  <section>
+                    <h2 className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-ink-subtle">
+                      <Sparkles className="h-3.5 w-3.5" /> Demonstrated competencies
+                    </h2>
+                    <div className="mt-2 grid gap-1.5 sm:grid-cols-2">
+                      {evidenced.map((competency) => {
                         const domain = data.domains.find((entry) => entry.id === competency.domainId);
                         return (
-                          <p key={competency.id} className="text-xs text-navy-700">
-                            {domain?.name} <span className="text-navy-400">— {PROFICIENCY_LEVELS[competency.computedLevel].short}</span>
-                          </p>
+                          <div key={competency.id} className="rounded-lg border border-line bg-canvas-soft/60 px-2.5 py-1.5">
+                            <p className="text-xs font-medium text-ink">{domain?.name}</p>
+                            <p className="text-[11px] text-ink-subtle">{PROFICIENCY_LEVELS[competency.computedLevel].short}</p>
+                          </div>
                         );
                       })}
-                  </div>
-                </section>
-              ) : null}
+                    </div>
+                  </section>
+                ) : null}
 
-              {isVisible('projects') && completedProjects.length > 0 ? (
-                <section className="mt-4">
-                  <h2 className="text-[11px] font-bold uppercase tracking-[0.14em] text-navy-500">Projects</h2>
-                  <div className="mt-1.5 space-y-2.5">
-                    {completedProjects.map((project) => (
-                      <div key={project.id}>
-                        <p className="text-xs font-semibold text-navy-800">{project.title} <span className="font-normal text-navy-400">· {formatDate(project.completionDate)}</span></p>
-                        <p className="text-[11px] leading-relaxed text-navy-600">{project.description}</p>
-                        <p className="text-[11px] text-navy-500"><span className="font-medium">Contribution:</span> {project.contribution}</p>
-                        <p className="text-[10px] text-navy-400">{project.technologies.join(' · ')}</p>
-                      </div>
-                    ))}
-                  </div>
-                </section>
-              ) : null}
+                {isVisible('projects') && completedProjects.length > 0 ? (
+                  <section>
+                    <h2 className="text-[10px] font-bold uppercase tracking-[0.18em] text-ink-subtle">Selected projects</h2>
+                    <div className="mt-2 space-y-3">
+                      {completedProjects.map((project) => (
+                        <div key={project.id} className="rounded-xl border border-line p-3">
+                          <div className="flex flex-wrap items-baseline justify-between gap-2">
+                            <p className="text-sm font-semibold text-ink">{project.title}</p>
+                            <span className="text-[11px] text-ink-subtle">{formatDate(project.completionDate)}</span>
+                          </div>
+                          <p className="mt-1 text-xs leading-relaxed text-ink-muted">{project.description}</p>
+                          {project.contribution ? (
+                            <p className="mt-1 text-xs leading-relaxed text-ink-muted">
+                              <span className="font-semibold text-ink-soft">Contribution:</span> {project.contribution}
+                            </p>
+                          ) : null}
+                          <div className="mt-1.5 flex flex-wrap items-center gap-2 text-[11px] text-ink-subtle">
+                            {project.technologies.join(' · ')}
+                            {project.githubUrl ? (
+                              <a href={project.githubUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-0.5 font-semibold text-brand-700 hover:underline">
+                                Code <ExternalLink className="h-3 w-3" />
+                              </a>
+                            ) : null}
+                            {project.liveUrl ? (
+                              <a href={project.liveUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-0.5 font-semibold text-brand-700 hover:underline">
+                                Live <ExternalLink className="h-3 w-3" />
+                              </a>
+                            ) : null}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </section>
+                ) : null}
 
-              {isVisible('certifications') && verifiedCertifications.length > 0 ? (
-                <section className="mt-4">
-                  <h2 className="text-[11px] font-bold uppercase tracking-[0.14em] text-navy-500">Verified certifications</h2>
-                  <ul className="mt-1.5 space-y-1">
-                    {verifiedCertifications.map((certification) => (
-                      <li key={certification.id} className="text-xs text-navy-700">
-                        {certification.name} <span className="text-navy-400">— {certification.issuer}, {formatDate(certification.issueDate)}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-              ) : null}
+                {isVisible('certifications') && verifiedCertifications.length > 0 ? (
+                  <section>
+                    <h2 className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-ink-subtle">
+                      <Award className="h-3.5 w-3.5" /> Verified credentials
+                    </h2>
+                    <ul className="mt-1.5 space-y-1">
+                      {verifiedCertifications.map((certification) => (
+                        <li key={certification.id} className="text-xs text-ink-soft">
+                          <span className="font-semibold">{certification.name}</span>
+                          <span className="text-ink-subtle"> — {certification.issuer}, {formatDate(certification.issueDate)}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                ) : null}
 
-              {isVisible('career') && preferredCareer ? (
-                <section className="mt-4">
-                  <h2 className="text-[11px] font-bold uppercase tracking-[0.14em] text-navy-500">Career direction</h2>
-                  <p className="mt-1.5 text-xs text-navy-700">
-                    {preferredCareer.title}
-                    {latestValidation ? ` · ${latestValidation.classification} (${latestValidation.score}%)` : ''}
-                  </p>
-                </section>
-              ) : null}
+                {data.achievements.length > 0 && (isVisible('career') || isVisible('softSkills')) ? (
+                  <section>
+                    <h2 className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-ink-subtle">
+                      <Trophy className="h-3.5 w-3.5" /> Experience & recognition
+                    </h2>
+                    <ul className="mt-1.5 space-y-1">
+                      {data.achievements
+                        .slice()
+                        .sort((a, b) => (a.date < b.date ? 1 : -1))
+                        .slice(0, 6)
+                        .map((entry) => (
+                          <li key={entry.id} className="text-xs text-ink-soft">
+                            <span className="font-semibold">{entry.title}</span>
+                            <span className="text-ink-subtle"> — {entry.organization}, {formatDate(entry.date)}</span>
+                          </li>
+                        ))}
+                    </ul>
+                  </section>
+                ) : null}
 
-              {isVisible('softSkills') && (profile?.softSkills.length ?? 0) > 0 ? (
-                <section className="mt-4">
-                  <h2 className="text-[11px] font-bold uppercase tracking-[0.14em] text-navy-500">Soft skills</h2>
-                  <p className="mt-1.5 text-xs text-navy-700">{profile?.softSkills.join(' · ')}</p>
-                </section>
-              ) : null}
+                {isVisible('softSkills') && ((profile?.softSkills.length ?? 0) > 0 || (profile?.strengths?.length ?? 0) > 0) ? (
+                  <section>
+                    <h2 className="text-[10px] font-bold uppercase tracking-[0.18em] text-ink-subtle">Strengths</h2>
+                    <div className="mt-1.5 flex flex-wrap gap-1.5">
+                      {[...(profile?.softSkills ?? []), ...(profile?.strengths ?? [])].map((item) => (
+                        <span key={item} className="rounded-full border border-line bg-canvas-soft px-2.5 py-0.5 text-[11px] font-medium text-ink-muted">
+                          {item}
+                        </span>
+                      ))}
+                    </div>
+                  </section>
+                ) : null}
 
-              <footer className="mt-6 border-t border-navy-100 pt-2 text-[10px] text-navy-400">
-                Generated with SkillFolio · {formatDate(new Date().toISOString())} · Unverified claims are excluded.
-              </footer>
+                {isVisible('career') && preferredCareer ? (
+                  <section>
+                    <h2 className="text-[10px] font-bold uppercase tracking-[0.18em] text-ink-subtle">Career direction</h2>
+                    <p className="mt-1.5 text-xs text-ink-soft">
+                      {preferredCareer.title}
+                      {latestValidation ? ` · ${latestValidation.classification}` : ''}
+                    </p>
+                    <p className="mt-0.5 text-[11px] leading-relaxed text-ink-subtle">
+                      {latestValidation
+                        ? 'Alignment is a system-generated indicator computed from evidenced competencies; it is guidance, not a prediction.'
+                        : 'Career direction is recorded from the student profile.'}
+                    </p>
+                  </section>
+                ) : null}
+
+                <footer className="border-t border-line pt-2 text-[10px] text-ink-subtle">
+                  Published with PROFUMES · contact details are shared only when the student includes them.
+                </footer>
+              </div>
             </div>
           </div>
         </Card>
@@ -212,34 +315,32 @@ export default function StudentPortfolio() {
         <div className="space-y-4">
           <Card className="p-5">
             <div className="flex items-center gap-4">
-              <Ring value={portfolio.percent} size={96} label="Complete" />
+              <Ring value={portfolio.percent} size={92} label="Complete" />
               <div>
-                <p className="font-display text-lg font-semibold text-navy-900">{portfolio.completeCount} of {portfolio.totalCount} sections</p>
-                <p className="mt-1 text-xs leading-relaxed text-navy-500">
-                  Section weights total 100%. Hidden sections do not count toward completion.
+                <p className="font-display text-base font-semibold text-ink">{portfolio.completeCount} of {portfolio.totalCount} sections</p>
+                <p className="mt-1 text-xs leading-relaxed text-ink-muted">
+                  Weighted completion. Hidden sections do not count as complete.
                 </p>
               </div>
             </div>
-            <div className="mt-4">
-              <ProgressBar value={portfolio.percent} tone="teal" />
-            </div>
+            <ProgressBar value={portfolio.percent} tone="teal" className="mt-4" />
           </Card>
 
           <Card>
-            <CardHeader title="Sections & visibility" description="Control what a reader sees. Private information is never included." />
-            <div className="divide-y divide-navy-50">
+            <CardHeader title="Visibility" description="Control what a reader sees. Private fields are never included." />
+            <div className="divide-y divide-line">
               {portfolio.sections.map((section) => (
                 <div key={section.key} className="flex items-start justify-between gap-3 px-4 py-3">
                   <div className="min-w-0">
-                    <p className="flex items-center gap-1.5 text-xs font-semibold text-navy-800">
-                      {section.complete ? <CheckCircle2 className="h-3.5 w-3.5 text-teal-600" /> : <CircleDashed className="h-3.5 w-3.5 text-navy-300" />}
+                    <p className="flex items-center gap-1.5 text-xs font-semibold text-ink">
+                      {section.complete ? <CheckCircle2 className="h-3.5 w-3.5 text-teal-600" /> : <CircleDashed className="h-3.5 w-3.5 text-ink-subtle" />}
                       {section.label}
                     </p>
-                    <p className="mt-0.5 text-[11px] leading-relaxed text-navy-400">{section.detail}</p>
+                    <p className="mt-0.5 text-[11px] leading-relaxed text-ink-subtle">{section.detail}</p>
                     {section.awaitingEvidence ? <Badge tone="warning" className="mt-1">awaiting evidence</Badge> : null}
                   </div>
                   <div className="flex shrink-0 items-center gap-1.5">
-                    {isVisible(section.key) ? <Eye className="h-3.5 w-3.5 text-navy-400" /> : <EyeOff className="h-3.5 w-3.5 text-navy-300" />}
+                    {isVisible(section.key) ? <Eye className="h-3.5 w-3.5 text-ink-subtle" /> : <EyeOff className="h-3.5 w-3.5 text-ink-subtle" />}
                     <Toggle
                       label={`Show ${section.label}`}
                       checked={isVisible(section.key)}
@@ -252,14 +353,16 @@ export default function StudentPortfolio() {
           </Card>
 
           <Card>
-            <CardHeader title="Share your portfolio" description={runtime?.mode === 'server' ? 'Public links are served by the SkillFolio API.' : 'Public links are unavailable in static mode.'} />
+            <CardHeader title="Sharing" description={runtime?.mode === 'server' ? 'Public links are served by the PROFUMES API.' : 'Static mode keeps records in this browser only.'} />
             <div className="space-y-3 p-5">
               {runtime?.mode === 'server' ? (
                 <>
                   <div className="flex items-center justify-between gap-3">
                     <div>
-                      <p className="text-xs font-semibold text-navy-800">Public portfolio</p>
-                      <p className="text-[11px] text-navy-400">{data.settings?.isPublic ? 'Anyone with the link can view verified sections.' : 'Only you can see your portfolio.'}</p>
+                      <p className="text-xs font-semibold text-ink">Public portfolio</p>
+                      <p className="text-[11px] leading-relaxed text-ink-subtle">
+                        {data.settings?.isPublic ? 'Anyone with the link can view your visible sections.' : 'Only you can see this portfolio.'}
+                      </p>
                     </div>
                     <Badge tone={data.settings?.isPublic ? 'success' : 'neutral'}>{data.settings?.isPublic ? 'Shared' : 'Private'}</Badge>
                   </div>
@@ -271,23 +374,24 @@ export default function StudentPortfolio() {
                   <Button size="sm" variant="secondary" icon={Share2} onClick={() => setShareOpen(true)}>Manage sharing</Button>
                 </>
               ) : (
-                <p className="flex items-start gap-2 text-xs leading-relaxed text-navy-500">
+                <p className="flex items-start gap-2 text-xs leading-relaxed text-ink-muted">
                   <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
-                  Static mode keeps every record in your browser. A public link would need a shared server to retrieve it, so sharing
-                  is disabled rather than pretending it works. Deploy the server mode to enable portfolio links.
+                  <span>
+                    A public link needs a shared server to retrieve the record, so publishing is disabled here rather than pretending to work.
+                    Run server mode to enable portfolio links; the preview above shows exactly what those sections contain.
+                  </span>
                 </p>
               )}
             </div>
           </Card>
 
-          <Card className="p-4">
-            <div className="flex items-start gap-2 text-xs leading-relaxed text-navy-500">
-              <FileText className="mt-0.5 h-4 w-4 shrink-0 text-brand-600" />
-              <p>
-                <strong className="text-navy-800">PDF export:</strong> use Print / Save as PDF and choose “Save as PDF” in the
-                browser dialog. Grades, assessment answers and contact details are excluded from the public view; your resume
-                preview includes your contact details for your own download.
-              </p>
+          <Card>
+            <CardHeader title="Resume" description="Need a document to attach to an application?" />
+            <div className="flex flex-wrap items-center gap-2 p-4">
+              <Link to="/app/resume">
+                <Button size="sm" icon={FileText}>Open resume builder</Button>
+              </Link>
+              <Button size="sm" variant="secondary" icon={Printer} onClick={() => window.print()}>Print this view</Button>
             </div>
           </Card>
         </div>
@@ -296,19 +400,18 @@ export default function StudentPortfolio() {
       {error ? <Alert tone="danger">{error}</Alert> : null}
 
       {shareOpen && runtime?.mode === 'server' ? (
-        <div className="fixed inset-0 z-[70] flex items-center justify-center bg-navy-950/50 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Sharing settings">
-          <div className="w-full max-w-md rounded-2xl bg-white p-5 shadow-lift">
-            <h2 className="font-display text-lg font-semibold text-navy-900">Portfolio sharing</h2>
-            <p className="mt-1 text-xs leading-relaxed text-navy-500">
-              A public link shows only the sections you enabled and only verified evidence. Grades and assessment responses are
-              never included.
+        <div className="fixed inset-0 z-[70] flex items-center justify-center bg-panel/60 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Sharing settings">
+          <div className="w-full max-w-md rounded-2xl border border-line bg-surface p-5 shadow-lift">
+            <h2 className="font-display text-lg font-semibold text-ink">Portfolio sharing</h2>
+            <p className="mt-1 text-xs leading-relaxed text-ink-muted">
+              A public link shows only the sections you enabled and only verified evidence. Grades and assessment responses are never included.
             </p>
             <div className="mt-4 space-y-3">
               <Field label="Portfolio link name" hint="letters, numbers and hyphens">
                 <Input value={slug} onChange={(event) => setSlug(event.target.value.replace(/[^a-zA-Z0-9-]/g, '-').toLowerCase())} />
               </Field>
-              <div className="rounded-lg bg-navy-50 p-3 text-xs text-navy-600">
-                <p className="font-semibold text-navy-800">Your link</p>
+              <div className="rounded-xl bg-canvas-soft p-3 text-xs text-ink-muted">
+                <p className="font-semibold text-ink">Your link</p>
                 <p className="mt-0.5 break-all text-brand-700">{`/portfolio/${slug || 'your-name'}`}</p>
               </div>
               <div className="flex flex-col gap-2">
@@ -320,6 +423,11 @@ export default function StudentPortfolio() {
           </div>
         </div>
       ) : null}
+
+      <p className="text-xs leading-relaxed text-ink-subtle">
+        <UserRound className="mr-1 inline h-3.5 w-3.5" aria-hidden />
+        Portfolio information comes from your profile, academic record, competencies, projects, credentials and experience records. Nothing is inferred.
+      </p>
     </div>
   );
 }

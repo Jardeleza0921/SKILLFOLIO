@@ -175,13 +175,13 @@ export default function StudentAssessment() {
       <div className="mx-auto max-w-3xl space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Button variant="ghost" size="sm" icon={ArrowLeft} onClick={() => setPhase('overview')}>Save & exit</Button>
-          <div className="text-xs font-medium text-navy-500">
+          <div className="text-xs font-medium text-ink-muted">
             {answeredCount} of {activeQuestions.length} answered
           </div>
         </div>
 
         <div>
-          <div className="flex items-center justify-between text-xs text-navy-500">
+          <div className="flex items-center justify-between text-xs text-ink-muted">
             <span>Question {index + 1} of {activeQuestions.length}</span>
             <span>{Math.round(progress)}%</span>
           </div>
@@ -194,13 +194,13 @@ export default function StudentAssessment() {
           <Card className="p-6">
             <div className="flex flex-wrap items-center gap-2">
               <Badge tone="brand">{data?.domains.find((domain) => domain.id === question.domainId)?.name ?? 'Domain'}</Badge>
-              <span className="rounded-full bg-navy-50 px-2 py-0.5 text-[11px] font-medium text-navy-500">
+              <span className="rounded-full bg-canvas-soft px-2 py-0.5 text-[11px] font-medium text-ink-muted">
                 {question.type === 'multiple' ? `Select up to ${question.maxSelections}` : 'Select one'}
               </span>
-              <span className="text-[11px] text-navy-400">Weight {question.weight}</span>
+              <span className="text-[11px] text-ink-subtle">Weight {question.weight}</span>
             </div>
-            <h2 className="mt-4 font-display text-xl font-semibold leading-snug text-navy-900">{question.prompt}</h2>
-            {question.hint ? <p className="mt-1.5 text-xs text-navy-400">{question.hint}</p> : null}
+            <h2 className="mt-4 font-display text-xl font-semibold leading-snug text-ink">{question.prompt}</h2>
+            {question.hint ? <p className="mt-1.5 text-xs text-ink-subtle">{question.hint}</p> : null}
 
             <div className="mt-5 space-y-2" role={question.type === 'multiple' ? 'group' : 'radiogroup'} aria-label={question.prompt}>
               {question.options
@@ -216,10 +216,10 @@ export default function StudentAssessment() {
                       aria-checked={checked}
                       onClick={() => selectOption(question, option.id)}
                       className={`flex w-full items-start gap-3 rounded-xl border px-4 py-3 text-left text-sm transition ${
-                        checked ? 'border-brand-500 bg-brand-50/70 text-navy-900' : 'border-navy-100 bg-white text-navy-600 hover:border-brand-200 hover:bg-brand-50/30'
+                        checked ? 'border-brand-500 bg-brand-50/70 text-ink' : 'border-line bg-surface text-ink-muted hover:border-brand-200 hover:bg-brand-50/30'
                       }`}
                     >
-                      <span className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center border ${question.type === 'multiple' ? 'rounded' : 'rounded-full'} ${checked ? 'border-brand-600 bg-brand-600 text-white' : 'border-navy-300 bg-white'}`}>
+                      <span className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center border ${question.type === 'multiple' ? 'rounded' : 'rounded-full'} ${checked ? 'border-brand-600 bg-brand-600 text-white' : 'border-line-strong bg-surface'}`}>
                         {checked ? <CheckCircle2 className="h-3 w-3" /> : null}
                       </span>
                       {option.label}
@@ -242,7 +242,7 @@ export default function StudentAssessment() {
             </Button>
           )}
         </div>
-        <p className="text-center text-[11px] text-navy-400">
+        <p className="text-center text-[11px] text-ink-subtle">
           Answers stay in this page until submitted. Unanswered questions block submission.
         </p>
       </div>
@@ -266,11 +266,11 @@ export default function StudentAssessment() {
               <Card key={question.id} className="p-4">
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <p className="text-[11px] font-semibold uppercase tracking-wide text-navy-400">
+                    <p className="text-[11px] font-semibold uppercase tracking-wide text-ink-subtle">
                       {questionIndex + 1}. {data?.domains.find((domain) => domain.id === question.domainId)?.name}
                     </p>
-                    <p className="mt-1 text-sm font-medium text-navy-800">{question.prompt}</p>
-                    <p className={`mt-2 text-xs ${selected.length ? 'text-navy-600' : 'font-semibold text-amber-700'}`}>
+                    <p className="mt-1 text-sm font-medium text-ink">{question.prompt}</p>
+                    <p className={`mt-2 text-xs ${selected.length ? 'text-ink-muted' : 'font-semibold text-amber-700'}`}>
                       {selected.length
                         ? question.options.filter((option) => selected.includes(option.id)).map((option) => option.label).join(' · ')
                         : 'Not answered'}
@@ -358,25 +358,25 @@ export default function StudentAssessment() {
               />
             ) : (
               <div className="space-y-4">
-                <div className="rounded-xl bg-navy-50 p-4">
+                <div className="rounded-xl bg-canvas-soft p-4">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div>
-                      <p className="text-[11px] font-semibold uppercase tracking-wide text-navy-400">Overall demonstrated level</p>
-                      <p className="mt-1 font-display text-lg font-semibold text-navy-900">
+                      <p className="text-[11px] font-semibold uppercase tracking-wide text-ink-subtle">Overall demonstrated level</p>
+                      <p className="mt-1 font-display text-lg font-semibold text-ink">
                         {PROFICIENCY_LEVELS[showingResult.overallLevel].label}
                       </p>
                     </div>
                     <div className="text-right">
                       <p className="font-display text-3xl font-semibold text-teal-600">{showingResult.overallScore}%</p>
-                      <p className="text-[11px] text-navy-400">weighted across domains</p>
+                      <p className="text-[11px] text-ink-subtle">weighted across domains</p>
                     </div>
                   </div>
-                  <p className="mt-3 text-xs leading-relaxed text-navy-500">{PROFICIENCY_LEVELS[showingResult.overallLevel].description}</p>
+                  <p className="mt-3 text-xs leading-relaxed text-ink-muted">{PROFICIENCY_LEVELS[showingResult.overallLevel].description}</p>
                 </div>
 
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-sm">
-                    <thead className="bg-navy-50/70 text-[11px] uppercase tracking-wide text-navy-400">
+                    <thead className="bg-canvas-soft/70 text-[11px] uppercase tracking-wide text-ink-subtle">
                       <tr>
                         <th className="px-3 py-2.5 font-semibold">Domain</th>
                         <th className="px-3 py-2.5 font-semibold">Score</th>
@@ -384,36 +384,36 @@ export default function StudentAssessment() {
                         <th className="px-3 py-2.5 font-semibold">Evidence</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-navy-50">
+                    <tbody className="divide-y divide-line">
                       {showingResult.domainScores.map((score) => (
                         <tr key={score.domainId}>
                           <td className="px-3 py-2.5">
-                            <span className="flex items-center gap-2 text-xs font-medium text-navy-800">
+                            <span className="flex items-center gap-2 text-xs font-medium text-ink">
                               <span className="h-2 w-2 rounded-full" style={{ background: domainById.get(score.domainId)?.color ?? '#0c91f0' }} />
                               {domainById.get(score.domainId)?.name ?? score.domainName}
                             </span>
                           </td>
-                          <td className="px-3 py-2.5 text-xs font-semibold text-navy-900">{score.percentage}%</td>
-                          <td className="px-3 py-2.5 text-xs text-navy-600">{PROFICIENCY_LEVELS[score.level].short}</td>
-                          <td className="px-3 py-2.5 text-xs text-navy-400">{score.questionsAnswered}/{score.questionsTotal} answered</td>
+                          <td className="px-3 py-2.5 text-xs font-semibold text-ink">{score.percentage}%</td>
+                          <td className="px-3 py-2.5 text-xs text-ink-muted">{PROFICIENCY_LEVELS[score.level].short}</td>
+                          <td className="px-3 py-2.5 text-xs text-ink-subtle">{score.questionsAnswered}/{score.questionsTotal} answered</td>
                         </tr>
                       ))}
                     </tbody>
                   </table>
                 </div>
 
-                <details className="rounded-lg border border-navy-100 p-3 text-xs text-navy-600">
-                  <summary className="cursor-pointer font-semibold text-navy-800">How this score was calculated</summary>
+                <details className="rounded-lg border border-line p-3 text-xs text-ink-muted">
+                  <summary className="cursor-pointer font-semibold text-ink">How this score was calculated</summary>
                   <ul className="mt-2 space-y-1.5">
                     {showingResult.breakdown.steps.map((step) => (
-                      <li key={step.label}><span className="font-semibold text-navy-700">{step.label}:</span> {step.detail}</li>
+                      <li key={step.label}><span className="font-semibold text-ink-soft">{step.label}:</span> {step.detail}</li>
                     ))}
                   </ul>
-                  <p className="mt-2 rounded bg-navy-50 px-2.5 py-2 leading-relaxed text-navy-500">{ASSESSMENT_LEVEL_RULES}</p>
+                  <p className="mt-2 rounded bg-canvas-soft px-2.5 py-2 leading-relaxed text-ink-muted">{ASSESSMENT_LEVEL_RULES}</p>
                 </details>
 
-                <div className="rounded-lg border border-dashed border-navy-200 p-3">
-                  <p className="text-xs font-semibold text-navy-800">Recommended next focus</p>
+                <div className="rounded-lg border border-dashed border-line-strong p-3">
+                  <p className="text-xs font-semibold text-ink">Recommended next focus</p>
                   <div className="mt-2 flex flex-wrap gap-2">
                     {weakestDomains.map((score) => (
                       <Badge key={score.domainId} tone="warning">{domainById.get(score.domainId)?.name}</Badge>
@@ -431,7 +431,7 @@ export default function StudentAssessment() {
         <div className="space-y-4">
           <Card>
             <CardHeader title="About this assessment" description="What it measures and what it does not." />
-            <div className="space-y-3 p-5 text-xs leading-relaxed text-navy-500">
+            <div className="space-y-3 p-5 text-xs leading-relaxed text-ink-muted">
               <p className="flex items-start gap-2"><Clock3 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-600" /> About 10 minutes. Progress is local until you submit.</p>
               <p className="flex items-start gap-2"><Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-600" /> Objective scoring by domain; every result shows its formula.</p>
               <p className="flex items-start gap-2"><ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-600" /> Self-declared skills are kept separate from assessment evidence.</p>
@@ -444,8 +444,8 @@ export default function StudentAssessment() {
             <ul className="space-y-2.5 p-5">
               {PROFICIENCY_LEVELS.filter((level) => level.level > 0).map((level) => (
                 <li key={level.level} className="text-xs">
-                  <p className="font-semibold text-navy-800">{level.label}</p>
-                  <p className="mt-0.5 leading-relaxed text-navy-500">{level.description}</p>
+                  <p className="font-semibold text-ink">{level.label}</p>
+                  <p className="mt-0.5 leading-relaxed text-ink-muted">{level.description}</p>
                 </li>
               ))}
             </ul>
@@ -457,18 +457,18 @@ export default function StudentAssessment() {
         <CardHeader title="Assessment history" description="Every attempt stays linked to the exact questionnaire version used." />
         <div className="p-5">
           {history.length === 0 ? (
-            <p className="text-sm text-navy-400">No attempts yet.</p>
+            <p className="text-sm text-ink-subtle">No attempts yet.</p>
           ) : (
             <div className="space-y-2">
               {history.map(({ attempt, result }) => (
-                <div key={attempt.id} className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-navy-100 px-4 py-3">
+                <div key={attempt.id} className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-line px-4 py-3">
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
                       <Badge tone={attempt.assessmentType === 'post' ? 'teal' : 'brand'}>{attempt.assessmentType}-assessment</Badge>
                       <Badge tone="neutral">v{attempt.questionnaireVersion}</Badge>
-                      <span className="text-xs text-navy-400">{formatDate(attempt.submittedAt ?? attempt.startedAt)}</span>
+                      <span className="text-xs text-ink-subtle">{formatDate(attempt.submittedAt ?? attempt.startedAt)}</span>
                     </div>
-                    <p className="mt-1 text-xs text-navy-500">
+                    <p className="mt-1 text-xs text-ink-muted">
                       {result ? `${result.overallScore}% · ${PROFICIENCY_LEVELS[result.overallLevel].short}` : 'No scored result stored'}
                     </p>
                   </div>

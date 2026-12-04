@@ -15,3 +15,6 @@ coverage
 .DS_Store
 *.log
 *.tsbuildinfo
+
+# Local verification artifacts
+artifacts

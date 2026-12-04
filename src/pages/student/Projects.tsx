@@ -211,17 +211,17 @@ export default function StudentProjects() {
                     <Badge tone={statusTone(project.status)}>{project.status.replace('_', ' ')}</Badge>
                     <Badge tone="neutral">{project.category}</Badge>
                   </div>
-                  <h2 className="mt-2 font-display text-base font-semibold text-navy-900">{project.title}</h2>
+                  <h2 className="mt-2 font-display text-base font-semibold text-ink">{project.title}</h2>
                 </div>
                 <div className="flex gap-1">
                   <Button size="sm" variant="ghost" icon={Pencil} onClick={() => openEdit(project)} aria-label={`Edit ${project.title}`} />
                   <Button size="sm" variant="ghost" icon={Trash2} className="text-rose-600 hover:bg-rose-50" onClick={() => setRemoving(project)} aria-label={`Delete ${project.title}`} />
                 </div>
               </div>
-              <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-navy-600">{project.description}</p>
-              <div className="mt-3 rounded-lg bg-navy-50/70 px-3 py-2">
-                <p className="text-[10px] font-semibold uppercase tracking-wide text-navy-400">My contribution</p>
-                <p className="mt-0.5 line-clamp-2 text-xs leading-relaxed text-navy-600">{project.contribution}</p>
+              <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-ink-muted">{project.description}</p>
+              <div className="mt-3 rounded-lg bg-canvas-soft/70 px-3 py-2">
+                <p className="text-[10px] font-semibold uppercase tracking-wide text-ink-subtle">My contribution</p>
+                <p className="mt-0.5 line-clamp-2 text-xs leading-relaxed text-ink-muted">{project.contribution}</p>
               </div>
               <div className="mt-3 flex flex-wrap gap-1.5">
                 {project.domainIds.map((domainId) => {
@@ -233,21 +233,21 @@ export default function StudentProjects() {
                   ) : null;
                 })}
                 {project.technologies.map((technology) => (
-                  <span key={technology} className="rounded-full bg-navy-50 px-2 py-0.5 text-[11px] font-medium text-navy-600">
+                  <span key={technology} className="rounded-full bg-canvas-soft px-2 py-0.5 text-[11px] font-medium text-ink-muted">
                     {technology}
                   </span>
                 ))}
               </div>
-              <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-navy-50 pt-3 text-xs text-navy-400">
+              <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3 text-xs text-ink-subtle">
                 <span>{project.completionDate ? `Completed ${formatDate(project.completionDate)}` : 'Not completed yet'}</span>
                 <div className="flex items-center gap-3">
                   {project.githubUrl ? (
-                    <a href={project.githubUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-medium text-navy-600 hover:text-navy-900">
+                    <a href={project.githubUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-medium text-ink-muted hover:text-ink">
                       <Github className="h-3.5 w-3.5" /> Code
                     </a>
                   ) : null}
                   {project.liveUrl ? (
-                    <a href={project.liveUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-medium text-navy-600 hover:text-navy-900">
+                    <a href={project.liveUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-medium text-ink-muted hover:text-ink">
                       <ExternalLink className="h-3.5 w-3.5" /> Live
                     </a>
                   ) : null}
@@ -259,11 +259,11 @@ export default function StudentProjects() {
       )}
 
       <Card>
-        <div className="flex items-start gap-3 p-5 text-sm leading-relaxed text-navy-600">
+        <div className="flex items-start gap-3 p-5 text-sm leading-relaxed text-ink-muted">
           <Wrench className="mt-0.5 h-5 w-5 shrink-0 text-brand-600" />
           <div>
-            <p className="font-semibold text-navy-900">How projects count as evidence</p>
-            <p className="mt-1 text-xs text-navy-500">
+            <p className="font-semibold text-ink">How projects count as evidence</p>
+            <p className="mt-1 text-xs text-ink-muted">
               Only completed projects raise the project-supported level for a linked domain. One project supports
               <strong> Developing</strong>; two or more support <strong>Proficient</strong>. Verification of the actual
               contribution remains with your administrator. Group projects require your individual contribution.
@@ -326,12 +326,12 @@ export default function StudentProjects() {
             </Field>
           </div>
           <Field label="Competency domains supported" hint="completed projects become evidence">
-            <div className="grid gap-2 rounded-lg border border-navy-100 p-3 sm:grid-cols-2">
+            <div className="grid gap-2 rounded-lg border border-line p-3 sm:grid-cols-2">
               {data.domains.map((domain) => (
-                <label key={domain.id} className="flex items-center gap-2 text-xs text-navy-600">
+                <label key={domain.id} className="flex items-center gap-2 text-xs text-ink-muted">
                   <input
                     type="checkbox"
-                    className="h-4 w-4 rounded border-navy-300 text-brand-600 focus:ring-brand-500"
+                    className="h-4 w-4 rounded border-line-strong text-brand-600 focus:ring-brand-500"
                     checked={form.domainIds.includes(domain.id)}
                     onChange={(event) =>
                       setForm((current) => ({

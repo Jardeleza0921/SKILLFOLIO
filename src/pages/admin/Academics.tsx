@@ -280,7 +280,7 @@ export default function AdminAcademics() {
               </div>
             ) : (
               <table className="w-full min-w-[800px] text-left text-sm">
-                <thead className="bg-navy-50/70 text-[11px] uppercase tracking-wide text-navy-400">
+                <thead className="bg-canvas-soft/70 text-[11px] uppercase tracking-wide text-ink-subtle">
                   <tr>
                     <th className="px-4 py-3 font-semibold">Student</th>
                     <th className="px-4 py-3 font-semibold">Subject</th>
@@ -290,18 +290,18 @@ export default function AdminAcademics() {
                     <th className="px-4 py-3 text-right font-semibold">Decision</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-navy-50">
+                <tbody className="divide-y divide-line">
                   {pendingGrades.map((grade) => {
                     const subject = gradeSubject(grade);
                     const student = gradeStudent(grade);
                     const semester = data.semesters.find((entry) => entry.id === grade.semesterId);
                     return (
                       <tr key={grade.id}>
-                        <td className="px-4 py-3 text-xs font-medium text-navy-800">{student?.firstName} {student?.lastName}</td>
-                        <td className="px-4 py-3 text-xs text-navy-600">{subject?.code} — {subject?.title}<span className="block text-[11px] text-navy-400">{subject?.units} units</span></td>
-                        <td className="px-4 py-3 text-xs text-navy-500">{semester?.label}</td>
-                        <td className="px-4 py-3 text-sm font-semibold text-navy-900">{grade.gradeValue ?? 'Incomplete'}</td>
-                        <td className="px-4 py-3 text-xs text-navy-400">{formatDate(grade.createdAt)}</td>
+                        <td className="px-4 py-3 text-xs font-medium text-ink">{student?.firstName} {student?.lastName}</td>
+                        <td className="px-4 py-3 text-xs text-ink-muted">{subject?.code} — {subject?.title}<span className="block text-[11px] text-ink-subtle">{subject?.units} units</span></td>
+                        <td className="px-4 py-3 text-xs text-ink-muted">{semester?.label}</td>
+                        <td className="px-4 py-3 text-sm font-semibold text-ink">{grade.gradeValue ?? 'Incomplete'}</td>
+                        <td className="px-4 py-3 text-xs text-ink-subtle">{formatDate(grade.createdAt)}</td>
                         <td className="px-4 py-3">
                           <div className="flex justify-end gap-1">
                             <Button size="sm" variant="ghost" icon={CheckCircle2} className="text-teal-700 hover:bg-teal-50" onClick={() => { setReviewing({ grade, decision: 'verified' }); setReviewNotes(''); }}>Verify</Button>
@@ -323,16 +323,16 @@ export default function AdminAcademics() {
           <CardHeader title="Academic years" description="Only one year should be current at a time." action={<Button size="sm" icon={Plus} onClick={() => openYear()}>Add year</Button>} />
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="bg-navy-50/70 text-[11px] uppercase tracking-wide text-navy-400">
+              <thead className="bg-canvas-soft/70 text-[11px] uppercase tracking-wide text-ink-subtle">
                 <tr><th className="px-4 py-2.5 font-semibold">Name</th><th className="px-4 py-2.5 font-semibold">Start</th><th className="px-4 py-2.5 font-semibold">End</th><th className="px-4 py-2.5 font-semibold">Current</th><th className="px-4 py-2.5 text-right font-semibold">Actions</th></tr>
               </thead>
-              <tbody className="divide-y divide-navy-50">
+              <tbody className="divide-y divide-line">
                 {[...data.years].sort((a, b) => a.startDate.localeCompare(b.startDate)).map((year) => (
                   <tr key={year.id}>
-                    <td className="px-4 py-2.5 text-xs font-medium text-navy-800">{year.name}</td>
-                    <td className="px-4 py-2.5 text-xs text-navy-500">{formatDate(year.startDate)}</td>
-                    <td className="px-4 py-2.5 text-xs text-navy-500">{formatDate(year.endDate)}</td>
-                    <td className="px-4 py-2.5">{year.isCurrent ? <Badge tone="success">Current</Badge> : <span className="text-xs text-navy-300">—</span>}</td>
+                    <td className="px-4 py-2.5 text-xs font-medium text-ink">{year.name}</td>
+                    <td className="px-4 py-2.5 text-xs text-ink-muted">{formatDate(year.startDate)}</td>
+                    <td className="px-4 py-2.5 text-xs text-ink-muted">{formatDate(year.endDate)}</td>
+                    <td className="px-4 py-2.5">{year.isCurrent ? <Badge tone="success">Current</Badge> : <span className="text-xs text-ink-subtle">—</span>}</td>
                     <td className="px-4 py-2.5">
                       <div className="flex justify-end gap-1">
                         <Button size="sm" variant="ghost" icon={Pencil} onClick={() => openYear(year)} aria-label="Edit year" />
@@ -352,16 +352,16 @@ export default function AdminAcademics() {
           <CardHeader title="Semesters" description="Semesters belong to an academic year and carry the term ordering." action={<Button size="sm" icon={Plus} onClick={() => openSemester()}>Add semester</Button>} />
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="bg-navy-50/70 text-[11px] uppercase tracking-wide text-navy-400">
+              <thead className="bg-canvas-soft/70 text-[11px] uppercase tracking-wide text-ink-subtle">
                 <tr><th className="px-4 py-2.5 font-semibold">Label</th><th className="px-4 py-2.5 font-semibold">Academic year</th><th className="px-4 py-2.5 font-semibold">Term</th><th className="px-4 py-2.5 font-semibold">Current</th><th className="px-4 py-2.5 text-right font-semibold">Actions</th></tr>
               </thead>
-              <tbody className="divide-y divide-navy-50">
+              <tbody className="divide-y divide-line">
                 {data.semesters.map((semester) => (
                   <tr key={semester.id}>
-                    <td className="px-4 py-2.5 text-xs font-medium text-navy-800">{semester.label}</td>
-                    <td className="px-4 py-2.5 text-xs text-navy-500">{data.years.find((year) => year.id === semester.academicYearId)?.name ?? '—'}</td>
-                    <td className="px-4 py-2.5 text-xs text-navy-500">Term {semester.term}</td>
-                    <td className="px-4 py-2.5">{semester.isCurrent ? <Badge tone="success">Current</Badge> : <span className="text-xs text-navy-300">—</span>}</td>
+                    <td className="px-4 py-2.5 text-xs font-medium text-ink">{semester.label}</td>
+                    <td className="px-4 py-2.5 text-xs text-ink-muted">{data.years.find((year) => year.id === semester.academicYearId)?.name ?? '—'}</td>
+                    <td className="px-4 py-2.5 text-xs text-ink-muted">Term {semester.term}</td>
+                    <td className="px-4 py-2.5">{semester.isCurrent ? <Badge tone="success">Current</Badge> : <span className="text-xs text-ink-subtle">—</span>}</td>
                     <td className="px-4 py-2.5">
                       <div className="flex justify-end gap-1">
                         <Button size="sm" variant="ghost" icon={Pencil} onClick={() => openSemester(semester)} aria-label="Edit semester" />
@@ -381,17 +381,17 @@ export default function AdminAcademics() {
           <CardHeader title="Subjects" description="Unit weights directly affect semester and cumulative averages." action={<Button size="sm" icon={Plus} onClick={() => openSubject()}>Add subject</Button>} />
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="bg-navy-50/70 text-[11px] uppercase tracking-wide text-navy-400">
+              <thead className="bg-canvas-soft/70 text-[11px] uppercase tracking-wide text-ink-subtle">
                 <tr><th className="px-4 py-2.5 font-semibold">Code</th><th className="px-4 py-2.5 font-semibold">Title</th><th className="px-4 py-2.5 font-semibold">Units</th><th className="px-4 py-2.5 font-semibold">Year level</th><th className="px-4 py-2.5 font-semibold">Grades</th><th className="px-4 py-2.5 text-right font-semibold">Actions</th></tr>
               </thead>
-              <tbody className="divide-y divide-navy-50">
+              <tbody className="divide-y divide-line">
                 {[...data.subjects].sort((a, b) => a.code.localeCompare(b.code)).map((subject) => (
                   <tr key={subject.id}>
-                    <td className="px-4 py-2.5 text-xs font-medium text-navy-800">{subject.code}</td>
-                    <td className="px-4 py-2.5 text-xs text-navy-600">{subject.title}</td>
-                    <td className="px-4 py-2.5 text-xs text-navy-500">{subject.units}</td>
-                    <td className="px-4 py-2.5 text-xs text-navy-500">{subject.yearLevel}</td>
-                    <td className="px-4 py-2.5 text-xs text-navy-500">{data.grades.filter((grade) => grade.subjectId === subject.id).length}</td>
+                    <td className="px-4 py-2.5 text-xs font-medium text-ink">{subject.code}</td>
+                    <td className="px-4 py-2.5 text-xs text-ink-muted">{subject.title}</td>
+                    <td className="px-4 py-2.5 text-xs text-ink-muted">{subject.units}</td>
+                    <td className="px-4 py-2.5 text-xs text-ink-muted">{subject.yearLevel}</td>
+                    <td className="px-4 py-2.5 text-xs text-ink-muted">{data.grades.filter((grade) => grade.subjectId === subject.id).length}</td>
                     <td className="px-4 py-2.5">
                       <div className="flex justify-end gap-1">
                         <Button size="sm" variant="ghost" icon={Pencil} onClick={() => openSubject(subject)} aria-label="Edit subject" />
@@ -411,22 +411,22 @@ export default function AdminAcademics() {
           <Card>
             <CardHeader title="Active grading policy" description="Every academic average in the system follows this configuration." action={<Button size="sm" variant="secondary" icon={Pencil} onClick={openPolicy}>Edit policy</Button>} />
             <div className="space-y-3 p-5 text-sm">
-              <p className="flex justify-between"><span className="text-navy-500">Policy name</span><span className="font-medium text-navy-900">{activeScale.name}</span></p>
-              <p className="flex justify-between"><span className="text-navy-500">Passing grade</span><span className="font-medium text-navy-900">{activeScale.passingGrade}</span></p>
-              <p className="flex justify-between"><span className="text-navy-500">Include unverified grades</span><span className="font-medium text-navy-900">{activeScale.includeUnverified ? 'Yes' : 'No'}</span></p>
-              <p className="flex justify-between"><span className="text-navy-500">Include incomplete subjects</span><span className="font-medium text-navy-900">{activeScale.includeIncomplete ? 'Yes' : 'No'}</span></p>
-              <p className="text-xs text-navy-400">Updated {formatDate(activeScale.updatedAt)}. Changes apply immediately to every average and report.</p>
-              <div className="overflow-hidden rounded-lg border border-navy-100">
+              <p className="flex justify-between"><span className="text-ink-muted">Policy name</span><span className="font-medium text-ink">{activeScale.name}</span></p>
+              <p className="flex justify-between"><span className="text-ink-muted">Passing grade</span><span className="font-medium text-ink">{activeScale.passingGrade}</span></p>
+              <p className="flex justify-between"><span className="text-ink-muted">Include unverified grades</span><span className="font-medium text-ink">{activeScale.includeUnverified ? 'Yes' : 'No'}</span></p>
+              <p className="flex justify-between"><span className="text-ink-muted">Include incomplete subjects</span><span className="font-medium text-ink">{activeScale.includeIncomplete ? 'Yes' : 'No'}</span></p>
+              <p className="text-xs text-ink-subtle">Updated {formatDate(activeScale.updatedAt)}. Changes apply immediately to every average and report.</p>
+              <div className="overflow-hidden rounded-lg border border-line">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-navy-50/70 uppercase tracking-wide text-navy-400">
+                  <thead className="bg-canvas-soft/70 uppercase tracking-wide text-ink-subtle">
                     <tr><th className="px-3 py-2">Band</th><th className="px-3 py-2">Range</th><th className="px-3 py-2">Remark</th></tr>
                   </thead>
-                  <tbody className="divide-y divide-navy-50">
+                  <tbody className="divide-y divide-line">
                     {activeScale.bands.map((band) => (
                       <tr key={`${band.min}-${band.max}`}>
-                        <td className="px-3 py-2 font-medium text-navy-700">{band.label}</td>
-                        <td className="px-3 py-2 text-navy-500">{band.min}–{band.max}</td>
-                        <td className="px-3 py-2 text-navy-500">{band.remark}</td>
+                        <td className="px-3 py-2 font-medium text-ink-soft">{band.label}</td>
+                        <td className="px-3 py-2 text-ink-muted">{band.min}–{band.max}</td>
+                        <td className="px-3 py-2 text-ink-muted">{band.remark}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -436,10 +436,10 @@ export default function AdminAcademics() {
           </Card>
           <Card>
             <CardHeader title="Averages at a glance" />
-            <div className="space-y-2 p-5 text-xs text-navy-600">
-              <p className="rounded-lg bg-navy-50 p-3"><strong className="text-navy-900">Semester average</strong> = Σ(grade × units) ÷ Σ(units) over included records.</p>
-              <p className="rounded-lg bg-navy-50 p-3"><strong className="text-navy-900">Cumulative average</strong> = the same formula across every semester.</p>
-              <p className="rounded-lg bg-navy-50 p-3">Pending and incomplete records are excluded unless the policy explicitly opts in. Rejected records are always excluded.</p>
+            <div className="space-y-2 p-5 text-xs text-ink-muted">
+              <p className="rounded-lg bg-canvas-soft p-3"><strong className="text-ink">Semester average</strong> = Σ(grade × units) ÷ Σ(units) over included records.</p>
+              <p className="rounded-lg bg-canvas-soft p-3"><strong className="text-ink">Cumulative average</strong> = the same formula across every semester.</p>
+              <p className="rounded-lg bg-canvas-soft p-3">Pending and incomplete records are excluded unless the policy explicitly opts in. Rejected records are always excluded.</p>
               <p className="rounded-lg bg-amber-50 p-3 text-amber-800">Changing the policy changes historical averages. Document policy changes through your institution’s approval process.</p>
             </div>
           </Card>
@@ -454,8 +454,8 @@ export default function AdminAcademics() {
             <Field label="Start date" required><Input type="date" value={yearForm.startDate} onChange={(event) => setYearForm((current) => ({ ...current, startDate: event.target.value }))} /></Field>
             <Field label="End date" required><Input type="date" value={yearForm.endDate} onChange={(event) => setYearForm((current) => ({ ...current, endDate: event.target.value }))} /></Field>
           </div>
-          <label className="flex items-center gap-2 text-sm text-navy-700">
-            <input type="checkbox" className="h-4 w-4 rounded border-navy-300 text-brand-600" checked={yearForm.isCurrent} onChange={(event) => setYearForm((current) => ({ ...current, isCurrent: event.target.checked }))} />
+          <label className="flex items-center gap-2 text-sm text-ink-soft">
+            <input type="checkbox" className="h-4 w-4 rounded border-line-strong text-brand-600" checked={yearForm.isCurrent} onChange={(event) => setYearForm((current) => ({ ...current, isCurrent: event.target.checked }))} />
             Mark as the current academic year
           </label>
         </div>
@@ -477,8 +477,8 @@ export default function AdminAcademics() {
               </Select>
             </Field>
           </div>
-          <label className="flex items-center gap-2 text-sm text-navy-700">
-            <input type="checkbox" className="h-4 w-4 rounded border-navy-300 text-brand-600" checked={semesterForm.isCurrent} onChange={(event) => setSemesterForm((current) => ({ ...current, isCurrent: event.target.checked }))} />
+          <label className="flex items-center gap-2 text-sm text-ink-soft">
+            <input type="checkbox" className="h-4 w-4 rounded border-line-strong text-brand-600" checked={semesterForm.isCurrent} onChange={(event) => setSemesterForm((current) => ({ ...current, isCurrent: event.target.checked }))} />
             Mark as the current semester
           </label>
         </div>
@@ -505,12 +505,12 @@ export default function AdminAcademics() {
           <div className="grid gap-4 sm:grid-cols-2">
             <Field label="Passing grade" required><Input type="number" min={0} max={100} value={policyForm.passingGrade} onChange={(event) => setPolicyForm((current) => ({ ...current, passingGrade: Number(event.target.value) }))} /></Field>
             <div className="space-y-2 pt-6">
-              <label className="flex items-center gap-2 text-sm text-navy-700">
-                <input type="checkbox" className="h-4 w-4 rounded border-navy-300 text-brand-600" checked={policyForm.includeUnverified} onChange={(event) => setPolicyForm((current) => ({ ...current, includeUnverified: event.target.checked }))} />
+              <label className="flex items-center gap-2 text-sm text-ink-soft">
+                <input type="checkbox" className="h-4 w-4 rounded border-line-strong text-brand-600" checked={policyForm.includeUnverified} onChange={(event) => setPolicyForm((current) => ({ ...current, includeUnverified: event.target.checked }))} />
                 Include unverified grades in averages
               </label>
-              <label className="flex items-center gap-2 text-sm text-navy-700">
-                <input type="checkbox" className="h-4 w-4 rounded border-navy-300 text-brand-600" checked={policyForm.includeIncomplete} onChange={(event) => setPolicyForm((current) => ({ ...current, includeIncomplete: event.target.checked }))} />
+              <label className="flex items-center gap-2 text-sm text-ink-soft">
+                <input type="checkbox" className="h-4 w-4 rounded border-line-strong text-brand-600" checked={policyForm.includeIncomplete} onChange={(event) => setPolicyForm((current) => ({ ...current, includeIncomplete: event.target.checked }))} />
                 Include incomplete subjects
               </label>
             </div>
@@ -527,7 +527,7 @@ export default function AdminAcademics() {
 
       <Modal open={Boolean(reviewing)} onClose={() => setReviewing(null)} title={reviewing?.decision === 'verified' ? 'Verify grade record' : 'Reject grade record'} size="sm" footer={<><Button variant="secondary" onClick={() => setReviewing(null)} disabled={busy}>Cancel</Button><Button variant={reviewing?.decision === 'rejected' ? 'danger' : 'primary'} loading={busy} onClick={() => void reviewGrade()}>{reviewing?.decision === 'verified' ? 'Verify grade' : 'Reject record'}</Button></>}>
         <div className="space-y-3">
-          <p className="text-sm text-navy-600">
+          <p className="text-sm text-ink-muted">
             {gradeStudent(reviewing?.grade ?? ({} as Grade))?.firstName} {gradeStudent(reviewing?.grade ?? ({} as Grade))?.lastName} ·{' '}
             {gradeSubject(reviewing?.grade ?? ({} as Grade))?.code} · {reviewing?.grade.gradeValue ?? 'Incomplete'}
           </p>
@@ -553,13 +553,13 @@ export default function AdminAcademics() {
         onCancel={() => setRemoving(null)}
       />
 
-      <p className="flex items-center gap-1.5 text-xs text-navy-400">
+      <p className="flex items-center gap-1.5 text-xs text-ink-subtle">
         <GraduationCap className="h-3.5 w-3.5" /> {data.years.length} years · {data.semesters.length} semesters · {data.subjects.length} subjects · {data.grades.length} grade records
       </p>
-      <p className="flex items-center gap-1.5 text-xs text-navy-400">
+      <p className="flex items-center gap-1.5 text-xs text-ink-subtle">
         <CalendarDays className="h-3.5 w-3.5" /> Current: {data.years.find((year) => year.isCurrent)?.name ?? 'not set'} / {data.semesters.find((semester) => semester.isCurrent)?.label ?? 'not set'}
       </p>
-      <p className="flex items-center gap-1.5 text-xs text-navy-400">
+      <p className="flex items-center gap-1.5 text-xs text-ink-subtle">
         <ShieldCheck className="h-3.5 w-3.5" /> {pendingGrades.length} pending · {data.grades.filter((grade) => grade.status === 'verified').length} verified · {data.grades.filter((grade) => grade.status === 'rejected').length} rejected
       </p>
     </div>
